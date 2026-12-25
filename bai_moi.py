@@ -33,7 +33,7 @@ dict(url='san-thi-phu-ly-ha-nam',muc='Sân thi',k='xm',ngay=N,ten='Sân thi bằ
  ## Hai sân này thi có khác nhau không?
  Bài thi giống nhau, vì chấm theo một quy định chung. Khác nhau ở mặt sân, độ dốc, chỗ quay xe và chiếc xe bạn được giao. Vì vậy nên đến sớm, đi bộ một vòng để nhìn đường vào, đường ra của từng bài.
  ## Đến sân cần nhớ gì?
- - Mang căn cước gốc.
+ - Mang thẻ căn cước gắn chip, thẻ còn nguyên.
  - Đến sớm hơn giờ hẹn. Buổi sáng sân làm việc từ 6h00, buổi chiều từ 13h15.
  - Từ 1/1/2027 phải <a href="{r}xac-thuc-dien-tu-khi-thi/">xác nhận danh tính bằng thiết bị</a> trước khi thi.
  - Gửi điện thoại, đồng hồ thông minh bên ngoài phòng thi.
@@ -135,10 +135,10 @@ dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay=N,anh=('lop-ly-thuyet','M�
  nguon=[('CafeF: thi bằng lái xe thay đổi gì từ 1/3/2027','https://cafef.vn/tu-1-3-2027-thi-bang-lai-xe-thay-doi-nhung-gi-188261221154418289.chn'),TT108]),
 dict(url='ngay-di-thi-bang-lai',muc='Ôn thi',k='xm',ngay=N,ten='Ngày đi thi bằng lái xe: mang gì, làm gì, mấy giờ xong?',
  tom='Từng bước trong ngày thi, đồ cần mang và những lỗi vặt làm nhiều người mất lượt.',
- lead='Bạn mang căn cước gốc, đến sớm và để điện thoại bên ngoài phòng thi. Thi lý thuyết trước, đỗ rồi mới sang thi thực hành. Thi xe máy thường xong trong một buổi, còn chờ lâu hay nhanh là do số người thi.',
+ lead='Bạn mang thẻ căn cước gắn chip, đến sớm và để điện thoại bên ngoài phòng thi. Thi lý thuyết trước, đỗ rồi mới sang thi thực hành. Thi xe máy thường xong trong một buổi, còn chờ lâu hay nhanh là do số người thi.',
  than=viet('''## Tối hôm trước
  - Xem lại giờ hẹn, địa chỉ sân và số báo danh.
- - Để sẵn căn cước gốc vào ví.
+ - Để sẵn thẻ căn cước gắn chip vào ví. Thẻ gãy, hỏng chip thì phải làm lại từ trước.
  - Không uống rượu bia. Có cồn trong người là không được thi.
  - Mở VNeID xem tài khoản còn đăng nhập được không.
  ## Trong ngày thi
@@ -353,4 +353,4 @@ dict(url='di-lam-hoc-lai-o-to',muc='Học ô tô',k='oto',ngay=N,anh=('dao-tao',
  noi='Bạn nhắn Zalo giờ làm và ngày nghỉ của mình để được xếp thử một lịch học.',
  nguon=[('Phiếu đăng ký học lái ô tô của trung tâm','https://forms.gle/RFe4dc29gJBNsjcF9')]),
 ]
-THU_TU=['lich-thi','lich-thi-xe-may-ninh-binh','lich-thi-o-to-ninh-binh','san-thi-phu-ly-ha-nam','thi-bang-lai-2027','on-ly-thuyet-a1','thi-thuc-hanh-a1','di-lam-hoc-lai-o-to','san-thi-ninh-binh','hoc-bang-xe-may-mat-bao-lau','ngay-di-thi-bang-lai','sa-hinh-o-to-hang-b','khong-co-bang-lai-phat-bao-nhieu','xac-thuc-dien-tu-khi-thi','hoc-lai-xe-o-to','hoc-bang-lai-hang-a','chay-dat-la-gi','hoc-bang-lai-cho-cong-nhan-dong-van','thi-a1-can-gi','gia-thi-a1','tra-ket-qua-thi-bang-lai','xe-dien-co-can-bang-lai','can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
+THU_TU=['lich-thi','xac-thuc-dien-tu-khi-thi','lich-thi-xe-may-ninh-binh','lich-thi-o-to-ninh-binh','san-thi-phu-ly-ha-nam','thi-bang-lai-2027','on-ly-thuyet-a1','thi-thuc-hanh-a1','di-lam-hoc-lai-o-to','san-thi-ninh-binh','hoc-bang-xe-may-mat-bao-lau','ngay-di-thi-bang-lai','sa-hinh-o-to-hang-b','khong-co-bang-lai-phat-bao-nhieu','hoc-lai-xe-o-to','hoc-bang-lai-hang-a','chay-dat-la-gi','hoc-bang-lai-cho-cong-nhan-dong-van','thi-a1-can-gi','gia-thi-a1','tra-ket-qua-thi-bang-lai','xe-dien-co-can-bang-lai','can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
