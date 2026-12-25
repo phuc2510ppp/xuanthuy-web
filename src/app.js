@@ -3,8 +3,8 @@ const $=i=>document.getElementById(i),Z=document.body.dataset.zalo;
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
 // Ô soạn tin nhắn ở trang chủ: không gửi, không lưu gì, chỉ chép vào máy khách
 if($('hang')){
-  const oto=()=>/^(B|C1)$/.test($('hang').value);
-  const ve=()=>{const n=+$('so').value;
+  const oto=()=>/^(B|C1)/.test($('hang').value);
+  const ve=()=>{const n=+$('so').value;$('xe').textContent=$('hang').selectedOptions[0].dataset.xe;
     $('seat').innerHTML=oto()?'':[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')+(n>=3?'Đủ chuyến, xe đón tận nơi':`Còn thiếu ${3-n} người, chúng tôi ghép giúp`);
     $('msg').textContent=`Mình xem trên web, muốn học hạng ${$('hang').value}. Mình ở ${$('kv').value}, đi ${$('so').selectedOptions[0].text}. Tư vấn giúp mình nhé.`};
   ['hang','kv','so'].forEach(i=>$(i).onchange=ve);ve();
