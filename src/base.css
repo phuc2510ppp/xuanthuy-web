@@ -80,3 +80,4 @@ picture{display:block}
 @media(max-width:760px){.top .art2 b{margin:0 5px;font-size:34px}.qs{grid-template-columns:minmax(0,1fr)}}
 .top .art2{grid-template-columns:1fr auto 1fr;min-height:220px;padding-block:24px}.top .art2 b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.25;margin:0}.art2 i{height:120px}
 .reg .xe{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--mute)}
+.doc img{border:1px solid var(--line);background:#fff}.doc a{display:block}
