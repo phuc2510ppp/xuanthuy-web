@@ -12,6 +12,9 @@ shutil.copytree(R/'src/fonts',P/'fonts'); shutil.copytree(R/'src/anh',P/'anh')
 fc=''.join(f'@font-face{{font-family:"Be Vietnam Pro";font-weight:{w};font-display:swap;src:url(fonts/be-vietnam-pro-{s}-{w}-normal.woff2) format("woff2");unicode-range:{u}}}\n' for w in(400,600,800) for s,u in(('vietnamese','U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'),('latin','U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD')))
 (P/'style.css').write_text(fc+(R/'src/base.css').read_text('utf-8'),'utf-8')
 shutil.copy(R/'src/app.js',P/'app.js')
+import hashlib
+V=lambda f:hashlib.md5((P/f).read_bytes()).hexdigest()[:8]
+VC,VJ=V('style.css'),V('app.js')
 (P/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#1f5eff"/><path d="M10 26q1-8 8-8h27q5 0 7 5l4 9v13H10z" fill="#fff"/><path d="M16 23h12v9H16zM32 23h11l4 9H32z" fill="#17306f"/><circle cx="21" cy="46" r="6" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="45" cy="46" r="6" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg>')
 NAV=[('','Trang chủ'),('gioi-thieu/','Giới thiệu'),('hoc-phi/','Học phí'),('huong-dan/','Hướng dẫn'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
 urls=[]
@@ -31,14 +34,14 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
 <meta property="og:type" content="{'article' if ngay else 'website'}"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{C['ten_web']}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{B}/{path}">
 <meta property="og:image" content="{B}/anh/{og}.webp">
 <meta name="theme-color" content="#0f172a"><link rel="icon" href="{r}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{r}style.css">{''.join(map(ld,data))}</head>
+<link rel="stylesheet" href="{r}style.css?v={VC}">{''.join(map(ld,data))}</head>
 <body data-zalo="{Z}">
 <header><div class="in"><a class="brand" href="{r or './'}"><b>{C['ten_web']}</b><span>Học và thi bằng lái tại Phủ Lý, Hà Nam cũ</span></a><nav aria-label="Menu chính">{nav}<a href="{r}#dang-ky">Đăng ký</a></nav></div></header>
 <main>{body}</main>
 <footer class="band"><div class="in"><div><h2>{C['ten_web']}</h2><p>Trang tuyển sinh riêng, giới thiệu học viên cho trung tâm và nhận hoa hồng. Đây không phải trang của cơ quan nhà nước.</p></div><div><p><b>Nơi học và nộp hồ sơ</b><br>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)<br>{C['dia_chi']}</p><p><a href="{C['ban_do']}">Xem trên Google Maps</a></p></div><div><p><b>Tư vấn và đăng ký</b><br><a href="{Z}" target="_blank" rel="noopener">Nhắn Zalo {C['dien_thoai']}</a><br><a href="{T}">Gọi {C['dien_thoai']}</a></p><p><a href="{r}quyen-rieng-tu/">Quyền riêng tư</a></p></div></div></footer>
 <div class="bot"><div class="pan" id="pan" role="dialog" aria-label="Hỏi nhanh" hidden><h2>Hỏi nhanh</h2><div class="log" id="log" aria-live="polite"></div><div class="ch" id="ch"></div></div></div>
 <nav class="bar" aria-label="Thao tác nhanh"><div><a class="a" href="{Z}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="b" href="{T}">Gọi điện</a><button type="button" id="mo" aria-expanded="false" aria-controls="pan">Hỏi nhanh</button></div></nav>
-<script type="application/json" id="qa">{qa}</script><script src="{r}app.js"></script>
+<script type="application/json" id="qa">{qa}</script><script src="{r}app.js?v={VJ}"></script>
 </body></html>'''
     f=P/path/'index.html' if path!='404' else P/'404.html'; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h,'utf-8')
     if index: urls.append((path,ngay or C['cap_nhat']))

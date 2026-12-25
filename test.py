@@ -9,7 +9,7 @@ for f in P.rglob('*.html'):
     if re.search(r'class="wait"|\{r\}|\{zalo\}|\{(A1|A|B|C1)\}|<input|<form',s): bad.append((str(f),'sót'))
     for h in re.findall(r'(?:href|src)="([^"]+)"',s):
         if re.match('https?:|tel:',h): continue
-        t=h.split('#')[0]; q=(P/t.lstrip('/')) if t.startswith('/') else f.parent/t
+        t=h.split('#')[0].split('?')[0]; q=(P/t.lstrip('/')) if t.startswith('/') else f.parent/t
         if not (q/'index.html' if q.is_dir() else q).exists(): bad.append((str(f),h))
 try:
   with sync_playwright() as p:
