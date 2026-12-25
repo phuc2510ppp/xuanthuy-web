@@ -85,8 +85,8 @@ picture{display:block}
 /* Vệt sáng quét qua khối xanh */
 .hero,.about,.art2,.steps .now,.btn:not(.y):not(.o),.bar .a{position:relative;overflow:hidden}
 .hero>.in,.about>.in,.art2>*,.steps .now>*{position:relative;z-index:1}
-.hero::before,.about::before,.art2::before,.steps .now::before,.btn:not(.y):not(.o)::before,.bar .a::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 30%,#ffffff14 42%,#ffffff33 50%,#ffffff14 58%,transparent 70%);transform:translateX(-150%) skewX(-14deg);animation:quet 7s ease-in-out infinite}
-.btn:not(.y):not(.o)::before,.bar .a::before{background:linear-gradient(90deg,transparent 30%,#ffffff70 50%,transparent 70%);animation-duration:5s;animation-delay:1.5s}
+.hero::before,.about::before,.art2::before,.steps .now::before,.btn:not(.y):not(.o)::before,.bar .a::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 30%,#ffffff14 42%,#ffffff33 50%,#ffffff14 58%,transparent 70%);transform:translateX(-150%) skewX(-14deg);animation:quet 7s linear infinite}
+.btn:not(.y):not(.o)::before,.bar .a::before{background:linear-gradient(90deg,transparent 30%,#ffffff70 50%,transparent 70%);animation-duration:4.5s;animation-delay:1.5s}
 .about::before,.art2::before{animation-delay:.8s}
-@keyframes quet{0%{transform:translateX(-150%) skewX(-14deg)}40%,100%{transform:translateX(150%) skewX(-14deg)}}
+@keyframes quet{0%{transform:translateX(-150%) skewX(-14deg)}55%,100%{transform:translateX(150%) skewX(-14deg)}}
 @media(prefers-reduced-motion:reduce){.hero::before,.about::before,.art2::before,.steps .now::before,.btn::before,.bar .a::before{display:none!important}}
