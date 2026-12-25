@@ -21,7 +21,7 @@ TRA=('Phòng CSGT Công an tỉnh Ninh Bình: tra kết quả và lịch sát h�
 LICH=('Thông báo lịch sát hạch tháng 1/2027 của Phòng CSGT Công an tỉnh Ninh Bình','https://www.facebook.com/photo/?fbid=122166773870996361')
 DB=('Cục Đường bộ Việt Nam: danh sách cơ sở đào tạo lái xe','https://drvn.gov.vn/upload/2006538/fck/view.pdf')
 MOI=[
-dict(url='san-thi-phu-ly-ha-nam',muc='Sân thi',k='xm',ngay=N,ten='Sân thi bằng lái xe ở Phủ Lý, Hà Nam cũ nằm ở đâu?',
+dict(url='san-thi-phu-ly-ha-nam',muc='Sân thi',k='xm',ngay=N,ten='Sân thi bằng lái xe ở Phủ Lý, Ninh Bình nằm ở đâu?',
  tom='Hai nơi thi tại phường Hà Nam, nơi nào thi xe máy, nơi nào thi ô tô, và cách chuẩn bị trước khi đến.',
  lead='Khu Phủ Lý cũ có hai nơi tổ chức thi, đều thuộc phường Hà Nam: sân Việt Úc ở tổ dân phố Mạc và Trung tâm đào tạo sát hạch lái xe Hà Nam ở Hoàng Lý. Tháng 1/2027, xe máy thi ngày 17/1 và 26/1, ô tô thi ngày 14/1, 20/1 và 29/1.',
  than=viet(bang(['Nơi thi','Địa chỉ','Thi gì trong tháng 1/2027'],['<b>Trường trung cấp nghề GT và XD Việt Úc</b>','Tổ dân phố Mạc, phường Hà Nam<br><span class="small">trước là thôn Mạc, xã Tiên Tân, Phủ Lý</span>','Ô tô: 14/1, 20/1, 29/1<br>Xe máy: 26/1'],['<b>Trung tâm đào tạo sát hạch lái xe Hà Nam</b>','Hoàng Lý, phường Hà Nam','Xe máy: 17/1, 26/1']),
@@ -48,7 +48,7 @@ dict(url='san-thi-ninh-binh',muc='Sân thi',k='chung',ngay=N,ten='Các sân thi 
  tom='12 điểm thi xe máy, ô tô có lịch trong tháng 1/2027, chia theo khu Hà Nam cũ, Ninh Bình cũ và Nam Định cũ.',
  lead='Tháng 1/2027, tỉnh Ninh Bình có 12 điểm thi bằng lái. Khu Hà Nam cũ có 2 điểm, Ninh Bình cũ có 4 điểm, Nam Định cũ có 6 điểm. Có điểm chỉ thi xe máy, có điểm chỉ thi ô tô.',
  than=viet('## Khu Hà Nam cũ',bang(['Nơi thi','Ở đâu','Thi gì'],['Trường TC nghề GT và XD Việt Úc','TDP Mạc, phường Hà Nam','Ô tô và xe máy'],['TT đào tạo sát hạch lái xe Hà Nam','Hoàng Lý, phường Hà Nam','Xe máy']),
- 'Chi tiết từng nơi ở bài <a href="{r}san-thi-phu-ly-ha-nam/">sân thi ở Phủ Lý, Hà Nam cũ</a>.\n## Khu Ninh Bình cũ',bang(['Nơi thi','Ở đâu','Thi gì'],['TT GDNN Nam Tam Điệp','Phường Trung Sơn','Ô tô và xe máy'],['Trường GTVT, cơ sở Hoa Lư','Phường Hoa Lư','Xe máy'],['TT dạy nghề GTVT Thành Nam','Đường Triệu Việt Vương, phường Hoa Lư','Ô tô và xe máy'],['Trường CĐ Cơ điện, nông nghiệp và Môi trường','TDP Đồi cao 2, phường Yên Thắng','Ô tô']),
+ 'Chi tiết từng nơi ở bài <a href="{r}san-thi-phu-ly-ha-nam/">sân thi ở Phủ Lý, Ninh Bình</a>.\n## Khu Ninh Bình cũ',bang(['Nơi thi','Ở đâu','Thi gì'],['TT GDNN Nam Tam Điệp','Phường Trung Sơn','Ô tô và xe máy'],['Trường GTVT, cơ sở Hoa Lư','Phường Hoa Lư','Xe máy'],['TT dạy nghề GTVT Thành Nam','Đường Triệu Việt Vương, phường Hoa Lư','Ô tô và xe máy'],['Trường CĐ Cơ điện, nông nghiệp và Môi trường','TDP Đồi cao 2, phường Yên Thắng','Ô tô']),
  '## Khu Nam Định cũ',bang(['Nơi thi','Ở đâu','Thi gì'],['Trường GTVT','Phường Trường Thi','Ô tô và xe máy'],['Trường GTVT','Xã Hải Hưng','Xe máy'],['Trường Trung cấp Đại Lâm','Quốc lộ 10, phường Thiên Trường','Ô tô và xe máy'],['TT đào tạo, sát hạch lái xe Yên Phong','Xã Ý Yên','Xe máy'],['Trường Trung cấp công nghệ số 8','Phường Vị Khê','Xe máy'],['TT số 3, Trường CĐ nghề số 20','Phường Vị Khê','Xe máy']),
  '''Cột "Thi gì" lấy theo lịch tháng 1/2027. Tháng khác có thể khác. Ngày cụ thể xem ở <a href="{r}lich-thi/">lịch thi tháng 1/2027</a>.
  ## Tôi ở Hà Nam cũ có phải xuống Ninh Bình, Nam Định thi không?
@@ -61,7 +61,7 @@ dict(url='san-thi-ninh-binh',muc='Sân thi',k='chung',ngay=N,ten='Các sân thi 
  Phòng CSGT Công an tỉnh Ninh Bình ở đường Đinh Tất Miễn, phường Hoa Lư. Số hỏi về bằng lái là 0908 310 186.'''),
  noi='Bạn ở quanh Phủ Lý thì học ngay gần nhà. Trung tâm lo hồ sơ, xếp danh sách thi và nhắn lịch cho bạn.',
  nguon=[LICH,DB,TRA]),
-dict(url='tra-ket-qua-thi-bang-lai',muc='Thủ tục',k='xm',ngay=N,ten='Tra kết quả thi bằng lái xe Ninh Bình, Hà Nam cũ ở đâu?',
+dict(url='tra-ket-qua-thi-bang-lai',muc='Thủ tục',k='xm',ngay=N,ten='Tra kết quả thi bằng lái xe Ninh Bình ở đâu?',
  tom='Trang tra kết quả của Công an tỉnh, cần nhập gì và khi nào có bằng trên điện thoại.',
  lead='Bạn vào trang tra kết quả sát hạch của Phòng CSGT Công an tỉnh Ninh Bình, chọn hạng xe, nơi thi, rồi nhập số báo danh và ngày thi.',
  than=viet('''## Các bước tra kết quả
@@ -353,4 +353,4 @@ dict(url='di-lam-hoc-lai-o-to',muc='Học ô tô',k='oto',ngay=N,anh=('dao-tao',
  noi='Bạn nhắn Zalo giờ làm và ngày nghỉ của mình để được xếp thử một lịch học.',
  nguon=[('Phiếu đăng ký học lái ô tô của trung tâm','https://forms.gle/RFe4dc29gJBNsjcF9')]),
 ]
-THU_TU=['lich-thi','san-thi-phu-ly-ha-nam','thi-bang-lai-2027','on-ly-thuyet-a1','thi-thuc-hanh-a1','di-lam-hoc-lai-o-to','san-thi-ninh-binh','hoc-bang-xe-may-mat-bao-lau','ngay-di-thi-bang-lai','sa-hinh-o-to-hang-b','khong-co-bang-lai-phat-bao-nhieu','xac-thuc-dien-tu-khi-thi','hoc-lai-xe-o-to','hoc-bang-lai-hang-a','chay-dat-la-gi','hoc-bang-lai-cho-cong-nhan-dong-van','thi-a1-can-gi','gia-thi-a1','tra-ket-qua-thi-bang-lai','xe-dien-co-can-bang-lai','can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
+THU_TU=['lich-thi','lich-thi-xe-may-ninh-binh','lich-thi-o-to-ninh-binh','san-thi-phu-ly-ha-nam','thi-bang-lai-2027','on-ly-thuyet-a1','thi-thuc-hanh-a1','di-lam-hoc-lai-o-to','san-thi-ninh-binh','hoc-bang-xe-may-mat-bao-lau','ngay-di-thi-bang-lai','sa-hinh-o-to-hang-b','khong-co-bang-lai-phat-bao-nhieu','xac-thuc-dien-tu-khi-thi','hoc-lai-xe-o-to','hoc-bang-lai-hang-a','chay-dat-la-gi','hoc-bang-lai-cho-cong-nhan-dong-van','thi-a1-can-gi','gia-thi-a1','tra-ket-qua-thi-bang-lai','xe-dien-co-can-bang-lai','can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
