@@ -1,0 +1,1 @@
+def bang(dau,*h): return '<div class="scroll"><table>'+('<thead><tr>'+''.join(f'<th>{x}</th>' for x in dau)+'</tr></thead>' if dau else '')+'<tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for r in h)+'</tbody></table></div>'

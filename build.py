@@ -3,7 +3,7 @@
 import json,shutil,html,re
 from pathlib import Path
 R=Path(__file__).parent; C=json.loads((R/'config.json').read_text('utf-8')); P=R/'public'
-from noidung import BAI,HOI,trang_chu,hoc_phi,chinh_sach,lien_he,gioi_thieu,anh
+from noidung import BAI,HOI,trang_chu,hoc_phi,chinh_sach,lien_he,gioi_thieu,anh,dua_don
 B=C['dia_chi_web'].rstrip('/'); Z='https://zalo.me/'+C['zalo']; T='tel:'+C['dien_thoai'].replace(' ','')
 D=lambda s:'/'.join(str(int(x)) for x in reversed(s.split('-')))
 E=html.escape
@@ -15,12 +15,13 @@ shutil.copy(R/'src/app.js',P/'app.js')
 import hashlib
 V=lambda f:hashlib.md5((P/f).read_bytes()).hexdigest()[:8]
 VC,VJ=V('style.css'),V('app.js')
-NAV=[('','Trang chủ'),('gioi-thieu/','Giới thiệu'),('hoc-phi/','Học phí'),('tin-tuc/','Tin tức'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
+NAV=[('','Trang chủ'),('gioi-thieu/','Giới thiệu'),('dua-don/','Đưa đón'),('hoc-phi/','Học phí'),('tin-tuc/','Tin tức'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
 urls=[]
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='san-tap-xe-chip'):
     r='../'*path.count('/') if r is None else r
     for k,v in C['gia'].items(): body=body.replace('{'+k+'}',v)
+    for k,v in C['lien_ket'].items(): body=body.replace('{'+k+'}',E(v))
     body=body.replace('{r}',r).replace('{zalo}',Z).replace('{tel}',T)
     nav=''.join(f'<a href="{r+u or "./"}"{" aria-current=page" if u==on else ""}>{t}</a>' for u,t in NAV)
     qa=json.dumps([[q,re.sub('<[^>]+>','',a)] for q,a in HOI],ensure_ascii=False).replace('<','\\u003c')
@@ -37,7 +38,7 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
 <body data-zalo="{Z}">
 <header><div class="in"><a class="brand" href="{r or './'}"><img src="{r}anh/logo.webp" width="144" height="144" alt="Logo trung tâm đào tạo thi cấp GPLX Xuân Thủy"><span class="ten"><b>{C['ten_web']}</b><span>Học và thi bằng lái tại Phủ Lý, Hà Nam cũ</span></span></a><nav aria-label="Menu chính">{nav}<a href="{r}#dang-ky">Đăng ký</a></nav></div></header>
 <main>{body}</main>
-<footer class="band"><div class="in"><div><img class="lg" src="{r}anh/logo.webp" width="144" height="144" alt="" loading="lazy"><h2>{C['ten_web']}</h2><p>Trang tuyển sinh riêng, giới thiệu học viên cho trung tâm và nhận hoa hồng. Đây không phải trang của cơ quan nhà nước.</p></div><div><p><b>Nơi học và nộp hồ sơ</b><br>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)<br>{C['dia_chi']}</p><p><a href="{C['ban_do']}">Xem trên Google Maps</a></p></div><div><p><b>Tư vấn và đăng ký</b><br><a href="{Z}" target="_blank" rel="noopener">Nhắn Zalo {C['dien_thoai']}</a><br><a href="{T}">Gọi {C['dien_thoai']}</a></p><p><a href="{r}quyen-rieng-tu/">Quyền riêng tư</a></p></div></div></footer>
+<footer class="band"><div class="in"><div><img class="lg" src="{r}anh/logo.webp" width="144" height="144" alt="" loading="lazy"><h2>{C['ten_web']}</h2><p>Trang tuyển sinh riêng, giới thiệu học viên cho trung tâm và nhận hoa hồng. Đây không phải trang của cơ quan nhà nước.</p></div><div><p><b>Nơi học và nộp hồ sơ</b><br>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)<br>{C['dia_chi']}</p><p><a href="{C['ban_do']}">Xem trên Google Maps</a></p></div><div><p><b>Tư vấn và đăng ký</b><br><a href="{Z}" target="_blank" rel="noopener">Nhắn Zalo {C['dien_thoai']}</a><br><a href="{T}">Gọi {C['dien_thoai']}</a></p><p><a href="{E(C['lien_ket']['nophoso'])}" target="_blank" rel="noopener">Nộp hồ sơ xe máy</a><br><a href="{E(C['lien_ket']['hoconline'])}" target="_blank" rel="noopener">Học lý thuyết online</a><br><a href="{E(C['lien_ket']['nhaphoc'])}" target="_blank" rel="noopener">Xem hồ sơ của tôi</a></p><p><a href="{r}quyen-rieng-tu/">Quyền riêng tư</a></p></div></div></footer>
 <div class="bot"><div class="pan" id="pan" role="dialog" aria-label="Hỏi nhanh" hidden><h2>Hỏi nhanh</h2><div class="log" id="log" aria-live="polite"></div><div class="ch" id="ch"></div></div></div>
 <nav class="bar" aria-label="Thao tác nhanh"><div><a class="a" href="{Z}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="b" href="{T}">Gọi điện</a><button type="button" id="mo" aria-expanded="false" aria-controls="pan">Hỏi nhanh</button></div></nav>
 <script type="application/json" id="qa">{qa}</script><script src="{r}app.js?v={VJ}"></script>
@@ -53,15 +54,25 @@ cats=['Tất cả']+list(dict.fromkeys(b['muc'] for b in BAI))
 art2='<div class="art2" aria-hidden="true"><div><small>Xe máy<br>P. Hà Nam</small><b>17/1</b><b>26/1</b></div><i></i><div class="to"><small>Ô tô<br>P. Hà Nam</small><b>14/1</b><b>20/1</b><b>29/1</b></div></div>'
 trang('tin-tuc/','Tin tức giấy phép lái xe: lịch thi, quy định mới, đổi bằng','Lịch thi bằng lái ở Phủ Lý, quy định mới về thi, đổi bằng, cấp lại, các hạng giấy phép lái xe. Cập nhật khi có thay đổi.',
  '<div class="band"><div class="in"><h1>Tin tức giấy phép lái xe</h1><p>Lịch thi khu vực Phủ Lý, quy định mới, đổi bằng và các hạng. Quy định thay đổi thì chúng tôi sửa bài và ghi lại ngày cập nhật.</p><div class="cats" id="cats" role="group" aria-label="Chuyên mục">'+''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{c}</button>' for i,c in enumerate(cats))+f'</div><div id="paper"><div class="paper"><a class="top" href="{{r}}{b0["url"]}/" data-c="{b0["muc"]}">{art2}<small>{b0["muc"]}, {D(b0["ngay"])}</small><h2>{b0["ten"]}</h2><span>{b0["tom"]}</span></a><div class="side">'+''.join(map(the,bs[:3]))+'</div></div><div class="side luoi">'+''.join(map(the,bs[3:]))+'</div></div></div></div>','tin-tuc/',[vun(('Trang chủ',''),('Tin tức','tin-tuc/'))])
+L=lambda k,t:f'<a href="{{{k}}}" target="_blank" rel="noopener">{t}</a>'
+loai=lambda b:b.get('k') or ('oto' if b['muc']=='Học ô tô' else 'chung' if b['muc'] in('Đổi bằng','Các hạng','Quy định mới') else 'xm')
+SAO='4,9 sao từ 216 đánh giá trên Google Maps (24/12/2026)'
+CUOI={'xm':('Đang tính học bằng xe máy ở Phủ Lý?',[f'{L("hoconline","Học lý thuyết online")}, rảnh lúc nào học lúc đó','<a href="{r}dua-don/">Xe đón đi làm hồ sơ, tập xe</a>, ngày nào cũng có',f'{L("tapxe","Hẹn giờ tập xe chip")} trước khi thi','Học phí A1 {A1}, A {A}, chưa gồm khám sức khỏe',SAO],('nophoso','Nộp hồ sơ online')),
+'oto':('Đang tính học lái ô tô ở Phủ Lý?',['Học phí hạng B {B}, C1 {C1}, nộp trước 50%','Đã gồm tiền <a href="{r}chay-dat-la-gi/">chạy DAT</a>',f'{L("hoconline","Lý thuyết học online")}, thực hành cuối tuần hoặc ngoài giờ','Đi từ 2 người giảm 500.000đ mỗi người','Giáo viên đưa đón ngày thi'],('formoto','Điền phiếu học ô tô')),
+'chung':('Cần học bằng lái ở Phủ Lý?',['Xe máy: A1 {A1}, A {A}','Ô tô: B {B}, C1 {C1}',f'{L("hoconline","Lý thuyết học online")}','<a href="{r}dua-don/">Xe đón đi làm hồ sơ</a>, ngày nào cũng có',SAO],None)}
+def cuoi(b):
+    h,ds,nut=CUOI[loai(b)]
+    return f'<div class="band about"><div class="in"><div><h2>{h}</h2><p>{b["noi"]}</p><p>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy), {C["dia_chi"]}.</p><div class="row"><a class="btn y" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>'+(f'<a class="btn o" href="{{{nut[0]}}}" target="_blank" rel="noopener">{nut[1]}</a>' if nut else '<a class="btn o" href="{r}gioi-thieu/">Xem trung tâm</a>')+'</div></div><ul>'+''.join(f'<li>{x}</li>' for x in ds)+'</ul></div></div>'
 for b in BAI:
-    khac=[x for x in BAI if x is not b]; i=BAI.index(b); khac=(khac[i:]+khac[:i])[:3]
+    khac=[x for x in BAI if x is not b]; i=BAI.index(b); khac=khac[i:]+khac[:i]; khac=sorted(khac,key=lambda x:loai(x)!=loai(b))[:4]
     ng=''.join(f'<li><a href="{u}">{t}</a></li>' for t,u in b['nguon'])
     trang(b['url']+'/',b['ten'],b['tom'],f'''<div class="band"><article class="in"><div class="art"><p class="crumb"><a href="{{r}}tin-tuc/">Tin tức</a>, {b["muc"].lower()}</p><h1>{b["ten"]}</h1><p class="small">Cập nhật <time datetime="{b["ngay"]}">{D(b["ngay"])}</time></p><p class="lead">{b["lead"]}</p>{anh(*b["anh"],to=True) if b.get("anh") else ""}</div>{b["than"]}{f'<div class="art"><h2>Nguồn tham khảo</h2><ul class="small">{ng}</ul></div>' if ng else ''}</article></div>
-<div class="band about"><div class="in"><div><h2>Học ở đâu tại Phủ Lý?</h2><p>{b["noi"]}</p><p>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy), {C["dia_chi"]}.</p><div class="row"><a class="btn y" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a><a class="btn o" href="{{r}}gioi-thieu/">Xem trung tâm</a></div></div><ul><li>Nhóm từ 3 người học xe máy có xe đón</li><li>Lý thuyết A1, A học online</li><li>4,9 sao từ 216 đánh giá trên Google Maps (24/12/2026)</li></ul></div></div>
+{cuoi(b)}
 <div class="band"><div class="in"><h2>Bài khác</h2><div class="more">{"".join(f'<a href="{{r}}{x["url"]}/">{x["ten"]}</a>' for x in khac)}</div></div></div>''','tin-tuc/',
     [{"@context":"https://schema.org","@type":"Article","headline":b['ten'],"description":b['tom'],"datePublished":b['ngay'],"dateModified":b['ngay'],"inLanguage":"vi","mainEntityOfPage":f'{B}/{b["url"]}/',"image":f'{B}/anh/{(b.get("anh") or ("san-tap-xe-chip",))[0]}.webp',"author":{"@type":"Organization","name":C['ten_web'],"url":B+'/',"logo":B+'/anh/logo.png'}},vun(('Trang chủ',''),('Tin tức','tin-tuc/'),(b['ten'],b['url']+'/'))],ngay=b['ngay'],og=(b.get('anh') or ('san-tap-xe-chip',))[0])
 trang('hoi-dap/','Hỏi đáp về học và thi bằng lái','Học phí A1, xe đón, giấy tờ, học lý thuyết, thi trượt, bằng hết hạn: trả lời ngắn các câu hay hỏi khi học lái xe ở Phủ Lý.','<div class="band"><div class="in faq"><h1>Hỏi đáp</h1>'+''.join(f'<details open><summary>{q}</summary><p>{a}</p></details>' for q,a in HOI)+'<div class="row" style="margin-top:24px"><a class="btn" href="{zalo}" target="_blank" rel="noopener">Hỏi thêm qua Zalo</a></div></div></div>','hoi-dap/',[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in HOI]}])
 trang('gioi-thieu/','Giới thiệu trung tâm GPLX Xuân Thủy ở Phủ Lý','Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy): văn phòng, lớp lý thuyết, sân tập xe chip, xe tập lái, địa chỉ và bản đồ.',gioi_thieu(C),'gioi-thieu/',[vun(('Trang chủ',''),('Giới thiệu','gioi-thieu/'))],og='van-phong')
+trang('dua-don/','Xe đưa đón học lái xe ở Phủ Lý: giờ đón, phạm vi, quy trình','Xe đón tất cả các ngày trong tuần, trong khoảng 30–40 km quanh Phủ Lý, đưa đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Nhóm từ 3 người, ít hơn thì ghép.',dua_don(C),'dua-don/',[vun(('Trang chủ',''),('Đưa đón','dua-don/'))],og='xe-dua-don')
 trang('lien-he/','Liên hệ và chỉ đường đến trung tâm GPLX Xuân Thủy',f'{C["dia_chi"]}. Zalo và điện thoại {C["dien_thoai"]}. Giờ mở cửa và đường đi.',lien_he(C),'lien-he/',[vun(('Trang chủ',''),('Liên hệ','lien-he/'))])
 trang('quyen-rieng-tu/','Quyền riêng tư','Trang này không thu, không lưu thông tin cá nhân của người xem.',chinh_sach(C))
 trang('404','Không tìm thấy trang','Trang không tồn tại.','<div class="band"><div class="in"><h1>Không tìm thấy trang này</h1><p>Địa chỉ có thể đã đổi. Bạn xem danh sách bài hướng dẫn hoặc nhắn Zalo để hỏi.</p><div class="row"><a class="btn" href="{r}tin-tuc/">Xem tin tức</a><a class="btn o" href="{r}">Về trang chủ</a></div></div></div>',index=False,r='/')

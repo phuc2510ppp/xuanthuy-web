@@ -17,5 +17,13 @@
   "cap_nhat": "2026-12-25",
   "dien_thoai": "0986 106 999",
   "dia_chi": "Số 99 Thiên Phú, KĐT Tiến Lộc, Phù Vân, Ninh Bình",
-  "ban_do": "https://maps.app.goo.gl/frsiFv85x7BLcYgw7"
+  "ban_do": "https://maps.app.goo.gl/frsiFv85x7BLcYgw7",
+  "lien_ket": {
+    "nophoso": "https://script.google.com/macros/s/AKfycbw4T29E8_dAqPiqTssezRDMkSCvxAjN9ZSEkrwoXc3qjWTn5hO_fOj-og-1aI_aq_9q/exec?view=register",
+    "tapxe": "https://script.google.com/macros/s/AKfycbw4T29E8_dAqPiqTssezRDMkSCvxAjN9ZSEkrwoXc3qjWTn5hO_fOj-og-1aI_aq_9q/exec?view=service&service=chip_practice",
+    "nhaphoc": "https://script.google.com/macros/s/AKfycbw4T29E8_dAqPiqTssezRDMkSCvxAjN9ZSEkrwoXc3qjWTn5hO_fOj-og-1aI_aq_9q/exec?view=login",
+    "hoconline": "https://hoc-gplx-xuanthuy.web.app",
+    "formoto": "https://forms.gle/RFe4dc29gJBNsjcF9",
+    "webcu": "https://gplx-xuanthuy.web.app"
+  }
 }

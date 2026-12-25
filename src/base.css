@@ -90,3 +90,7 @@ picture{display:block}
 .about::before,.art2::before{animation-delay:.8s}
 @keyframes quet{0%{transform:translateX(-150%) skewX(-14deg)}55%,100%{transform:translateX(150%) skewX(-14deg)}}
 @media(prefers-reduced-motion:reduce){.hero::before,.about::before,.art2::before,.steps .now::before,.btn::before,.bar .a::before{display:none!important}}
+.dd{margin:22px 0 0}.dd div{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid #ffffff38}.dd div:last-child{border-bottom:1px solid #ffffff38}.dd dt{color:#bcd6ff}.dd dd{margin:0;font-weight:600}
+.trip.sau{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.trip.sau{grid-template-columns:minmax(0,1fr)}}
+.about ul a{color:#dbeafe;text-decoration:underline}
+@media(max-width:760px){.luoi a span{display:none}}
