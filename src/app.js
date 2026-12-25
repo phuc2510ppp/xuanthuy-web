@@ -1,0 +1,29 @@
+{
+const $=i=>document.getElementById(i),Z=document.body.dataset.zalo;
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
+// Ô soạn tin nhắn ở trang chủ: không gửi, không lưu gì, chỉ chép vào máy khách
+if($('hang')){
+  const oto=()=>/^(B|C1)$/.test($('hang').value);
+  const ve=()=>{const n=+$('so').value;
+    $('seat').innerHTML=oto()?'':[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')+(n>=3?'Đủ chuyến, xe đón tận nơi':`Còn thiếu ${3-n} người, chúng tôi ghép giúp`);
+    $('msg').textContent=`Mình xem trên web, muốn học hạng ${$('hang').value}. Mình ở ${$('kv').value}, đi ${$('so').selectedOptions[0].text}. Tư vấn giúp mình nhé.`};
+  ['hang','kv','so'].forEach(i=>$(i).onchange=ve);ve();
+  $('gui').onclick=()=>copy($('msg').textContent).then(ok=>{$('done').textContent=ok?'Đã chép tin nhắn. Trong Zalo, bạn dán vào ô chat rồi gửi.':'Máy không cho chép tự động. Bạn giữ vào tin nhắn ở trên để chép rồi dán vào Zalo.'});
+}
+// Lịch thi: làm mờ ngày đã qua
+{const d=new Date(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`;
+document.querySelectorAll('tr[data-d]').forEach(r=>{if(r.dataset.d<t){r.classList.add('qua');r.cells[0].append(' (đã qua)')}})}
+// Lọc chuyên mục
+if($('cats'))$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#paper [data-c]').forEach(x=>x.hidden=c!=='Tất cả'&&x.dataset.c!==c)};
+// Hỏi nhanh: chỉ trả lời bằng nút bấm từ câu hỏi có sẵn
+const QA=JSON.parse($('qa').textContent),pan=$('pan'),mo=$('mo');
+const add=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('log').append(p);$('log').scrollTop=1e6};
+const chips=a=>$('ch').replaceChildren(...a.map(([t,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{add(t,1);fn()};return b}));
+const zalo=t=>{add('Mình soạn sẵn tin nhắn: "'+t+'"');chips([['Hỏi câu khác',menu]]);const a=document.createElement('a');a.className='btn';a.href=Z;a.target='_blank';a.rel='noopener';a.textContent='Chép và mở Zalo';a.onclick=()=>copy(t);$('ch').prepend(a)};
+const KV=['Phủ Lý','Duy Tiên, Đồng Văn','Kim Bảng','Thanh Liêm','Bình Lục','Lý Nhân'];
+const xe=()=>{add('Bạn đi mấy người?');chips([['1 người','Mình ghép bạn với nhóm gần đó, đủ 3 người là xe chạy.'],['2 người','Còn thiếu 1 người là đủ chuyến, mình ghép giúp.'],['Từ 3 người','Đủ chuyến rồi, xe đón tận nơi.']].map(([n,r])=>[n,()=>{add(r+' Bạn ở khu nào?');chips(KV.map(k=>[k,()=>zalo(`Mình xem trên web, muốn học hạng A1. Mình ở ${k}, đi ${n.toLowerCase()}. Tư vấn giúp mình nhé.`)]))}]))};
+const menu=()=>chips([...QA.map(([q,t])=>[q,()=>{add(t);chips([['Hỏi lịch xe đón',xe],['Hỏi câu khác',menu]])}]),['Hỏi lịch xe đón',xe]]);
+const dong=()=>{pan.hidden=true;mo.setAttribute('aria-expanded',false);mo.textContent='Hỏi nhanh'};
+mo.onclick=()=>{if(!pan.hidden)return dong();pan.hidden=false;mo.setAttribute('aria-expanded',true);mo.textContent='Đóng';if(!$('log').children.length){add('Chào bạn, đây là trả lời tự động. Bạn muốn hỏi gì?');menu()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus()}});
+}

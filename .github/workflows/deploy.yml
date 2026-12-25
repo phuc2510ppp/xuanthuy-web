@@ -1,0 +1,27 @@
+name: Dua web len Firebase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: xuanthuy-gplx
+      FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chan ghi de trang trung tam
+        run: |
+          test "$PROJECT_ID" != "gplx-xuanthuy"
+          grep -q "https://$PROJECT_ID.web.app" config.json
+      - run: python3 build.py
+      - name: Dua len
+        run: |
+          printf '%s' "$FIREBASE_KEY" > "$RUNNER_TEMP/key.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          npx -y firebase-tools@14 deploy --only hosting --project "$PROJECT_ID" --non-interactive
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.json"

@@ -1,0 +1,21 @@
+{
+  "_ghi_chu": "Sửa ở đây rồi chạy: python3 build.py",
+  "dia_chi_web": "https://xuanthuy-gplx.web.app",
+  "ten_web": "GPLX Xuân Thủy",
+  "zalo": "0986106999",
+  "gia": {
+    "A1": "950.000đ",
+    "A": "1.990.000đ",
+    "B": "16.500.000đ",
+    "C1": "21.000.000đ"
+  },
+  "voucher": {
+    "bat": false,
+    "di_mot_minh": "30.000đ",
+    "nhom_tu_3": "50.000đ"
+  },
+  "cap_nhat": "2026-12-25",
+  "dien_thoai": "0986 106 999",
+  "dia_chi": "Số 99 Thiên Phú, KĐT Tiến Lộc, Phù Vân, Ninh Bình",
+  "ban_do": "https://maps.app.goo.gl/frsiFv85x7BLcYgw7"
+}
