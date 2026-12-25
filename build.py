@@ -43,6 +43,7 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
 <div class="bot"><div class="pan" id="pan" role="dialog" aria-label="Hỏi nhanh" hidden><h2>Hỏi nhanh</h2><div class="log" id="log" aria-live="polite"></div><div class="ch" id="ch"></div></div></div>
 <nav class="bar" aria-label="Thao tác nhanh"><div><a class="a" href="{Z}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="b" href="{T}">Gọi điện</a><button type="button" id="mo" aria-expanded="false" aria-controls="pan">Hỏi nhanh</button></div></nav>
 <script type="application/json" id="qa">{qa}</script><script src="{r}app.js?v={VJ}"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{C['cloudflare_token']}"}}'></script>
 </body></html>'''
     f=P/path/'index.html' if path!='404' else P/'404.html'; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h,'utf-8')
     if index: urls.append((path,ngay or C['cap_nhat']))
