@@ -51,7 +51,7 @@ trang('hoc-phi/','Học phí thi bằng lái A1, A, B, C1 ở Phủ Lý',f'Học
 b0,*bs=BAI
 the=lambda b:f'<a href="{{r}}{b["url"]}/" data-c="{b["muc"]}"><small>{b["muc"]}, {D(b["ngay"])}</small><b>{b["ten"]}</b><span>{b["tom"]}</span></a>'
 cats=['Tất cả']+list(dict.fromkeys(b['muc'] for b in BAI))
-art2='<div class="art2" aria-hidden="true"><div><small>Xe máy A1, A</small><b>17/1</b><b>26/1</b></div><i></i><div class="to"><small>Ô tô B, C1</small><b>14/1</b><b>20/1</b><b>29/1</b></div></div>'
+art2='<div class="art2" aria-hidden="true"><div><small>Xe máy<br>P. Hà Nam</small><b>17/1</b><b>26/1</b></div><i></i><div class="to"><small>Ô tô<br>P. Hà Nam</small><b>14/1</b><b>20/1</b><b>29/1</b></div></div>'
 trang('tin-tuc/','Tin tức giấy phép lái xe: lịch thi, quy định mới, đổi bằng','Lịch thi bằng lái ở Phủ Lý, quy định mới về thi, đổi bằng, cấp lại, các hạng giấy phép lái xe. Cập nhật khi có thay đổi.',
  '<div class="band"><div class="in"><h1>Tin tức giấy phép lái xe</h1><p>Lịch thi khu vực Phủ Lý, quy định mới, đổi bằng và các hạng. Quy định thay đổi thì chúng tôi sửa bài và ghi lại ngày cập nhật.</p><div class="cats" id="cats" role="group" aria-label="Chuyên mục">'+''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{c}</button>' for i,c in enumerate(cats))+f'</div><div id="paper"><div class="paper"><a class="top" href="{{r}}{b0["url"]}/" data-c="{b0["muc"]}">{art2}<small>{b0["muc"]}, {D(b0["ngay"])}</small><h2>{b0["ten"]}</h2><span>{b0["tom"]}</span></a><div class="side">'+''.join(map(the,bs[:3]))+'</div></div><div class="side luoi">'+''.join(map(the,bs[3:]))+'</div></div></div></div>','tin-tuc/',[vun(('Trang chủ',''),('Tin tức','tin-tuc/'))])
 for b in BAI:
