@@ -137,6 +137,7 @@ HOI=[('Học phí A1 bao nhiêu?',f'{_C["gia"]["A1"]}, chưa gồm phí khám s�
 *DD,
 ('Cần mang giấy tờ gì?','Căn cước hoặc điện thoại có VNeID. Khám sức khỏe và chụp ảnh làm trong buổi đi xe.'),
 ('Đi thi phải mang giấy tờ gì?','Mang thẻ căn cước gắn chip, thẻ còn nguyên. Từ 1/1/2027 phải <a href="{r}xac-thuc-dien-tu-khi-thi/">xác thực bằng thẻ này</a> trước khi thi.'),
+('Học lái xe xong ở nơi khác, chuyển về đây thi được không?','Được. Bạn đã có giấy xác nhận hoàn thành khóa học thì trung tâm làm hồ sơ chuyển về thi. Xem <a href="{r}chuyen-noi-thi-bang-lai-ve-ha-nam/">cách chuyển nơi thi</a>.'),
 ('Lý thuyết học thế nào?','Học online, rảnh lúc nào học lúc đó. Bạn vào <a href="{hoconline}" target="_blank" rel="noopener">lớp lý thuyết online</a> để xem lịch. Thích học trực tiếp thì đến lớp 12h30 Chủ nhật.'),
 ('Ngày thi xe máy có xe đón không?','Không. Bạn tự đến sân thi. Chúng tôi nhắn trước ngày giờ và địa điểm.'),
 ('Học ô tô hạng B bao nhiêu tiền, bao lâu?',f'Học phí {_C["gia"]["B"]}, nộp trước 50%. Khai giảng sau khoảng 7 ngày từ khi nộp hồ sơ, thi sau khoảng 3 tháng.'),

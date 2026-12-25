@@ -325,25 +325,25 @@ dict(url='sa-hinh-hang-c1',muc='Ôn thi',k='oto',ngay=N,anh=('3d-ghep-doc','Hạ
  ## Chưa có bằng B có học thẳng C1 được không?
  Được, đủ 18 tuổi là học được. C1 lái được cả xe của hạng B. Muốn chạy xe tải nhẹ thì học thẳng C1 đỡ phải nâng hạng sau này. Xem <a href="{r}b-so-tu-dong-hay-so-san/">B hay C1</a>.'''),
  noi='Học phí hạng C1 là {C1}, đã gồm chạy DAT. Bạn nhắn Zalo hỏi ngày khai giảng.',nguon=[('Thư viện Pháp luật: thi thực hành hạng C1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-c1-bao-nhieu-diem-dau-thuc-hanh-138099482.html'),QC]),
-dict(url='chuyen-noi-thi-bang-lai-ve-ha-nam',muc='Thủ tục',k='oto',ngay=N,ten='Học lái xe xong ở nơi khác, muốn chuyển về Hà Nam, Ninh Bình thi có được không?',
- tom='Đã tốt nghiệp khóa học mà chưa thi: giấy tờ cần xin lại, nộp ở đâu và hỏi ai cho chắc.',
- lead='Nếu bạn đã học xong và có giấy xác nhận hoàn thành khóa học thì có thể xin thi ở tỉnh khác, nhưng phải được Phòng CSGT nơi muốn thi nhận hồ sơ. Hãy gọi hỏi trước rồi mới rút giấy tờ. Số hỏi về bằng lái của Phòng CSGT Ninh Bình là 0908 310 186.',
+dict(url='chuyen-noi-thi-bang-lai-ve-ha-nam',muc='Thủ tục',k='oto',ngay=N,ten='Học lái xe xong ở nơi khác, chuyển về Hà Nam, Ninh Bình thi được không?',
+ tom='Được. Đã tốt nghiệp khóa học mà chưa thi thì chuyển về đây thi được, trung tâm nhận làm hồ sơ.',
+ lead='Được. Bạn đã học xong, có giấy xác nhận hoàn thành khóa học thì chuyển về Hà Nam cũ, nay thuộc Ninh Bình, để thi được. Trung tâm Xuân Thủy nhận làm hồ sơ chuyển nơi thi và đã làm cho nhiều người. Bạn nhắn Zalo 0986 106 999 để được xem giấy tờ trước.',
  than=viet('''## "Tốt nghiệp" và "thi sát hạch" khác nhau thế nào?
  - <b>Tốt nghiệp:</b> bài kiểm tra cuối khóa do nơi dạy tổ chức. Đỗ thì được cấp giấy xác nhận hoàn thành khóa học.
  - <b>Sát hạch:</b> kỳ thi do công an tổ chức. Đỗ mới có bằng.
  Người muốn chuyển nơi thi là người đã qua bước một và chưa thi bước hai, hoặc thi trượt.
  ## Quy định nói gì?
- Báo Pháp luật TP.HCM viết hồi tháng 5/2025 rằng người đã tốt nghiệp khóa đào tạo được đăng ký thi ở bất cứ địa phương nào. Thông tư 108/2026/TT-BCA, có từ 1/7/2026, cho cá nhân nộp hồ sơ đề nghị thi đến Phòng CSGT. Thông tư này không ghi rõ chuyện chọn tỉnh, nên bạn cần hỏi Phòng CSGT nơi muốn thi để chắc chắn được nhận.
+ Báo Pháp luật TP.HCM viết hồi tháng 5/2025 rằng người đã tốt nghiệp khóa đào tạo được đăng ký thi ở bất cứ địa phương nào. Thông tư 108/2026/TT-BCA, có từ 1/7/2026, cho cá nhân nộp hồ sơ đề nghị thi đến Phòng CSGT. Phòng CSGT duyệt hồ sơ rồi báo ngày và sân thi.
  ## Hồ sơ gồm những gì?
  - Giấy xác nhận hoàn thành khóa đào tạo hoặc chứng chỉ của nơi bạn học.
  - Giấy khám sức khỏe lái xe còn hạn.
  - Kết quả kỳ thi trước, nếu bạn thi lại.
  - Căn cước gắn chip khi đi thi.
  ## Làm lần lượt thế nào?
- 1. <b>Gọi Phòng CSGT nơi muốn thi,</b> hỏi có nhận người học ở tỉnh khác không, kỳ nào còn chỗ.
+ 1. <b>Nhắn Zalo cho trung tâm,</b> nói bạn học ở đâu, hạng gì, đã thi lần nào chưa.
  1. <b>Hỏi nơi bạn học</b> đã gửi danh sách thi cho bạn chưa. Nếu rồi thì phải rút tên trước, tránh bị xếp hai nơi.
  1. <b>Xin giấy xác nhận hoàn thành khóa học</b> và hỏi dữ liệu của bạn đã được cập nhật lên hệ thống chưa.
- 1. <b>Nộp hồ sơ</b> trước kỳ thi ít nhất 7 ngày làm việc. Nên sớm hơn nhiều vì còn phải bổ sung giấy tờ.
+ 1. <b>Gửi giấy tờ cho trung tâm làm hồ sơ.</b> Hồ sơ phải nộp trước kỳ thi ít nhất 7 ngày làm việc. Nên sớm hơn nhiều vì còn phải bổ sung giấy tờ.
  1. <b>Chờ thông báo</b> ngày giờ và sân thi.
  ## Chưa học xong mà muốn chuyển về đây học tiếp thì sao?
  Khác hẳn. Chuyển nơi học giữa chừng rất khó, vì số giờ và số km đã học gắn với nơi đang dạy bạn. Hãy hỏi nơi cũ trước khi bỏ khóa.
@@ -351,6 +351,6 @@ dict(url='chuyen-noi-thi-bang-lai-ve-ha-nam',muc='Thủ tục',k='oto',ngay=N,te
  Nên tập. Mỗi sân có thứ tự bài và mặt đường khác nhau. Khu Phủ Lý cũ thi ô tô ở sân Việt Úc, phường Hà Nam. Xem <a href="{r}san-thi-phu-ly-ha-nam/">địa chỉ sân thi</a> và <a href="{r}lich-thi-o-to-ninh-binh/">lịch thi ô tô</a>.
  ## Đang chờ thi mà nơi học cũ bảo phải đóng thêm tiền?
  Yêu cầu họ ghi rõ khoản gì, có phiếu thu. Giấy xác nhận bạn đã hoàn thành khóa học là quyền lợi của bạn khi đã học đủ và kiểm tra đạt.'''),
- noi='Bạn nhắn Zalo cho biết học ở đâu, hạng gì, đã có giấy xác nhận chưa. Trung tâm xem trường hợp của bạn và chỉ bước tiếp theo.',
+ noi='Bạn nhắn Zalo cho biết học ở đâu, hạng gì, đã có giấy xác nhận chưa. Trung tâm làm hồ sơ chuyển về đây và báo kỳ thi gần nhất còn kịp.',
  nguon=[('Pháp luật TP.HCM: đăng ký thi sát hạch sau khi tốt nghiệp khóa học','https://plo.vn/truong-hop-nao-duoc-thi-sat-hach-ly-thuyet-lai-xe-theo-bo-de-cu-post852256.html'),TT108,TRA]),
 ]
