@@ -81,7 +81,7 @@ dict(url='tra-ket-qua-thi-bang-lai',muc='Thủ tục',k='xm',ngay=N,ten='Tra k�
  ## Trượt thì làm gì tiếp?
  Đỗ lý thuyết mà trượt thực hành thì chỉ thi lại thực hành trong vòng 1 năm. Xem <a href="{r}thi-truot-thi-lai/">cách thi lại</a>.'''),
  noi='Học viên của trung tâm vào mục nhập học để xem hồ sơ của mình, hoặc nhắn Zalo hỏi số báo danh.',
- nguon=[TRA]),
+ nguon=[TRA,('Công an tỉnh Ninh Bình: có số giấy phép lái xe sau 2 giờ','https://congan.ninhbinh.gov.vn/phong-canh-sat-giao-thong-cong-an-tinh-ninh-binh-sau-1-nam-sap-nhap-dot-pha-cai-cach-tthc-sinh-so-gplx-sau-2-gio-da-chinh-thuc-dua-vao-thong-tu-cua-bca')]),
 dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay=N,anh=('san-tap-xe-chip','Sân tập xe gắn chip của trung tâm'),ten='Thi thực hành xe máy A1: 4 bài thi và cách đi không mất điểm',
  tom='Vòng số 8, đường thẳng, đường có vạch cản, đường gồ ghề. Lỗi nào trừ điểm, lỗi nào trượt ngay.',
  lead='Bài thực hành A1 có 4 phần đi liền nhau: vòng số 8, vạch đường thẳng, đường có vạch cản và đường gồ ghề. Bạn có 100 điểm, mỗi lỗi trừ 5 điểm, còn từ 80 điểm là đỗ.',
@@ -127,6 +127,8 @@ dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay=N,anh=('lop-ly-thuyet','M�
  Xét lần lượt: xe đã vào ngã tư, xe ưu tiên, đường ưu tiên, bên phải không vướng, rồi rẽ phải trước, đi thẳng, rẽ trái sau.
  ## Có học online được không?
  Được. Hạng A1 và A được tự học lý thuyết sau khi đăng ký. Trung tâm có <a href="{hoconline}" target="_blank" rel="noopener">lớp lý thuyết online</a>, vào xem lịch học rồi chọn lớp. Thích học trực tiếp thì đến lớp 12h30 Chủ nhật.
+ ## Có bằng ô tô rồi có phải thi lý thuyết A1 không?
+ Không, nếu bằng ô tô còn hạn thì được miễn lý thuyết khi thi A1, A.
  ## Không giỏi máy tính có thi được không?
  Được. Bài thi chỉ cần bấm chọn đáp án. Trung tâm cho thi thử trên máy trước, <a href="https://www.youtube.com/watch?v=AT4ZTuDyluc">xem video thi thử</a> để hình dung.
  ## Từ 1/3/2027 thì sao?
@@ -146,7 +148,7 @@ dict(url='ngay-di-thi-bang-lai',muc='Ôn thi',k='xm',ngay=N,ten='Ngày đi thi b
  1. <b>Tìm tên trong danh sách,</b> nhớ số báo danh và nghe phổ biến quy định.
  1. <b>Xác nhận danh tính</b> bằng thiết bị. Quy định này có từ 1/1/2027.
  1. <b>Thi lý thuyết</b> trên máy, có kết quả ngay.
- 1. <b>Đỗ lý thuyết thì thi thực hành.</b> Lúc nhận xe phải xác nhận danh tính lần nữa.
+ 1. <b>Đỗ lý thuyết thì thi thực hành.</b> Thi ô tô thì lúc nhận xe phải xác nhận danh tính lần nữa.
  1. <b>Nghe kết quả</b> và ký giấy tờ theo hướng dẫn.
  ## Những lỗi vặt hay làm mất lượt
  - Quên căn cước, hoặc chỉ mang ảnh chụp.
