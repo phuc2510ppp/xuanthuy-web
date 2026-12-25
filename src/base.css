@@ -94,3 +94,4 @@ picture{display:block}
 .trip.sau{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.trip.sau{grid-template-columns:minmax(0,1fr)}}
 .about ul a{color:#dbeafe;text-decoration:underline}
 @media(max-width:760px){.luoi a span{display:none}}
+.dd+.row{margin-top:22px}
