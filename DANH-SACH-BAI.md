@@ -1,0 +1,44 @@
+# Danh sách bài về học và thi GPLX
+
+Chỉ viết xoay quanh học lái, thi lấy bằng, thủ tục và trải nghiệm. Không viết bài biển báo chung chung.
+Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn, cuối bài dẫn về trung tâm.
+
+## Đã đăng
+### Trải nghiệm thi
+- [x] Đi thi bị run, giữ bình tĩnh
+- [x] Đi thi mang gì, mặc gì, mũ bảo hiểm
+- [x] Thi xe máy có khó không, vì sao trượt
+- [x] Có được chọn xe, đi xe ga, xi nhan, thi Chủ nhật
+- [x] Từng bước trong ngày thi
+### Trải nghiệm học
+- [x] Mẹo nhớ 250 câu lý thuyết A1
+- [x] Học bằng xe máy ở Ninh Bình từ đầu đến cuối
+- [x] Học lái ô tô có khó không, người nhát
+- [x] Kinh nghiệm học và thi hạng B
+- [x] Trên 50 tuổi học lái
+- [x] Đi làm học lái ô tô, công nhân Đồng Văn
+### Bài thi sa hình
+- [x] Xe máy A1: một lượt thi, 4 phần
+- [x] Ô tô hạng B: một lượt thi, 11 bài
+- [x] Bài dốc và ghép xe
+- [x] Hạng C1
+### Thủ tục
+- [x] Học xong nơi khác, chuyển về Hà Nam, Ninh Bình thi
+- [x] Bằng A1 đi được xe gì
+- [x] Lịch thi, sân thi, tra kết quả, đổi bằng, xác thực điện tử
+
+## Sẽ viết
+- [ ] Bài thi mô phỏng tình huống ô tô từ 1/3/2027
+- [ ] Thi trên đường trường hạng B: từng việc phải làm
+- [ ] Mẹo 600 câu lý thuyết ô tô
+- [ ] Sau khi có bằng: tuần đầu tự lái
+- [ ] Sa hình hạng A (xe côn, xe ga)
+- [ ] Bằng lái sai tên, sai ngày sinh thì sửa ở đâu
+- [ ] Bị trừ hết 12 điểm thì kiểm tra lại thế nào
+- [ ] Nâng hạng B lên C1, C
+- [ ] Khám sức khỏe lái xe gồm những gì
+- [ ] Chuyện thật của học viên (chỉ đăng khi học viên đồng ý)
+
+## Việc định kỳ
+- [ ] Cuối mỗi tháng: cập nhật lịch thi tháng sau
+- [ ] Trước 1/3/2027: sửa các bài có ghi "từ 1/3/2027"

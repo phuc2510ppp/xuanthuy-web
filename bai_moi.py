@@ -1,5 +1,5 @@
 """Các bài viết sâu. Viết gọn: dòng '## ' là tiêu đề, '- ' là gạch đầu dòng, '1. ' là bước, còn lại là đoạn văn."""
-from noidung_chung import bang
+from noidung_chung import bang,anh
 def viet(*p):
     o=[];ds=None
     def dong():
@@ -87,24 +87,30 @@ dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay=N,anh=('san-tap-xe-chip','
  lead='Bài thực hành A1 có 4 phần đi liền nhau: vòng số 8, vạch đường thẳng, đường có vạch cản và đường gồ ghề. Bạn có 100 điểm, mỗi lỗi trừ 5 điểm, còn từ 80 điểm là đỗ.',
  than=viet('''Nói dễ hiểu: bạn được mắc tối đa 4 lỗi nhỏ. Khó nhất là vòng số 8, ba phần sau dễ hơn nhiều.
  ## Lỗi nào bị trừ điểm, lỗi nào trượt luôn?''',bang(['Lỗi','Kết quả'],['Bánh xe đè vạch','Trừ 5 điểm mỗi lần'],['Chống chân xuống đất','Trừ 5 điểm mỗi lần'],['Xe chết máy','Trừ 5 điểm mỗi lần'],['Quá 10 phút','Trừ 5 điểm mỗi phút'],['Đi sai thứ tự bài','<b>Trượt ngay</b>'],['Cả hai bánh ra khỏi hình','<b>Trượt ngay</b>'],['Đổ xe','<b>Trượt ngay</b>']),
- '''## Đi vòng số 8 thế nào cho chắc?
+ '''## Một lượt thi sa hình diễn ra thế nào?
+ 1. Loa gọi số báo danh, bạn đến nhận xe.
+ 1. Đội mũ, cài quai, thử ga phanh, đợi hiệu lệnh.
+ 1. Qua vạch xuất phát, vào vòng số 8, đi hết một vòng theo hướng của sân rồi ra.
+ 1. Đi vạch đường thẳng, lách qua vạch cản, đi đường gồ ghề.
+ 1. Về đích, trả xe, nghe máy đọc điểm.
+ Cả lượt chỉ vài phút. Phần chờ đến lượt mới lâu.''',anh('3d-tong','Bốn phần nối tiếp: 1 vòng số 8, 2 đường thẳng, 3 vạch cản, 4 gồ ghề (hình minh họa theo kích thước quy chuẩn)'),anh('3d-so8','Vòng số 8 hạng A1: hai vòng trong bán kính 2,3 m, vòng ngoài 3 m (hình minh họa)'),'''## Đi vòng số 8 thế nào cho chắc?
  1. <b>Vào số thấp và giữ ga đều.</b> Lúc mạnh lúc nhẹ thì xe giật, dễ chống chân.
  1. <b>Mắt nhìn trước 2–3 mét</b> theo hướng muốn đi. Cúi nhìn bánh trước là tay lái loạng choạng.
  1. <b>Cho bánh trước đi gần vạch ngoài.</b> Bánh sau luôn cắt vào trong, đi sát vạch trong là bánh sau đè vạch.
  1. <b>Rà nhẹ phanh sau</b> nếu xe trôi nhanh, đừng bóp phanh trước khi đang bẻ lái.
  1. <b>Người ngồi thẳng, vai thả lỏng.</b> Xe nghiêng một chút là bình thường.
- ## Ba phần còn lại có gì cần để ý?
+ ## Ba phần còn lại có gì cần để ý?''',anh('3d-thang','Vạch đường thẳng: rộng 60 cm, dài 18 m (hình minh họa)'),anh('3d-can','Đường có vạch cản: cứ 4,5 m một vạch, lách trái phải (hình minh họa)'),anh('3d-go-ghe','Đường gồ ghề: dài 15 m, gờ cao 5 cm (hình minh họa)'),'''
  - <b>Đường thẳng:</b> chỉnh xe thẳng trước khi vào, nhìn xa, đi đều ga.
  - <b>Đường có vạch cản:</b> đi chậm, bẻ lái sớm một nhịp để bánh sau kịp theo.
  - <b>Đường gồ ghề:</b> giữ chắc tay lái, ga đều, đừng nhả hết ga giữa chừng.
  ## Thi bằng xe gì?
  Tại trung tâm, hạng A1 tập và thi bằng xe số, hạng A bằng xe côn hoặc xe ga. Xe thi có gắn chip, đè vạch là máy tự trừ điểm.
  ## Sang năm 2027 bài thi có khác không?
- Từ 1/3/2027, vòng số 8 chỉ được đi trong 3 phút, quá 15 giây trừ 5 điểm. Từ 1/1/2028 có thêm bài thứ hai gồm 11 tình huống trên đường. Xem <a href="{r}thi-bang-lai-2027/">các thay đổi từ 2027</a>.
+ Từ 1/3/2027, vòng số 8 chỉ được đi trong 3 phút, quá 15 giây trừ 5 điểm. Máy và giám khảo còn tính thêm lỗi quên xi nhan, quên chỉnh gương, lái một tay, không cài quai mũ. Từ 1/1/2028 có thêm bài thứ hai gồm 11 tình huống trên đường. Xem <a href="{r}thi-bang-lai-2027/">các thay đổi từ 2027</a>.
  ## Tập bao nhiêu là đủ?
  Đi được vòng số 8 năm lần liền không chống chân thì tương đối yên tâm. Nên tập một buổi trên xe gắn chip, vì xe máy ở nhà nặng nhẹ khác xe thi.'''),
  noi='Sân tập xe chip của trung tâm ở đường Phú Quý, KĐT Tiến Lộc. Bạn hẹn giờ tập online hoặc nhắn Zalo.',
- nguon=[('Thư viện Pháp luật: điểm đỗ thực hành A1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-a1-bao-nhieu-diem-dau-thuc-hanh-138099575.html'),TT108]),
+ nguon=[('Chính phủ: QCVN 15:2026/BCA về sân sát hạch','https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1.-qcvn-15-2026.pdf'),('Thư viện Pháp luật: điểm đỗ thực hành A1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-a1-bao-nhieu-diem-dau-thuc-hanh-138099575.html'),TT108]),
 dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay=N,anh=('lop-ly-thuyet','Một buổi học lý thuyết tại trung tâm'),ten='Ôn 250 câu lý thuyết A1 thế nào để đỗ ngay lần đầu?',
  tom='Bộ câu hỏi chia mấy phần, câu điểm liệt là gì, lịch ôn 7 ngày và lớp học online.',
  lead='Đến hết 28/2/2027, đề A1 có 25 câu lấy từ bộ 250 câu, làm trong 19 phút, đúng 21 câu là đỗ. Trong đề có 1 câu điểm liệt, sai câu này là trượt dù các câu khác đúng hết.',
@@ -286,9 +292,16 @@ dict(url='sa-hinh-o-to-hang-b',muc='Học ô tô',k='oto',ngay=N,anh=('xe-tap-la
  lead='Thi sa hình hạng B gồm 11 bài đi liền nhau trong 18 phút, còn từ 80 trên 100 điểm là đỗ. Đa số lỗi trừ 5 điểm. Riêng dừng xe trên dốc và ghép xe có lỗi làm bạn trượt ngay.',
  than=viet(bang(['Bài','Hay mất điểm vì','Trượt ngay khi'],['1. Xuất phát','Quên dây an toàn, quên xi nhan trái','Quá 30 giây chưa qua vạch'],['2. Dừng nhường người đi bộ','Dừng non hoặc quá vạch',''],['3. Dừng và đi tiếp trên dốc','Dừng chưa tới vạch','Dừng quá vạch, tụt dốc quá 50 cm, quá 30 giây chưa đi'],['4. Vệt bánh xe, đường vuông góc','Bánh đè vạch','Bánh bên phải không đi qua vệt'],['5. Ngã tư có đèn','Vượt đèn đỏ trừ 10, quên xi nhan','Quá 30 giây sau đèn xanh chưa qua'],['6. Đường vòng quanh co','Bánh đè vạch','Đi sai hình'],['7. Lùi ghép xe vào nơi đỗ (ghép dọc)','Đè vạch, quá 2 phút','Xe chưa vào hẳn mà đã đi ra'],['8. Ghép xe ngang','Đè vạch, quá 2 phút','Xe chưa vào hẳn mà đã đi ra'],['9. Dừng nơi có đường sắt','Dừng non hoặc quá vạch',''],['10. Đổi số trên đường bằng','Không lên số hoặc không đủ tốc độ',''],['11. Kết thúc','Quên xi nhan phải','Không qua vạch kết thúc']),
  '''Thứ tự các bài ở giữa có thể khác nhau tùy sân. Trước ngày thi, giáo viên dẫn bạn đi đúng thứ tự của sân đó.
- ## Bài nào khó nhất?
+ ## Một lượt thi sa hình ô tô diễn ra thế nào?
+ 1. Gọi tên, bạn lên đúng xe được giao. Trên xe chỉ có bạn, thiết bị đọc lệnh qua loa.
+ 1. Chỉnh ghế, gương, thắt dây an toàn, bật xi nhan trái.
+ 1. Có lệnh xuất phát thì đi qua vạch, tắt xi nhan.
+ 1. Làm lần lượt từng bài. Sai chỗ nào loa đọc trừ điểm ngay chỗ đó.
+ 1. Giữa đường có thể có hiệu lệnh nguy hiểm: phanh dừng ngay, bật đèn khẩn cấp, hết thì tắt rồi đi tiếp.
+ 1. Bật xi nhan phải, qua vạch kết thúc. Đủ 80 điểm là đỗ.''',anh('3d-doc','Bài dốc: dừng đúng vạch rồi đi tiếp trong 30 giây (hình minh họa)'),'''## Bài nào khó nhất?
  Nhiều người ngại <b>bài dốc</b>, nhất là với xe số sàn. Nhả côn chưa tới mà đã nhả phanh là xe tụt. Cách làm: nhả côn từ từ đến khi đầu xe rung nhẹ, giữ yên chân côn, rồi mới nhả phanh và thêm ga.
- ## Ghép xe sao cho không đè vạch?
+ ''',anh('3d-ghep-doc','Ghép dọc: mỗi bên xe chỉ còn khoảng 30 cm (hình minh họa)'),'''## Ghép xe sao cho không đè vạch?
+ Xem kỹ từng bước ở bài <a href="{r}bai-doc-va-ghep-xe-o-to/">bài dốc và ghép xe</a>.
  1. Dừng xe đúng mốc giáo viên chỉ, xe thẳng.
  1. Lùi thật chậm. Chậm thì còn sửa được.
  1. Nhìn gương hai bên liên tục, đừng chỉ nhìn một bên.
@@ -355,4 +368,4 @@ dict(url='di-lam-hoc-lai-o-to',muc='Học ô tô',k='oto',ngay=N,anh=('dao-tao',
  noi='Bạn nhắn Zalo giờ làm và ngày nghỉ của mình để được xếp thử một lịch học.',
  nguon=[('Phiếu đăng ký học lái ô tô của trung tâm','https://forms.gle/RFe4dc29gJBNsjcF9')]),
 ]
-THU_TU=['lich-thi','xac-thuc-dien-tu-khi-thi','doi-bang-o-dau','lich-thi-xe-may-ninh-binh','lich-thi-o-to-ninh-binh','san-thi-phu-ly-ha-nam','thi-bang-lai-2027','on-ly-thuyet-a1','thi-thuc-hanh-a1','di-lam-hoc-lai-o-to','san-thi-ninh-binh','hoc-bang-xe-may-mat-bao-lau','ngay-di-thi-bang-lai','sa-hinh-o-to-hang-b','khong-co-bang-lai-phat-bao-nhieu','hoc-lai-xe-o-to','hoc-bang-lai-hang-a','chay-dat-la-gi','hoc-bang-lai-cho-cong-nhan-dong-van','thi-a1-can-gi','gia-thi-a1','tra-ket-qua-thi-bang-lai','xe-dien-co-can-bang-lai','can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
+THU_TU=['lich-thi', 'xac-thuc-dien-tu-khi-thi', 'doi-bang-o-dau', 'di-thi-bang-lai-bi-run', 'lich-thi-xe-may-ninh-binh', 'lich-thi-o-to-ninh-binh', 'thi-thuc-hanh-a1', 'hoc-bang-lai-xe-may-ninh-binh', 'di-thi-bang-lai-mang-gi-mac-gi', 'meo-nho-250-cau-ly-thuyet-a1', 'thi-bang-lai-xe-may-co-kho-khong', 'hoc-lai-o-to-co-kho-khong', 'kinh-nghiem-hoc-thi-bang-lai-o-to', 'bai-doc-va-ghep-xe-o-to', 'chuyen-noi-thi-bang-lai-ve-ha-nam', 'bang-a1-di-duoc-xe-gi', 'thi-xe-may-duoc-chon-xe-khong', 'nguoi-lon-tuoi-hoc-lai-xe', 'sa-hinh-hang-c1', 'san-thi-phu-ly-ha-nam', 'thi-bang-lai-2027', 'on-ly-thuyet-a1', 'di-lam-hoc-lai-o-to', 'san-thi-ninh-binh', 'hoc-bang-xe-may-mat-bao-lau', 'ngay-di-thi-bang-lai', 'sa-hinh-o-to-hang-b', 'khong-co-bang-lai-phat-bao-nhieu', 'hoc-lai-xe-o-to', 'hoc-bang-lai-hang-a', 'chay-dat-la-gi', 'hoc-bang-lai-cho-cong-nhan-dong-van', 'thi-a1-can-gi', 'gia-thi-a1', 'tra-ket-qua-thi-bang-lai', 'xe-dien-co-can-bang-lai', 'can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']

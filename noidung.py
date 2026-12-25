@@ -3,11 +3,7 @@ import pathlib
 TT='https://luatvietnam.vn/linh-vuc-khac/diem-moi-thong-tu-108-2026-tt-bca-ve-sat-hach-cap-giay-phep-lai-xe-va-quoc-te-883-110169-article.html'
 AG='https://congan.angiang.gov.vn/thong-bao-cac-quy-dinh-moi-ve-cong-tac-sat-hach-cap-giay-phep-lai-xe-co-hieu-luc-tu-ngay-0172026'
 CF='https://cafef.vn/quy-dinh-thi-bang-lai-xe-moi-nhat-tu-1-3-2027-nguoi-dan-chu-y-188261223161014304.chn'
-def anh(ten,mota,to=False):
-    from PIL import Image
-    w,h=Image.open(pathlib.Path(__file__).parent/f'src/anh/{ten}.webp').size
-    return f'<figure><picture><source media="(max-width:760px)" srcset="{{r}}anh/{ten}-nho.webp" width="640" height="{round(640*h/w)}"><img src="{{r}}anh/{ten}.webp" width="{w}" height="{h}" style="max-width:100%;height:auto" alt="{mota}" loading="{'eager' if to else 'lazy'}" decoding="async"></picture><figcaption>{mota}</figcaption></figure>'
-from noidung_chung import bang
+from noidung_chung import bang,anh
 def ky(d,ng,thu,noi,hang): return f'<tr data-d="{d}"><td><b>{ng}</b><br>{thu}</td><td>{noi}</td><td>{hang}</td></tr>'
 VU,HN='Trung tâm sát hạch Việt Úc','Trung tâm đào tạo, sát hạch lái xe Hà Nam'; OT='B, B01, C1, Cm, D2'
 BAI=[
@@ -127,7 +123,8 @@ dict(url='doi-bang-o-dau',muc='Đổi bằng',ngay='2026-12-25',ten='Đổi bằ
  nguon=[('Công an tỉnh Ninh Bình: thay đổi nơi nhận hồ sơ, đăng ngày 16/12/2026','https://congan.ninhbinh.gov.vn/thay-doi-dia-diem-tiep-nhan-va-tra-ket-qua-thu-tuc-hanh-chinh-thuoc-tham-quyen-cua-cong-an-tinh-ninh-binh'),('Báo Ninh Bình: 24 điểm cấp, đổi giấy phép lái xe','https://baoninhbinh.org.vn/toan-tinh-co-24-diem-cap-doi-cap-lai-giay-phep-lai-xe-va-426736.htm')]),
 ]
 from bai_moi import MOI,THU_TU
-BAI+=MOI
+from bai_trai_nghiem import TN
+BAI+=MOI+TN
 from lich import tach
 BAI+=tach(next(b for b in BAI if b['url']=='lich-thi'))
 BAI.sort(key=lambda b:THU_TU.index(b['url']) if b['url'] in THU_TU else 99)
