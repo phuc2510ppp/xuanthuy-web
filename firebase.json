@@ -47,6 +47,18 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/huong-dan",
+        "destination": "/tin-tuc/",
+        "type": 301
+      },
+      {
+        "source": "/huong-dan/",
+        "destination": "/tin-tuc/",
+        "type": 301
+      }
     ]
   }
 }

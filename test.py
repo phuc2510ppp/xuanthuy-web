@@ -26,6 +26,6 @@ try:
         g.evaluate("document.querySelector('#gui').addEventListener('click',e=>e.preventDefault())");g.click('#gui');g.wait_for_timeout(200)
         print(g.evaluate('navigator.clipboard.readText()'),'|',g.inner_text('#done'))
         g.goto(B+'lich-thi/');g.click('#mo');g.click('text=Hỏi lịch xe đón');g.click('text=2 người');g.click('.ch >> text=Phủ Lý');print(g.get_attribute('.ch a','href'));g.screenshot(path=f'/tmp/b{w}.png')
-        g.goto(B+'huong-dan/');g.screenshot(path=f'/tmp/d{w}.png');g.goto(B+'thi-bang-lai-2027/');g.screenshot(path=f'/tmp/a{w}.png',full_page=True)
+        g.goto(B+'tin-tuc/');g.screenshot(path=f'/tmp/d{w}.png');g.goto(B+'thi-bang-lai-2027/');g.screenshot(path=f'/tmp/a{w}.png',full_page=True)
 finally: S.kill()
 print('LỖI:',bad)
