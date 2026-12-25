@@ -6,7 +6,7 @@ B='http://localhost:8123/';P=Path('public');bad=[]
 pages=['/'.join(f.relative_to(P).parts[:-1]) for f in P.rglob('index.html')]
 for f in P.rglob('*.html'):
     s=f.read_text()
-    if re.search(r'class="wait"|\{r\}|\{zalo\}|\{A1?\}|<input|<form',s): bad.append((str(f),'sót'))
+    if re.search(r'class="wait"|\{r\}|\{zalo\}|\{(A1|A|B|C1)\}|<input|<form',s): bad.append((str(f),'sót'))
     for h in re.findall(r'(?:href|src)="([^"]+)"',s):
         if re.match('https?:|tel:',h): continue
         t=h.split('#')[0]; q=(P/t.lstrip('/')) if t.startswith('/') else f.parent/t
@@ -16,7 +16,7 @@ try:
     b=p.chromium.launch()
     for w in(360,1200):
         g=b.new_context(viewport={'width':w,'height':800},permissions=['clipboard-read','clipboard-write']).new_page();ext=[]
-        g.on('pageerror',lambda e:bad.append(('js',str(e))));g.on('request',lambda r:ext.append(r.url) if 'localhost' not in r.url else 0)
+        g.on('pageerror',lambda e:bad.append(('js',str(e))));g.on('request',lambda r:ext.append(r.url) if 'localhost' not in r.url and 'google' not in r.url else 0)
         g.on('response',lambda r:bad.append((r.status,r.url)) if r.status>399 and 'localhost' in r.url else 0)
         for u in pages:
             g.goto(B+(u+'/' if u else ''))
