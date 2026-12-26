@@ -34,7 +34,7 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
 <meta property="og:type" content="{'article' if ngay else 'website'}"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="{C['ten_web']}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{B}/{path}">
 <meta property="og:image" content="{B}/anh/{og}.webp">
 <meta name="google-site-verification" content="{C['google_xac_minh']}">
-<meta name="theme-color" content="#1f5a4b"><link rel="icon" href="{r}anh/logo.png" type="image/png"><link rel="apple-touch-icon" href="{r}anh/logo.png">
+<meta name="theme-color" content="#2a2a7c"><link rel="icon" href="{r}anh/logo.png" type="image/png"><link rel="apple-touch-icon" href="{r}anh/logo.png">
 <link rel="stylesheet" href="{r}style.css?v={VC}">{''.join(map(ld,data))}</head>
 <body data-zalo="{Z}">
 <header><div class="in"><a class="brand" href="{r or './'}"><img src="{r}anh/logo.webp" width="144" height="144" alt="Logo trung tâm đào tạo thi cấp GPLX Xuân Thủy"><span class="ten"><b>{C['ten_web']}</b><span>Học và thi bằng lái tại Phủ Lý, Ninh Bình</span></span></a><nav aria-label="Menu chính">{nav}<a href="{r}#dang-ky">Đăng ký</a></nav></div></header>
