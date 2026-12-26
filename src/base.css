@@ -105,3 +105,4 @@ footer{background:var(--nav)}footer h2{color:var(--yel)}
 .trip li::before{background:var(--red);color:var(--yel);border-radius:8px}
 .gt img{border:6px solid #fff;box-shadow:0 10px 30px #3b1c1026}
 .hero .reg{margin-bottom:28px}
+.xe20{margin-bottom:28px}@media(max-width:760px){.xe20>img{order:-1}}

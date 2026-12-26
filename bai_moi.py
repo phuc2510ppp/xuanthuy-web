@@ -264,7 +264,7 @@ dict(url='can-thi-mu-mau-co-hoc-lai-xe-duoc-khong',muc='Thủ tục',k='chung',n
  Nói thật với bác sĩ khi khám. Một số bệnh và thuốc gây buồn ngủ ảnh hưởng trực tiếp đến an toàn của bạn và người khác.'''),
  noi='Khám sức khỏe làm chung buổi với chụp ảnh và tập xe. Bạn đi khám trước rồi quyết định học cũng được.',
  nguon=[('LuatVietnam: Thông tư 36/2024/TT-BYT về sức khỏe người lái xe','https://luatvietnam.vn/y-te/thong-tu-36-2024-tt-byt-tieu-chuan-suc-khoe-doi-voi-nguoi-lai-xe-nguoi-dieu-khien-xe-may-chuyen-dung-373779-d1.html'),('Báo Lào Cai: quy định khám sức khỏe người lái xe từ 2025','https://baolaocai.vn/nhung-thay-doi-moi-ve-quy-dinh-kham-suc-khoe-voi-nguoi-lai-xe-tu-nam-2025-post393560.html')]),
-dict(url='hoc-bang-lai-cho-cong-nhan-dong-van',muc='Thủ tục',k='xm',ngay=N,anh=('xe-dua-don','Xe đưa đón học viên của trung tâm'),ten='Công nhân KCN Đồng Văn, Duy Tiên học bằng lái thế nào cho tiện?',
+dict(url='hoc-bang-lai-cho-cong-nhan-dong-van',muc='Thủ tục',k='xm',ngay=N,anh=('xe-20-cho-do','Học viên lên xe 20 chỗ của trung tâm'),ten='Công nhân KCN Đồng Văn, Duy Tiên học bằng lái thế nào cho tiện?',
  tom='Xe đón tại cổng công ty hoặc phòng trọ, đi ngày nghỉ, học lý thuyết online theo ca.',
  lead='Bạn rủ đủ 3 người cùng công ty hoặc cùng khu trọ là có xe đón tận nơi, chở đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Lý thuyết học online, làm ca nào cũng theo được.',
  than=viet('''## Đi vào ngày nào?
