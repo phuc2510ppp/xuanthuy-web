@@ -345,6 +345,8 @@ dict(url='chuyen-noi-thi-bang-lai-ve-ha-nam',muc='Thủ tục',k='oto',ngay=N,te
  1. <b>Xin giấy xác nhận hoàn thành khóa học</b> và hỏi dữ liệu của bạn đã được cập nhật lên hệ thống chưa.
  1. <b>Gửi giấy tờ cho trung tâm làm hồ sơ.</b> Hồ sơ phải nộp trước kỳ thi ít nhất 7 ngày làm việc. Nên sớm hơn nhiều vì còn phải bổ sung giấy tờ.
  1. <b>Chờ thông báo</b> ngày giờ và sân thi.
+ ## Phí làm hồ sơ chuyển nơi thi bao nhiêu?
+ Liên hệ. Mỗi trường hợp thiếu giấy tờ khác nhau, bạn nhắn Zalo để trung tâm xem rồi báo phí.
  ## Chưa học xong mà muốn chuyển về đây học tiếp thì sao?
  Khác hẳn. Chuyển nơi học giữa chừng rất khó, vì số giờ và số km đã học gắn với nơi đang dạy bạn. Hãy hỏi nơi cũ trước khi bỏ khóa.
  ## Chuyển về thi thì có được tập trước không?
