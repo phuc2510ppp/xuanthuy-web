@@ -60,16 +60,6 @@
           "source": "/huong-dan/",
           "destination": "/tin-tuc/",
           "type": 301
-        },
-        {
-          "regex": "^/dang-ky-xe-may/?$",
-          "destination": "https://script.google.com/macros/s/AKfycbw4T29E8_dAqPiqTssezRDMkSCvxAjN9ZSEkrwoXc3qjWTn5hO_fOj-og-1aI_aq_9q/exec?view=register",
-          "type": 302
-        },
-        {
-          "regex": "^/dang-ky-o-to/?$",
-          "destination": "https://forms.gle/RFe4dc29gJBNsjcF9",
-          "type": 302
         }
       ]
     },
@@ -133,16 +123,6 @@
           "source": "/huong-dan/",
           "destination": "/tin-tuc/",
           "type": 301
-        },
-        {
-          "regex": "^/dang-ky-xe-may/?$",
-          "destination": "https://script.google.com/macros/s/AKfycbw4T29E8_dAqPiqTssezRDMkSCvxAjN9ZSEkrwoXc3qjWTn5hO_fOj-og-1aI_aq_9q/exec?view=register",
-          "type": 302
-        },
-        {
-          "regex": "^/dang-ky-o-to/?$",
-          "destination": "https://forms.gle/RFe4dc29gJBNsjcF9",
-          "type": 302
         }
       ]
     }

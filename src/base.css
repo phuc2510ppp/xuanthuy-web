@@ -113,3 +113,15 @@ footer{background:var(--nav)}footer h2{color:var(--yel)}
 .btn:not(.y):not(.o)::before,.bar .a::before{animation-duration:7s}
 .hero .row{padding-bottom:30px}.hero .btn.y{background:var(--red);color:#fff}header nav a[aria-current]{border-color:var(--link)}
 .brand b{color:light-dark(#2a2a7c,#fff)}.hero .gia b{color:light-dark(#157f41,#7fe0a4)}.trip li::before{background:light-dark(#12a8df26,#12a8df40)}.seat i{border-color:#157f41}.bar .a{background:#1a8f4b;background:linear-gradient(180deg,#1a8f4b,#157f41);color:#fff}
+
+/* Đầu trang chủ: ảnh thật tràn ngang, đổi ảnh chậm */
+.dau{position:relative;isolation:isolate;overflow:hidden;background:#1f1f5c;color:#fff;display:flex;align-items:flex-end;min-height:clamp(430px,72vh,640px);padding:0 max(5vw,16px) clamp(28px,5vw,64px)}
+.dau .nen,.dau .nen::after{position:absolute;inset:0}.dau .nen{z-index:-1}.dau .nen::after{content:"";background:linear-gradient(180deg,#14143c1f 0%,#14143c99 48%,#14143ce6 100%)}
+.dau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dau picture+picture img{opacity:0;animation:doi 21s infinite}.dau picture:nth-child(2) img{animation-delay:6s}.dau picture:nth-child(3) img{animation-delay:13s}
+@keyframes doi{0%{opacity:0}6%,33%{opacity:1}39%,100%{opacity:0}}
+.dau .in{width:100%}.dau h1{max-width:17ch;color:#fff}.dau p{font-size:19px;max-width:46ch}
+.khoa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.khoa section{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.khoa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.khoa section>div{display:flex;flex-direction:column;flex:1;padding:18px}.khoa h3{font-size:22px}.khoa .gt2 b{color:light-dark(#157f41,#7fe0a4)}.khoa .row{margin-top:auto;align-items:center;gap:10px 18px}
+@media(max-width:900px){.khoa{grid-template-columns:minmax(0,1fr)}}
+.hero h2{color:light-dark(#2a2a7c,#fff)}.hero .reg h2{color:inherit}
+.dk{padding-bottom:0}.phieu{padding-top:24px}.phieu iframe{display:block;width:100%;height:max(560px,calc(100vh - 150px));border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}@media(max-width:760px){.phieu iframe{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));border-inline:0;border-radius:0}}
+.dau picture:first-child img{object-position:50% 100%}

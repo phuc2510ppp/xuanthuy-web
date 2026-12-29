@@ -4,6 +4,7 @@ import json,shutil,html,re
 from pathlib import Path
 R=Path(__file__).parent; C=json.loads((R/'config.json').read_text('utf-8')); P=R/'public'
 from noidung import BAI,HOI,trang_chu,hoc_phi,chinh_sach,lien_he,gioi_thieu,anh,dua_don,doi_bang,HOI_DOI
+from noidung import dang_ky_xe_may,dang_ky_o_to
 B=C['dia_chi_web'].rstrip('/'); Z='https://zalo.me/'+C['zalo']; T='tel:'+C['dien_thoai'].replace(' ','')
 D=lambda s:'/'.join(str(int(x)) for x in reversed(s.split('-')))
 E=html.escape
@@ -21,7 +22,9 @@ def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_asci
 def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='san-tap-xe-chip'):
     r='../'*path.count('/') if r is None else r
     for k,v in C['gia'].items(): body=body.replace('{'+k+'}',v)
-    for k,v in C['lien_ket'].items(): body=body.replace('{'+k+'}',E(v))
+    for k,v in C['lien_ket'].items():
+        if not v.startswith('http'): v=r+v; body=body.replace('"{'+k+'}" target="_blank" rel="noopener"','"'+v+'"')
+        body=body.replace('{'+k+'}',E(v))
     body=body.replace('{r}',r).replace('{zalo}',Z).replace('{tel}',T)
     nav=''.join(f'<a href="{r+u or "./"}"{" aria-current=page" if u==on else ""}>{t}</a>' for u,t in NAV)
     qa=json.dumps([[q,re.sub('<[^>]+>','',a)] for q,a in HOI],ensure_ascii=False).replace('<','\\u003c')
@@ -39,7 +42,7 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
 <body data-zalo="{Z}">
 <header><div class="in"><a class="brand" href="{r or './'}"><img src="{r}anh/logo.webp" width="144" height="144" alt="Logo trung tâm đào tạo thi cấp GPLX Xuân Thủy"><span class="ten"><b>{C['ten_web']}</b><span>Học và thi bằng lái tại Phủ Lý, Ninh Bình</span></span></a><nav aria-label="Menu chính">{nav}<a href="{r}#dang-ky">Đăng ký</a></nav></div></header>
 <main>{body}</main>
-<footer class="band"><div class="in"><div><img class="lg" src="{r}anh/logo.webp" width="144" height="144" alt="" loading="lazy"><h2>{C['ten_web']}</h2><p>Trang tuyển sinh riêng, giới thiệu học viên cho trung tâm. Đây không phải trang của cơ quan nhà nước.</p></div><div><p><b>Nơi học và nộp hồ sơ</b><br>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)<br>{C['dia_chi']}</p><p><a href="{C['ban_do']}">Xem trên Google Maps</a></p></div><div><p><b>Tư vấn và đăng ký</b><br><a href="{Z}" target="_blank" rel="noopener">Nhắn Zalo {C['dien_thoai']}</a><br><a href="{T}">Gọi {C['dien_thoai']}</a></p><p><a href="{E(C['lien_ket']['nophoso'])}" target="_blank" rel="noopener">Nộp hồ sơ xe máy</a><br><a href="{E(C['lien_ket']['hoconline'])}" target="_blank" rel="noopener">Học lý thuyết online</a><br><a href="{E(C['lien_ket']['nhaphoc'])}" target="_blank" rel="noopener">Xem hồ sơ của tôi</a></p><p><a href="{r}doi-bang/">Dịch vụ đổi bằng</a></p><p><a href="{r}quyen-rieng-tu/">Quyền riêng tư</a></p></div></div></footer>
+<footer class="band"><div class="in"><div><img class="lg" src="{r}anh/logo.webp" width="144" height="144" alt="" loading="lazy"><h2>{C['ten_web']}</h2><p>Trang tuyển sinh riêng, giới thiệu học viên cho trung tâm. Đây không phải trang của cơ quan nhà nước.</p></div><div><p><b>Nơi học và nộp hồ sơ</b><br>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)<br>{C['dia_chi']}</p><p><a href="{C['ban_do']}">Xem trên Google Maps</a></p></div><div><p><b>Tư vấn và đăng ký</b><br><a href="{Z}" target="_blank" rel="noopener">Nhắn Zalo {C['dien_thoai']}</a><br><a href="{T}">Gọi {C['dien_thoai']}</a></p><p><a href="{r}dang-ky-xe-may/">Đăng ký xe máy</a><br><a href="{r}dang-ky-o-to/">Đăng ký ô tô</a><br><a href="{E(C['lien_ket']['hoconline'])}" target="_blank" rel="noopener">Học lý thuyết online</a><br><a href="{E(C['lien_ket']['nhaphoc'])}" target="_blank" rel="noopener">Xem hồ sơ của tôi</a></p><p><a href="{r}doi-bang/">Dịch vụ đổi bằng</a></p><p><a href="{r}quyen-rieng-tu/">Quyền riêng tư</a></p></div></div></footer>
 <div class="bot"><div class="pan" id="pan" role="dialog" aria-label="Hỏi nhanh" hidden><h2>Hỏi nhanh</h2><div class="log" id="log" aria-live="polite"></div><div class="ch" id="ch"></div></div></div>
 <nav class="bar" aria-label="Thao tác nhanh"><div><a class="a" href="{Z}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="b" href="{T}">Gọi điện</a><button type="button" id="mo" aria-expanded="false" aria-controls="pan">Hỏi nhanh</button></div></nav>
 <script type="application/json" id="qa">{qa}</script><script src="{r}app.js?v={VJ}"></script>
@@ -80,7 +83,9 @@ trang('gioi-thieu/','Trung tâm GPLX Xuân Thủy ở Phủ Lý, Ninh Bình','Tr
 trang('dua-don/','Xe đưa đón học lái xe ở Phủ Lý, Ninh Bình: giờ đón, phạm vi, quy trình','Xe đón tất cả các ngày trong tuần, trong khoảng 30–40 km quanh Phủ Lý, đưa đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Nhóm từ 3 người, ít hơn thì ghép.',dua_don(C),'dua-don/',[vun(('Trang chủ',''),('Đưa đón','dua-don/'))],og='xe-dua-don')
 trang('doi-bang/','Dịch vụ đổi bằng lái xe ở Phủ Lý, Ninh Bình','Nhận làm hồ sơ đổi bằng, cấp lại bằng lái xe máy, ô tô tại Phủ Lý. Giấy tờ cần có, các bước, thời gian. Phí liên hệ Zalo 0986 106 999.',doi_bang(C),None,[vun(('Trang chủ',''),('Đổi bằng','doi-bang/')),{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in HOI_DOI]}],og='van-phong')
 trang('lien-he/','Liên hệ và chỉ đường đến trung tâm GPLX Xuân Thủy',f'{C["dia_chi"]}. Zalo và điện thoại {C["dien_thoai"]}. Giờ mở cửa và đường đi.',lien_he(C),'lien-he/',[vun(('Trang chủ',''),('Liên hệ','lien-he/'))])
-trang('quyen-rieng-tu/','Quyền riêng tư','Trang này không thu, không lưu thông tin cá nhân của người xem.',chinh_sach(C))
+trang('dang-ky-xe-may/','Đăng ký học và thi bằng lái xe máy A1, A ở Phủ Lý, Ninh Bình',f'Điền phiếu đăng ký học, thi bằng lái xe máy tại GPLX Xuân Thủy. A1 học phí {C["gia"]["A1"]}, A {C["gia"]["A"]}. Trung tâm gọi lại để xếp lịch.',dang_ky_xe_may(C),None,[vun(('Trang chủ',''),('Đăng ký xe máy','dang-ky-xe-may/'))])
+trang('dang-ky-o-to/','Đăng ký học lái xe ô tô hạng B, C1 ở Phủ Lý, Ninh Bình',f'Đăng ký học lái ô tô tại GPLX Xuân Thủy. Hạng B {C["gia"]["B"]}, C1 {C["gia"]["C1"]}, nộp trước 50%, học cuối tuần hoặc ngoài giờ.',dang_ky_o_to(C),None,[vun(('Trang chủ',''),('Đăng ký ô tô','dang-ky-o-to/'))],og='xe-tap-lai')
+trang('quyen-rieng-tu/','Quyền riêng tư','Trang không tự lưu thông tin cá nhân. Phiếu đăng ký do Google Biểu mẫu nhận và chuyển cho trung tâm.',chinh_sach(C))
 trang('404','Không tìm thấy trang','Trang không tồn tại.','<div class="band"><div class="in"><h1>Không tìm thấy trang này</h1><p>Địa chỉ có thể đã đổi. Bạn xem danh sách bài hướng dẫn hoặc nhắn Zalo để hỏi.</p><div class="row"><a class="btn" href="{r}tin-tuc/">Xem tin tức</a><a class="btn o" href="{r}">Về trang chủ</a></div></div></div>',index=False,r='/')
 (P/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{B}/{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in urls)+'</urlset>\n')
 (P/'so-do-trang.xml').write_text((P/'sitemap.xml').read_text())  # tên thứ hai cho Search Console, vì sitemap.xml bị báo không tìm nạp được
