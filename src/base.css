@@ -125,3 +125,4 @@ footer{background:var(--nav)}footer h2{color:var(--yel)}
 .hero h2{color:light-dark(#2a2a7c,#fff)}.hero .reg h2{color:inherit}
 .dk{padding-bottom:0}.phieu{padding-top:24px}.phieu iframe{display:block;width:100%;height:max(560px,calc(100vh - 150px));border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}@media(max-width:760px){.phieu iframe{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));border-inline:0;border-radius:0}}
 .dau picture:first-child img{object-position:50% 100%}
+@media(min-width:761px){.dau picture:first-child img{object-position:100% 100%}}
