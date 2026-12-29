@@ -1,0 +1,19 @@
+name: Tao cho chua cho ten mien moi
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: xuanthuy-gplx
+      FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+    steps:
+      - run: |
+          printf '%s' "$FIREBASE_KEY" > "$RUNNER_TEMP/key.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          npx -y firebase-tools@14 hosting:sites:list --project "$PROJECT_ID" --non-interactive
+          npx -y firebase-tools@14 hosting:sites:create xuanthuygplx --project "$PROJECT_ID" --non-interactive
+          npx -y firebase-tools@14 hosting:sites:list --project "$PROJECT_ID" --non-interactive
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.json"
