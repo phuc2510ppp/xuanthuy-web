@@ -123,10 +123,20 @@ footer{background:var(--nav)}footer h2{color:var(--yel)}
 .khoa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.khoa section{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.khoa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.khoa section>div{display:flex;flex-direction:column;flex:1;padding:18px}.khoa h3{font-size:22px}.khoa .gt2 b{color:light-dark(#157f41,#7fe0a4)}.khoa .row{margin-top:auto;align-items:center;gap:10px 18px}
 @media(max-width:900px){.khoa{grid-template-columns:minmax(0,1fr)}}
 .hero h2{color:light-dark(#2a2a7c,#fff)}.hero .reg h2{color:inherit}
-.dk{padding-bottom:0}.phieu{padding-top:24px}.phieu iframe{display:block;width:100%;height:max(560px,calc(100vh - 150px));border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}@media(max-width:760px){.phieu iframe{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));border-inline:0;border-radius:0}}
 .dau picture:first-child img{object-position:50% 100%}
 @media(min-width:761px){.dau picture:first-child img{object-position:100% 100%}}
 
 /* Dải số điện thoại, địa chỉ trên cùng */
 .tren{background:var(--nav);color:#fff;padding:0 max(5vw,16px)}.tren .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px}.tren a{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-size:15px;line-height:1.35}.tren a:hover{text-decoration:underline}.tren .so{font-size:18px;font-weight:700}.tren svg{width:20px;height:20px;flex:none;fill:var(--yel)}
 @media(max-width:760px){.tren{padding-block:4px 8px}.tren a{min-height:36px;font-size:14px}.tren .so{font-size:17px}}
+
+/* Phiếu đăng ký */
+.dkhai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(28px,5vw,72px);align-items:start}.dkhai h1{font-size:clamp(30px,3.8vw,42px)}
+.don{background:var(--card);border:1px solid var(--line);border-top:5px solid #12a8df;border-radius:10px;padding:clamp(18px,2.6vw,32px);box-shadow:0 14px 40px #1f1f5c1a}.don fieldset{border:0;margin:0 0 18px;padding:0}.don legend,.don label{font-weight:600}.don legend{padding:0;margin-bottom:8px}.don label{display:block;margin-bottom:16px}.don small{font-weight:400;color:var(--mute)}
+.don input:not([type=radio],[type=checkbox]),.don select,.don textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 12px;font:16px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:1px solid #8e97bd;border-radius:8px}.don textarea{resize:vertical}
+.don :is(input,select,textarea):focus-visible{outline:3px solid #12a8df;outline-offset:1px}.don [aria-invalid]{border-color:#c0392b!important;border-width:2px!important}
+.chons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.don .chon{position:relative;margin:0;font-weight:400}.chon input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chon span{display:block;height:100%;padding:11px 14px;border:2px solid var(--line);border-radius:8px;font-size:14px;line-height:1.4;color:var(--mute)}.chon b{display:block;font-size:17px;color:var(--ink)}.chon input:checked+span{border-color:#157f41;background:light-dark(#e6f5ec,#17392a)}.chon input:focus-visible+span{outline:3px solid #12a8df;outline-offset:2px}
+.don .dy{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px}.dy input{width:24px;height:24px;margin:0;flex:none;accent-color:#157f41}.bay{position:absolute;left:-9999px;height:1px;overflow:hidden}.don .btn{width:100%;border:0;min-height:54px;font:600 17px "Be Vietnam Pro",sans-serif;cursor:pointer}.don .btn:disabled{opacity:.7;cursor:progress}
+.loi{color:light-dark(#a52a1c,#ffb4a8);font-weight:600}.xong h2{color:light-dark(#157f41,#7fe0a4)}
+@media(max-width:860px){.dkhai{grid-template-columns:minmax(0,1fr)}.dkhai>div:first-child .st{display:none}}@media(max-width:480px){.don .two{grid-template-columns:minmax(0,1fr)}}
+.chons .chon:last-child:nth-child(odd){grid-column:1/-1}

@@ -11,6 +11,23 @@ if($('hang')){
   ['hang','kv','so','ngay','buoi'].forEach(i=>$(i).onchange=ve);ve();
   $('gui').onclick=()=>copy($('msg').textContent).then(ok=>{$('done').textContent=ok?'Đã chép tin nhắn. Trong Zalo, bạn dán vào ô chat rồi gửi.':'Máy không cho chép tự động. Bạn giữ vào tin nhắn ở trên để chép rồi dán vào Zalo.'});
 }
+// Phiếu đăng ký: gửi thẳng vào bảng tính của trung tâm, trang không giữ bản nào
+if($('don')){
+  const f=$('don'),nut=f.querySelector('button[type=submit]'),loi=$('loi');
+  const bao=(t,o)=>{loi.textContent=t;loi.hidden=!t;f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(o){o.setAttribute('aria-invalid','true');o.focus()}};
+  f.onsubmit=async e=>{e.preventDefault();if(nut.disabled)return;
+    const d=Object.fromEntries(new FormData(f)),sdt=d.sdt.replace(/[\s.\-]/g,'').replace(/^\+?84/,'0');
+    if(!d.hang)return bao('Bạn chọn giúp hạng muốn học.',f.querySelector('[name=hang]'));
+    if(d.ten.trim().length<2)return bao('Bạn ghi giúp họ tên.',f.elements.ten);
+    if(!/^0\d{9}$/.test(sdt))return bao('Số điện thoại cần đủ 10 số, ví dụ 0912 345 678.',f.elements.sdt);
+    if(!f.elements.dongy.checked)return bao('Bạn tích giúp ô đồng ý để trung tâm gọi lại.',f.elements.dongy);
+    bao('');nut.disabled=true;nut.textContent='Đang gửi…';
+    const dung=new AbortController(),hen=setTimeout(()=>dung.abort(),25000);
+    try{const k=await(await fetch(f.dataset.gui,{method:'POST',body:JSON.stringify({...d,sdt,dongy:true}),signal:dung.signal})).json();
+      if(k.ok){f.hidden=true;f.reset();$('xong').hidden=false;$('xong').focus()}else bao(k.loi||'Chưa gửi được, bạn thử lại giúp.')}
+    catch{bao('Chưa chắc đã gửi được, có thể do mạng. Bạn bấm gửi lại hoặc nhắn Zalo 0986 106 999.')}
+    clearTimeout(hen);nut.disabled=false;nut.textContent='Gửi đăng ký'};
+}
 // Lịch thi: làm mờ ngày đã qua
 {const d=new Date(),t=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`;
 document.querySelectorAll('tr[data-d]').forEach(r=>{if(r.dataset.d<t){r.classList.add('qua');r.cells[0].append(' (đã qua)')}})}
