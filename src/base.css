@@ -126,3 +126,7 @@ footer{background:var(--nav)}footer h2{color:var(--yel)}
 .dk{padding-bottom:0}.phieu{padding-top:24px}.phieu iframe{display:block;width:100%;height:max(560px,calc(100vh - 150px));border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:14px}@media(max-width:760px){.phieu iframe{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px));border-inline:0;border-radius:0}}
 .dau picture:first-child img{object-position:50% 100%}
 @media(min-width:761px){.dau picture:first-child img{object-position:100% 100%}}
+
+/* Dải số điện thoại, địa chỉ trên cùng */
+.tren{background:var(--nav);color:#fff;padding:0 max(5vw,16px)}.tren .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px}.tren a{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-size:15px;line-height:1.35}.tren a:hover{text-decoration:underline}.tren .so{font-size:18px;font-weight:700}.tren svg{width:20px;height:20px;flex:none;fill:var(--yel)}
+@media(max-width:760px){.tren{padding-block:4px 8px}.tren a{min-height:36px;font-size:14px}.tren .so{font-size:17px}}

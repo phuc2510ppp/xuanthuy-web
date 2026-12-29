@@ -32,5 +32,11 @@
   "form": {
     "xemay": "https://docs.google.com/forms/d/e/1FAIpQLSckQFt30oj1XGg9KlGkKFEEy2a9GGvieUM2-cCUQxhWZ-YFNA/viewform",
     "oto": "https://docs.google.com/forms/d/e/1FAIpQLSdG1W40Nbwp8ysxJtoW3rUH5G6a-eOOSr1WafufhXRX6nqClw/viewform"
+  },
+  "chu_quan": {
+    "ten": "Hộ kinh doanh Phạm Xuân Thủy",
+    "so_dang_ky": "",
+    "ma_so_thue": "",
+    "email": ""
   }
 }
