@@ -35,10 +35,10 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Thi trên đường trường hạng B: từng việc phải làm
 - [x] Sa hình hạng A (xe côn, xe ga)
 - [x] Bằng lái sai tên, sai ngày sinh thì sửa ở đâu
+- [x] Bị trừ hết 12 điểm thì kiểm tra lại thế nào
 
 ## Sẽ viết
 - [ ] Sau khi có bằng: tuần đầu tự lái
-- [ ] Bị trừ hết 12 điểm thì kiểm tra lại thế nào
 - [ ] Nâng hạng B lên C1, C
 - [ ] Khám sức khỏe lái xe gồm những gì
 - [ ] Chuyện thật của học viên (chỉ đăng khi học viên đồng ý)
