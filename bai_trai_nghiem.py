@@ -66,7 +66,7 @@ dict(url='thi-duong-truong-hang-b',muc='Học ô tô',k='oto',ngay='2026-12-30',
  ## Nên tập lại phần nào sau mỗi buổi?
  Hãy ghi lại một tình huống giáo viên phải nhắc, chẳng hạn chưa nhìn gương phải khi chuẩn bị rẽ. Buổi sau, nhờ thầy cô kiểm tra lại chính thao tác đó. Nếu bạn còn nhầm hai phần thi, xem thêm <a href="{r}sa-hinh-o-to-hang-b/">bài thi trong sân hạng B</a>.'''),
  noi='Khi đăng ký học ô tô ở Xuân Thủy, bạn cho biết mình dự định lái xe số sàn hay tự động để được tư vấn buổi tập phù hợp.',
- nguon=[('Bộ Công an, Thông tư 108/2026/TT-BCA về sát hạch và cấp giấy phép lái xe','https://congbao.chinhphu.vn/van-ban/thong-tu-so-108-2026-tt-bca-470055.htm'),('Bộ Công an, Phụ lục IV của Thông tư 12/2025/TT-BCA, phần áp dụng đến hết 28/2/2027','https://bocongan.gov.vn/KND/vb/vbqp/Lists/VBQP/Attachments/2822/Thong%20tu%2012.2025.TT.BCA.pdf#page=63')]),
+ nguon=[('Bộ Công an, Thông tư 108/2026/TT-BCA về sát hạch và cấp giấy phép lái xe','https://congbao.chinhphu.vn/van-ban/thong-tu-so-108-2026-tt-bca-470055.htm'),('Bộ Công an, Phụ lục IV của Thông tư 12/2025/TT-BCA, phần áp dụng đến hết 28/2/2027','https://congbao.chinhphu.vn/van-ban/thong-tu-so-12-2025-tt-bca-44366.htm')]),
 
 dict(url='meo-on-600-cau-ly-thuyet-o-to',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Cách ôn 600 câu lý thuyết ô tô cho người đi làm',
  tom='Lịch ôn 20 câu mỗi ngày, cách đọc hình giao lộ và cách ghi lại câu dễ nhầm để hôm sau tự kiểm tra.',

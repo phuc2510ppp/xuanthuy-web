@@ -33,7 +33,7 @@ Trước khi viết, tìm trong `noidung.py`, `bai_moi.py`, `bai_trai_nghiem.py`
 Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi `nguon`. Không chắc thì để trống và hỏi, không đoán. Không hứa đỗ, không ghi tỉ lệ đỗ.
 
 ### A3. Kiểm tra lại toàn web
-- [ ] Bấm thử mọi link ra ngoài, ghi lại link hỏng.
+- [x] Bấm thử mọi link ra ngoài, ghi lại link hỏng.
 - [ ] Xem các trang chính ở điện thoại 360 và 390, cả nền sáng lẫn nền tối: chữ không tràn, nút tròn không che nút Gửi đăng ký.
 - [ ] Không gửi thử phiếu thật nếu chủ web chưa bảo.
 
