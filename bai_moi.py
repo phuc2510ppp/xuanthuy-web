@@ -191,22 +191,35 @@ dict(url='hoc-bang-xe-may-mat-bao-lau',muc='Thủ tục',k='xm',ngay=N,ten='Họ
  Nếu bạn đã đủ tuổi thì nên. Trước ngày này đề lý thuyết có 25 câu, sau đó <a href="{r}thi-bang-lai-2027/">tăng lên 40 câu</a>.'''),
  noi='Bạn nhắn Zalo hỏi kỳ thi gần nhất rồi điền phiếu đăng ký. Bạn tự đến lúc 16h00–16h30 Chủ nhật hoặc chọn xe đón theo nhóm nếu cần.',
  nguon=[LICH,TT108]),
-dict(url='hoc-bang-lai-hang-a',muc='Các hạng',k='xm',ngay=N,ten='Học bằng A để lái SH, Exciter, Winner và xe phân khối lớn',
- tom='Xe nào phải có bằng A, thi khác A1 ở đâu, học phí và có học thẳng hạng A được không.',
+dict(url='hoc-bang-lai-hang-a',muc='Các hạng',k='xm',ngay='2026-12-30',ten='Học bằng A để lái SH, Exciter, Winner và xe phân khối lớn',
+ tom='Cách đi bốn phần sa hình hạng A, các đoạn nối, điểm khác khi tập xe côn tay và xe tay ga.',
  lead='Bằng cấp từ 2025, xe trên 125 cm³ là phải có hạng A, gồm cả SH 150, Exciter 150, Winner X. Đủ 18 tuổi học thẳng hạng A được, không cần có A1 trước. Học phí tại Xuân Thủy là {A}.',
  than=viet('## Xe của bạn cần bằng nào?',bang(['Xe','Bằng cần có'],['Wave, Dream, Vision, Air Blade 125','A1 là đủ'],['SH 150/160, Air Blade 160, Vario 160','<b>A</b>'],['Exciter 150/155, Winner X','<b>A</b>'],['Xe phân khối lớn 300, 500, 1000 cm³','<b>A</b>'],['Xe điện trên 11 kW','<b>A</b>']),
  '''Không chắc xe mình bao nhiêu phân khối thì xem dòng "Dung tích" trên cà vẹt.
  ## Tôi có bằng A1 cũ, đi SH 150 được không?
  Được, nếu bằng cấp trước 1/1/2025. Bằng A1 cũ lái được xe dưới 175 cm³. Bằng A1 thi từ 2025 trở đi thì chỉ đến 125 cm³. Xem <a href="{r}doi-bang-cu-sang-hang-moi/">bảng đổi hạng cũ sang mới</a>.
  ## Thi hạng A khó hơn A1 ở đâu?''',bang(['','A1','A'],['Lý thuyết đến 28/2/2027','Đúng 21/25 câu','Đúng <b>23/25</b> câu'],['Lý thuyết từ 1/3/2027','Đúng 36/40 câu','Đúng 36/40 câu'],['Xe tập, xe thi tại trung tâm','Xe số','Xe côn hoặc xe ga'],['Bài thực hành','4 phần, từ 80 điểm','4 phần, từ 80 điểm']),
- '''## Nên học A1 hay học thẳng A?
+ '''## Đi sa hình hạng A theo lối nào?
+ Cả xe côn tay và xe tay ga đều đi theo vạch của sân sát hạch. Lúc tập, bạn hãy đứng ở vị trí giáo viên cho phép và nhìn trọn một lượt, nhất là đoạn nối giữa hai hình.
+ 1. <b>Hình số 8.</b> Từ cửa vào, rẽ phải, đi trọn một vòng số 8 rồi đi tiếp nửa hình số 3 tới cửa ra. Đừng rẽ ra ngay lần đầu qua giao điểm.
+ 1. <b>Vạch đường thẳng.</b> Theo lối nối tới bài tiếp theo. Căn xe thẳng với cửa vào trước khi đi giữa hai vạch.
+ 1. <b>Đường có vạch cản.</b> Theo hướng dẫn trên sân, lần lượt đi qua các khoảng trống và chú ý cả đường đi của bánh sau.
+ 1. <b>Đường gồ ghề.</b> Qua đoạn nối cuối, đưa xe vào đúng lối và đi hết phần gồ ghề rồi mới kết thúc.
+ ## Đổi từ xe ga sang xe côn tay cần làm quen gì?
+ - <b>Xe côn tay.</b> Tay trái điều khiển côn. Trước khi vào hình, nhờ giáo viên chỉ vị trí phanh sau, cách chọn số và điểm côn bắt đầu truyền lực. Tập khởi hành và dừng trên đoạn thẳng trước.
+ - <b>Xe tay ga.</b> Đừng mang thói quen bóp côn sang xe ga. Hãy xác định chức năng từng tay phanh trên chiếc xe đang tập, thử phản ứng của tay ga ở tốc độ thấp dưới sự hướng dẫn của giáo viên.
+ ## Có được chọn xe thi không?
+ Xe dùng để tập và xe được bố trí hôm thi có thể khác nhau. Bạn nên hỏi loại xe của đợt thi trước khi <a href="{tapxe}" target="_blank" rel="noopener">hẹn buổi tập xe chip</a>. Video <a href="{r}thi-thuc-hanh-a1/#video-a1">đường chạy A1</a> chỉ để xem thứ tự và cách nối các phần.
+ ## Nếu thi từ ngày 1/3/2027
+ Theo Phụ lục I của Thông tư 108, bạn bật xi nhan trái trước vạch xuất phát, tắt khi có hiệu lệnh. Qua đoạn thẳng, bật xi nhan phải rồi tắt khi vào phần vạch cản. Qua vạch cản, bật xi nhan trái rồi tắt khi vào phần gồ ghề. Bài tình huống giả định có mốc áp dụng riêng từ 1/1/2028.
+ ## Nên học A1 hay học thẳng A?
  Bằng A lái được cả xe của hạng A1. Nếu bạn định mua xe trên 125 cm³ trong vài năm tới thì học thẳng A, đỡ phải thi hai lần. Còn chỉ đi Wave, Vision thì A1 là đủ và rẻ hơn.
  ## Đã có bằng rồi, học thêm A bao nhiêu tiền?
  Người đã có giấy phép lái xe học hạng A là 1.930.000đ. Mức này trung tâm đang công bố, chưa gồm tiền khám sức khỏe.
  ## Lái xe trên 125 cm³ khi chỉ có A1 mới thì bị phạt bao nhiêu?
  Bị tính như không có bằng phù hợp, phạt 6–8 triệu đồng. Xem <a href="{r}khong-co-bang-lai-phat-bao-nhieu/">bảng mức phạt</a>.'''),
  noi='Trung tâm có xe côn, xe ga gắn chip để tập hạng A. Bạn nhắn Zalo cho biết đang đi xe gì để được chọn đúng hạng.',
- nguon=[('Dân trí: các hạng giấy phép lái xe theo luật mới','https://dansinh.dantri.com.vn/dien-dan-dan-sinh/chi-tiet-doi-va-cap-lai-giay-phep-lai-xe-theo-phan-hang-moi-tu-2025-20240902232226932.htm'),TT108]),
+ nguon=[('Dân trí: các hạng giấy phép lái xe theo luật mới','https://dansinh.dantri.com.vn/dien-dan-dan-sinh/chi-tiet-doi-va-cap-lai-giay-phep-lai-xe-theo-phan-hang-moi-tu-2025-20240902232226932.htm'),('Bộ Công an, Thông tư 12/2025/TT-BCA, Phụ lục II áp dụng đến hết 28/2/2027','https://bocongan.gov.vn/KND/vb/vbqp/Lists/VBQP/Attachments/2822/Thong%20tu%2012.2025.TT.BCA.pdf'),('Bộ Công an, Thông tư 108/2026/TT-BCA về sát hạch và cấp giấy phép lái xe','https://congbao.chinhphu.vn/van-ban/thong-tu-so-108-2026-tt-bca-470055.htm')]),
 dict(url='khong-co-bang-lai-phat-bao-nhieu',muc='Quy định mới',k='xm',ngay=N,ten='Không có bằng lái xe bị phạt bao nhiêu tiền?',
  tom='Mức phạt xe máy, ô tô khi không có bằng, quên mang bằng, và khi cho người khác mượn xe.',
  lead='Không có bằng mà lái xe máy đến 125 cm³ bị phạt 2–4 triệu đồng, xe trên 125 cm³ phạt 6–8 triệu đồng, ô tô phạt 18–20 triệu đồng. Quên mang bằng thì nhẹ hơn nhiều.',

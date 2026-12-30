@@ -23,7 +23,7 @@ Trước khi viết, tìm trong `noidung.py`, `bai_moi.py`, `bai_trai_nghiem.py`
 - [x] 1. Bài thi mô phỏng tình huống ô tô từ 1/3/2027 (gấp, vì sắp áp dụng)
 - [x] 2. Mẹo 600 câu lý thuyết ô tô
 - [x] 3. Thi trên đường trường hạng B: từng việc phải làm
-- [ ] 4. Sa hình hạng A, xe côn và xe ga
+- [x] 4. Sa hình hạng A, xe côn và xe ga
 - [ ] 5. Bằng lái sai tên, sai ngày sinh thì sửa ở đâu
 - [ ] 6. Bị trừ hết 12 điểm thì kiểm tra lại thế nào (đã có `tru-diem-giay-phep-lai-xe`, xem nên bổ sung hay viết riêng)
 - [ ] 7. Nâng hạng B lên C1, C (đã có `nang-hang-bang-lai`, nên bổ sung)
