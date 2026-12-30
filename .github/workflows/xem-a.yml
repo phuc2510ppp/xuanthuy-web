@@ -1,4 +1,4 @@
-name: Xem trang da dang tren may tinh va dien thoai
+name: Mo cac lien ket ngoai cua web
 on:
   push:
     branches: ['kiem-tra/phan-a-3012']
@@ -12,7 +12,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e580bf7ba943534a6420254ff036b23c65149991
+          persist-credentials: false
+          path: web
       - run: |
-          cd kiem-tra
-          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          node xem.cjs
+          cd web
+          pip install -q pillow
+          python3 build.py
+          python3 ../kiem-tra/links.py
