@@ -167,7 +167,7 @@ dict(url='ngay-di-thi-bang-lai',muc='Ôn thi',k='xm',ngay=N,ten='Ngày đi thi b
  ## Đi thi bằng xe máy của mình khi chưa có bằng?
  Không nên. Bạn chưa có bằng mà tự lái đến sân thi vẫn bị phạt như bình thường. Hãy nhờ người nhà chở hoặc đi cùng người đã có bằng.
  ## Có xe đón ngày thi không?
- Học viên xe máy tự đến sân thi. Học viên ô tô được giáo viên đưa đón, không thu thêm tiền.
+ Có. Xe của trung tâm đưa đón ra sân thi, miễn phí. Giờ và chỗ lên xe được nhắn trong nhóm Zalo của lớp. Học viên ô tô được giáo viên đưa đón, không thu thêm tiền.
  ## Đỗ rồi về làm gì?
  Khoảng 2 giờ sau có bằng điện tử. Xem <a href="{r}tra-ket-qua-thi-bang-lai/">cách tra kết quả</a> và <a href="{r}bang-lai-tren-vneid/">đưa bằng vào VNeID</a>.'''),
  noi='Trước ngày thi, trung tâm nhắn cho bạn ngày giờ, địa chỉ sân và nhắc đồ cần mang.',
@@ -175,7 +175,7 @@ dict(url='ngay-di-thi-bang-lai',muc='Ôn thi',k='xm',ngay=N,ten='Ngày đi thi b
 dict(url='hoc-bang-xe-may-mat-bao-lau',muc='Thủ tục',k='xm',ngay=N,ten='Học bằng lái xe máy mất bao lâu thì được thi?',
  tom='Phần nào làm xong trong một buổi, phần nào phải chờ và cách để được thi sớm.',
  lead='Phần bạn phải bỏ công chỉ khoảng một buổi làm hồ sơ, tập xe và vài tối ôn lý thuyết. Phần còn lại là chờ kỳ thi. Khu Phủ Lý tháng 1/2027 có hai đợt thi xe máy, ngày 17/1 và 26/1.',
- than=viet(bang(['Việc','Mất bao lâu'],['Đăng ký, khám sức khỏe, chụp ảnh, tập xe chip','Một buổi, đi cùng xe đón'],['Ôn lý thuyết online','Khoảng 7–10 ngày, mỗi ngày 30–45 phút'],['Chờ kỳ thi','Tùy lịch của Phòng CSGT'],['Thi','Một buổi'],['Có bằng điện tử','Khoảng 2 giờ sau khi đỗ']),
+ than=viet(bang(['Việc','Mất bao lâu'],['Khám sức khỏe, chụp ảnh, tập xe chip','Một buổi, 16h00–16h30 Chủ nhật có mặt'],['Ôn lý thuyết online','Khoảng 7–10 ngày, mỗi ngày 30–45 phút'],['Chờ kỳ thi','Thường khoảng 2 tuần, tùy lịch của Phòng CSGT'],['Thi','Một buổi'],['Có bằng điện tử','Khoảng 2 giờ sau khi đỗ']),
  '''## Sao nộp hồ sơ rồi mà chưa được thi ngay?
  Nơi dạy phải gom hồ sơ, lập danh sách gửi Phòng CSGT. Được duyệt rồi mới có ngày thi. Hồ sơ nộp sát ngày thường phải sang kỳ sau.
  ## Làm sao để được thi sớm?
@@ -369,4 +369,4 @@ dict(url='di-lam-hoc-lai-o-to',muc='Học ô tô',k='oto',ngay=N,anh=('dao-tao',
  noi='Bạn nhắn Zalo giờ làm và ngày nghỉ của mình để được xếp thử một lịch học.',
  nguon=[('Phiếu đăng ký học lái ô tô của trung tâm','https://forms.gle/RFe4dc29gJBNsjcF9')]),
 ]
-THU_TU=['lich-thi', 'xac-thuc-dien-tu-khi-thi', 'doi-bang-o-dau', 'di-thi-bang-lai-bi-run', 'lich-thi-xe-may-ninh-binh', 'lich-thi-o-to-ninh-binh', 'thi-thuc-hanh-a1', 'hoc-bang-lai-xe-may-ninh-binh', 'di-thi-bang-lai-mang-gi-mac-gi', 'meo-nho-250-cau-ly-thuyet-a1', 'thi-bang-lai-xe-may-co-kho-khong', 'hoc-lai-o-to-co-kho-khong', 'kinh-nghiem-hoc-thi-bang-lai-o-to', 'bai-doc-va-ghep-xe-o-to', 'chuyen-noi-thi-bang-lai-ve-ha-nam', 'bang-a1-di-duoc-xe-gi', 'thi-xe-may-duoc-chon-xe-khong', 'nguoi-lon-tuoi-hoc-lai-xe', 'sa-hinh-hang-c1', 'san-thi-phu-ly-ha-nam', 'thi-bang-lai-2027', 'on-ly-thuyet-a1', 'di-lam-hoc-lai-o-to', 'san-thi-ninh-binh', 'hoc-bang-xe-may-mat-bao-lau', 'ngay-di-thi-bang-lai', 'sa-hinh-o-to-hang-b', 'khong-co-bang-lai-phat-bao-nhieu', 'hoc-lai-xe-o-to', 'hoc-bang-lai-hang-a', 'chay-dat-la-gi', 'hoc-bang-lai-cho-cong-nhan-dong-van', 'thi-a1-can-gi', 'gia-thi-a1', 'tra-ket-qua-thi-bang-lai', 'xe-dien-co-can-bang-lai', 'can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']
+THU_TU=['lich-thi', 'dang-ky-thi-bang-lai-xe-may', 'dang-ky-hoc-lai-xe-o-to', 'xac-thuc-dien-tu-khi-thi', 'doi-bang-o-dau', 'di-thi-bang-lai-bi-run', 'lich-thi-xe-may-ninh-binh', 'lich-thi-o-to-ninh-binh', 'thi-thuc-hanh-a1', 'hoc-bang-lai-xe-may-ninh-binh', 'di-thi-bang-lai-mang-gi-mac-gi', 'meo-nho-250-cau-ly-thuyet-a1', 'thi-bang-lai-xe-may-co-kho-khong', 'hoc-lai-o-to-co-kho-khong', 'kinh-nghiem-hoc-thi-bang-lai-o-to', 'bai-doc-va-ghep-xe-o-to', 'chuyen-noi-thi-bang-lai-ve-ha-nam', 'bang-a1-di-duoc-xe-gi', 'thi-xe-may-duoc-chon-xe-khong', 'nguoi-lon-tuoi-hoc-lai-xe', 'sa-hinh-hang-c1', 'san-thi-phu-ly-ha-nam', 'thi-bang-lai-2027', 'on-ly-thuyet-a1', 'di-lam-hoc-lai-o-to', 'san-thi-ninh-binh', 'hoc-bang-xe-may-mat-bao-lau', 'ngay-di-thi-bang-lai', 'sa-hinh-o-to-hang-b', 'khong-co-bang-lai-phat-bao-nhieu', 'hoc-lai-xe-o-to', 'hoc-bang-lai-hang-a', 'chay-dat-la-gi', 'hoc-bang-lai-cho-cong-nhan-dong-van', 'thi-a1-can-gi', 'gia-thi-a1', 'tra-ket-qua-thi-bang-lai', 'xe-dien-co-can-bang-lai', 'can-thi-mu-mau-co-hoc-lai-xe-duoc-khong']

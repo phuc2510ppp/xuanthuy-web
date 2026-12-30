@@ -299,3 +299,7 @@ h2,h3{letter-spacing:-.03em;line-height:1.25}
 .phim-trang-chu .phim{margin:0}
 @media(max-width:680px){.moc-phim{grid-template-columns:repeat(2,1fr)}.moc-phim a{flex-direction:column;align-items:start;gap:1px;padding:8px 12px}}
 
+
+/* Xe đón theo nhóm: phần tùy chọn trong phiếu và trang đăng ký */
+.tuychon{border:1px solid var(--line);border-radius:8px;padding:14px 14px 0;margin-bottom:16px;background:var(--bg)}.don .tuychon .dy{margin-bottom:14px}.chuy{border-left:4px solid #12a8df;background:var(--card);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0}.chuy p{margin:4px 0 0}[hidden]{display:none!important}
+@media(max-width:860px){.dkhai .chuy{display:none}}

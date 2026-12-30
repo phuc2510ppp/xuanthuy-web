@@ -26,6 +26,8 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Học xong nơi khác, chuyển về Hà Nam, Ninh Bình thi
 - [x] Bằng A1 đi được xe gì
 - [x] Lịch thi, sân thi, tra kết quả, đổi bằng, xác thực điện tử
+- [x] Quy trình đăng ký xe máy, từ hồ sơ đến ngày thi
+- [x] Quy trình đăng ký ô tô, từ hồ sơ đến ngày thi
 
 ## Sẽ viết
 - [ ] Bài thi mô phỏng tình huống ô tô từ 1/3/2027

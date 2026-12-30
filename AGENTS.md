@@ -41,7 +41,7 @@ git add -A && git commit -m "Nói rõ đã sửa gì" && git push
 | Chuyển hướng, hai chỗ chứa web | `firebase.json` |
 | Bài còn phải viết, việc hằng tháng | `DANH-SACH-BAI.md` |
 
-Trong nội dung có các chỗ thay tự động, giữ nguyên dấu ngoặc: `{r}` là đường về thư mục gốc, `{A1} {A} {B} {C1}` là học phí, `{zalo} {tel}` là liên hệ, `{nophoso} {formoto} {tapxe} {hoconline} {nhaphoc} {webcu}` là link trong `config.json`. Học phí luôn lấy từ `config.json`, không gõ tay vào bài.
+Trong nội dung có các chỗ thay tự động, giữ nguyên dấu ngoặc: `{r}` là đường về thư mục gốc, `{A1} {A} {B} {C1}` là học phí, `{zalo} {tel}` là liên hệ, `{nophoso} {formoto} {tapxe} {hoconline} {nhaphoc} {webcu} {nhomxemay} {nhomoto}` là link trong `config.json`. Học phí luôn lấy từ `config.json`, không gõ tay vào bài.
 
 ## Thêm bài mới
 1. Chép một mục `dict(...)` trong `bai_trai_nghiem.py`, đổi `url` (không dấu, không trùng), `muc`, `ngay`, `ten`, `tom`, `lead`, `than`, `noi`, `nguon`.
@@ -62,6 +62,11 @@ Cách viết:
 - Thêm hoặc đổi hạng bằng thì sửa cả phiếu trong `noidung.py` lẫn `HANG` trong Apps Script, không khớp là bị từ chối.
 - Gửi thử thì ghi tên "THỬ NGHIỆM - xóa dòng này", rồi nhắc chủ web xóa. Không gửi thử nhiều lần.
 - Đổi thông tin thu của khách thì sửa luôn trang Quyền riêng tư.
+
+## Quy trình đã chốt (thông báo của trung tâm, 30/12/2026)
+- Mặc định: điền phiếu online, học lý thuyết online trong nhóm Zalo (xe máy 20h thứ Ba, ô tô 20h thứ Tư), xe máy đến 16h00–16h30 Chủ nhật để khám, chụp ảnh, tập xe chip, khoảng 2 tuần sau có lịch thi.
+- Ngày thi có xe đưa đón học viên ra sân thi miễn phí.
+- Xe đón theo nhóm đi làm hồ sơ là **tùy chọn riêng**, không viết như bước bắt buộc.
 
 ## Giao diện đã chốt
 - Màu theo logo: xanh da trời, tím than, xanh lá. Không dùng tông đỏ, vàng chói.

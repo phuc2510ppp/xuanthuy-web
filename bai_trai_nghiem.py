@@ -5,6 +5,55 @@ QC=('Chính phủ: QCVN 15:2026/BCA về trung tâm sát hạch lái xe','https:
 TAM=('Báo Lào Cai: vì sao càng thi lái xe càng run','https://baolaocai.vn/thi-bang-lai-xe-truot-18-lan-vi-sao-cang-thi-cang-run-post910511.html')
 MH=' (hình minh họa)'
 TN=[
+dict(url='dang-ky-thi-bang-lai-xe-may',muc='Thủ tục',k='xm',ngay='2026-12-30',anh=('van-phong','Văn phòng nhận hồ sơ tại số 99 Thiên Phú'),ten='Đăng ký thi bằng lái xe máy A1, A: quy trình từ làm hồ sơ đến ngày thi',
+ tom='Nộp hồ sơ online, học lý thuyết tối thứ Ba, Chủ nhật đến khám và tập xe, khoảng 2 tuần sau đi thi.',
+ lead='Bạn điền phiếu online, học lý thuyết qua mạng, rồi đến trung tâm một buổi chiều Chủ nhật để khám sức khỏe, chụp ảnh và tập xe chip. Khoảng 2 tuần sau có lịch thi. Ngày thi có xe đưa đón miễn phí.',
+ than=viet(bang(['Bước','Việc của bạn','Khi nào'],['1','<a href="{nophoso}" target="_blank" rel="noopener">Điền phiếu đăng ký online</a>','Lúc nào cũng được'],['2','Học lý thuyết online','20h tối thứ Ba hằng tuần'],['3','Khám sức khỏe, chụp ảnh, tập xe chip','16h00–16h30 Chủ nhật có mặt'],['4','Chờ lịch thi và số báo danh','Khoảng 2 tuần'],['5','Đi thi','Theo lịch, có xe đưa đón']),
+ '''## Bước 1: nộp hồ sơ online
+ Bạn điền họ tên, số điện thoại và hạng muốn học vào <a href="{nophoso}" target="_blank" rel="noopener">phiếu đăng ký xe máy</a>. Văn phòng gọi lại hỏi thêm rồi làm trước hồ sơ, nên hôm đến không phải ngồi viết giấy tờ.
+ - <b>Hạng A1:</b> xe đến 125 cm³, học phí {A1}.
+ - <b>Hạng A:</b> xe trên 125 cm³, học phí {A}.
+ - Học phí chưa gồm tiền khám sức khỏe. Bạn đóng tiền trực tiếp tại trung tâm, không phải chuyển trước.
+ - Bạn cần đủ 18 tuổi.
+ ## Bước 2: học lý thuyết online
+ Vào <a href="{nhomxemay}" target="_blank" rel="noopener">nhóm Zalo lớp xe máy</a>. Lớp học 20h tối thứ Ba hằng tuần, giảng luật giao thông và mẹo làm bài. Ở xa vẫn học được. Bạn tự ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a> và xem <a href="{r}meo-nho-250-cau-ly-thuyet-a1/">mẹo nhớ 250 câu</a>.
+ Muốn học trực tiếp thì đến lớp lúc 12h30 Chủ nhật.
+ ## Bước 3: chiều Chủ nhật đến trung tâm
+ Có mặt lúc 16h00–16h30 tại số 99 Thiên Phú, KĐT Tiến Lộc. Mang căn cước hoặc điện thoại có VNeID.
+ 1. Khám sức khỏe.
+ 1. Chụp ảnh thẻ.
+ 1. Tập xe gắn chip tự chấm điểm. Xem trước <a href="{r}thi-thuc-hanh-a1/">bốn bài thi A1</a> để đỡ bỡ ngỡ.
+ ## Bước 4: chờ lịch thi
+ Khoảng 2 tuần sau có lịch. Ngày thi do Phòng CSGT xếp nên có thể sớm hoặc muộn hơn. Số báo danh, giờ và sân thi được nhắn trong nhóm Zalo của lớp, bạn nhớ bật thông báo. Xem <a href="{r}lich-thi-xe-may-ninh-binh/">lịch thi xe máy ở Ninh Bình</a>.
+ ## Bước 5: ngày thi
+ Xe của trung tâm đưa đón ra sân thi, miễn phí. Bạn mang thẻ căn cước gắn chip. Thi lý thuyết trước, đỗ thì thi thực hành. Xem <a href="{r}ngay-di-thi-bang-lai/">từng việc trong ngày thi</a>.
+ ## Tùy chọn: đi theo nhóm có xe đón đi làm hồ sơ
+ Phần này không bắt buộc. Nhóm từ 3 người thì xe đón tận nơi, đưa đến trung tâm rồi chở về, chọn được mọi ngày trong tuần. Đi ít hơn thì được ghép nhóm. Khi điền phiếu, bạn tích ô <b>Đi theo nhóm, cần xe đón</b>. Xem <a href="{r}dua-don/">giờ đón và khu vực đón</a>.'''),
+ noi='Điền phiếu trước Chủ nhật để văn phòng kịp làm hồ sơ cho bạn. Chưa rõ chỗ nào thì nhắn Zalo hỏi.',nguon=[TRA,LICH,TT108]),
+dict(url='dang-ky-hoc-lai-xe-o-to',muc='Thủ tục',k='oto',ngay='2026-12-30',anh=('xe-tap-lai','Học viên và giáo viên bên xe tập lái'),ten='Đăng ký học lái xe ô tô hạng B, C1: quy trình từ làm hồ sơ đến ngày thi',
+ tom='Nộp hồ sơ online, học lý thuyết tối thứ Tư, khai giảng sau khoảng 7 ngày, thi sau khoảng 3 tháng.',
+ lead='Bạn điền phiếu online, văn phòng làm trước hồ sơ. Khóa khai giảng sau khoảng 7 ngày, học lý thuyết, tập xe rồi chạy đường trường. Khoảng 3 tháng thì thi, ngày thi giáo viên đưa đón.',
+ than=viet(bang(['Bước','Việc của bạn','Khi nào'],['1','<a href="{formoto}" target="_blank" rel="noopener">Điền phiếu đăng ký online</a>','Lúc nào cũng được'],['2','Hoàn thiện hồ sơ, đóng trước 50%','Ngày nào trong tuần cũng được'],['3','Khai giảng, học lý thuyết','Sau khoảng 7 ngày'],['4','Cabin, tập sân, chạy đường trường','Cuối tuần hoặc ngoài giờ'],['5','Thi thử rồi đi thi','Sau khoảng 3 tháng']),
+ '''## Bước 1: nộp hồ sơ online
+ Bạn điền <a href="{formoto}" target="_blank" rel="noopener">phiếu đăng ký ô tô</a>. Văn phòng gọi lại, hỏi bạn định lái xe gì để chọn hạng cho đúng rồi làm trước hồ sơ.''',bang(['Hạng','Học phí','Đường trường'],['B số tự động','{B}','710 km'],['B số sàn','{B}','810 km'],['C1 xe tải','{C1}','825 km']),
+ '''Phân vân thì xem bài <a href="{r}b-so-tu-dong-hay-so-san/">nên học số tự động, số sàn hay C1</a>.
+ ## Bước 2: đến trung tâm hoàn thiện hồ sơ
+ - Mang căn cước hoặc điện thoại có VNeID. Giấy tờ còn lại văn phòng làm giúp.
+ - Khám sức khỏe và chụp ảnh thẻ.
+ - Đóng trước 50% học phí. Phần còn lại đóng khi có lịch chạy đường trường.
+ ## Bước 3: học lý thuyết
+ Vào <a href="{nhomoto}" target="_blank" rel="noopener">nhóm Zalo lớp ô tô</a>. Lớp online học 20h tối thứ Tư hằng tuần. Bạn cũng có thể học tại trung tâm hoặc ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a>.
+ ## Bước 4: học thực hành
+ 1. <b>Cabin tập lái</b> 120 phút, chỉ tính giờ học, không chấm điểm.
+ 1. <b>Tập xe trong sân,</b> học 1 kèm 1 hoặc nhóm 2–4 người.
+ 1. <b>Chạy đường trường</b> có thiết bị ghi số km. Tiền chạy đã nằm trong học phí. Xem <a href="{r}chay-dat-la-gi/">chạy DAT là gì</a>.
+ Lịch xếp cuối tuần hoặc ngoài giờ làm. Nhà ở xa, giáo viên có thể đến gần chỗ bạn ở.
+ ## Bước 5: thi thử rồi thi thật
+ Bạn ôn trên máy và tập xe chip trước ngày thi. Ngày thi do Phòng CSGT xếp, giáo viên đưa đón, không thu thêm tiền. Xem <a href="{r}thi-bang-lai-o-to/">các phần thi ô tô</a> và <a href="{r}lich-thi-o-to-ninh-binh/">lịch thi ô tô ở Ninh Bình</a>.
+ ## Tùy chọn: đi theo nhóm
+ - Nhóm từ 2 người đăng ký cùng nhau được giảm 500.000đ mỗi người.
+ - Nhóm từ 3 người muốn xe đón đi làm hồ sơ thì tích ô <b>Đi theo nhóm, cần xe đón</b> khi điền phiếu. Đi ít hơn thì được ghép. Xem <a href="{r}dua-don/">xe đưa đón</a>.'''),
+ noi='Điền phiếu hoặc nhắn Zalo để hỏi ngày khai giảng gần nhất.',nguon=[('Phiếu đăng ký học lái ô tô của trung tâm','https://forms.gle/RFe4dc29gJBNsjcF9'),TT108]),
 dict(url='di-thi-bang-lai-bi-run',muc='Trải nghiệm thi',k='xm',ngay=N,anh=('3d-so8','Vòng số 8, chỗ nhiều người run nhất'+MH),ten='Đi thi bằng lái bị run: làm sao để bình tĩnh?',
  tom='Vì sao tập thì được mà vào thi lại run, và những việc nên làm tối hôm trước, lúc ngồi chờ, lúc lên xe.',
  lead='Run khi đi thi là chuyện rất thường, kể cả với người đi xe chục năm. Cách đỡ nhất là tập cho quen tay từ trước, vào thi chỉ nghĩ từng động tác một, và nhớ rằng xe máy được sai 4 lỗi nhỏ vẫn đỗ.',
@@ -162,13 +211,12 @@ dict(url='hoc-bang-lai-xe-may-ninh-binh',muc='Trải nghiệm học',k='xm',ngay
  tom='Đi học bằng xe máy thật ra diễn ra thế nào, từng buổi làm gì, mất bao nhiêu tiền và thời gian.',
  lead='Bạn chỉ cần đi đúng hai lần: một buổi làm hồ sơ, tập xe và một buổi đi thi. Ở giữa là tự ôn lý thuyết online. Học phí A1 tại trung tâm Xuân Thủy là {A1}, hạng A là {A}, chưa gồm khám sức khỏe.',
  than=viet('''## Chặng 1: đăng ký
- Nhắn Zalo hoặc <a href="{nophoso}" target="_blank" rel="noopener">nộp hồ sơ online</a>. Bạn nói mình ở đâu, muốn học hạng gì, rảnh ngày nào. Đi từ 3 người thì xe đón tận nơi, đi một mình thì được ghép nhóm.
+ Nhắn Zalo hoặc <a href="{nophoso}" target="_blank" rel="noopener">nộp hồ sơ online</a>. Bạn nói mình ở đâu, muốn học hạng gì, rảnh ngày nào. Văn phòng làm trước giấy tờ cho bạn.
  ## Chặng 2: buổi làm hồ sơ
- 1. Xe đón, đến trung tâm.
+ 1. Đến trung tâm lúc 16h00–16h30 Chủ nhật. Đi theo nhóm từ 3 người thì có thể chọn xe đón ngày khác.
  1. Khám sức khỏe: đo mắt, huyết áp, xét nghiệm theo quy định.
  1. Chụp ảnh hồ sơ tại chỗ.
  1. Tập xe gắn chip. Lần đầu đi vòng số 8 ai cũng chống chân, không sao cả.
- 1. Xe chở về.
  Nhớ mang thẻ căn cước gắn chip. Xem kỹ hơn ở trang <a href="{r}dua-don/">xe đưa đón</a>.
  ## Chặng 3: tự học ở nhà
  Vào <a href="{hoconline}" target="_blank" rel="noopener">lớp lý thuyết online</a>, mỗi ngày 30–45 phút. Tuần đầu thấy nhiều, sang tuần hai làm đề là quen. Xem <a href="{r}meo-nho-250-cau-ly-thuyet-a1/">mẹo nhớ 250 câu</a>.

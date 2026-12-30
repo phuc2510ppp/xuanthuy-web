@@ -15,12 +15,15 @@ if($('hang')){
 if($('don')){
   const f=$('don'),nut=f.querySelector('button[type=submit]'),loi=$('loi');
   const bao=(t,o)=>{loi.textContent=t;loi.hidden=!t;f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(o){o.setAttribute('aria-invalid','true');o.focus()}};
+  const xd=f.elements.xedon,oxd=$('xedon');xd.onchange=()=>{oxd.hidden=!xd.checked};
   f.onsubmit=async e=>{e.preventDefault();if(nut.disabled)return;
     const d=Object.fromEntries(new FormData(f)),sdt=d.sdt.replace(/[\s.\-]/g,'').replace(/^\+?84/,'0');
     if(!d.hang)return bao('Bạn chọn giúp hạng muốn học.',f.querySelector('[name=hang]'));
     if(d.ten.trim().length<2)return bao('Bạn ghi giúp họ tên.',f.elements.ten);
     if(!/^0\d{9}$/.test(sdt))return bao('Số điện thoại cần đủ 10 số, ví dụ 0912 345 678.',f.elements.sdt);
     if(!f.elements.dongy.checked)return bao('Bạn tích giúp ô đồng ý để trung tâm gọi lại.',f.elements.dongy);
+    // Không chọn xe đón: tự đến. Xe máy hẹn chiều Chủ nhật
+    if(d.xedon)d.songuoi='Xe đón, '+d.songuoi.toLowerCase();else{d.songuoi='Tự đến';if(oxd.contains(f.elements.ngay))d.ngay=/^A/.test(d.hang)?'Chủ nhật 16h00–16h30':''}delete d.xedon;
     bao('');nut.disabled=true;nut.textContent='Đang gửi…';
     const dung=new AbortController(),hen=setTimeout(()=>dung.abort(),25000);
     try{const k=await(await fetch(f.dataset.gui,{method:'POST',body:JSON.stringify({...d,sdt,dongy:true}),signal:dung.signal})).json();
