@@ -31,10 +31,10 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 
 ### Bài bổ sung ngày 30/12/2026
 - [x] Bài thi mô phỏng tình huống ô tô từ 1/3/2027
+- [x] Mẹo 600 câu lý thuyết ô tô
 
 ## Sẽ viết
 - [ ] Thi trên đường trường hạng B: từng việc phải làm
-- [ ] Mẹo 600 câu lý thuyết ô tô
 - [ ] Sau khi có bằng: tuần đầu tự lái
 - [ ] Sa hình hạng A (xe côn, xe ga)
 - [ ] Bằng lái sai tên, sai ngày sinh thì sửa ở đâu

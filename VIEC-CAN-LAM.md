@@ -21,7 +21,7 @@ Xong khi: đọc bất kỳ trang nào cũng không hiểu nhầm là phải đ�
 ### A2. Viết bài mới, mỗi lần một bài
 Trước khi viết, tìm trong `noidung.py`, `bai_moi.py`, `bai_trai_nghiem.py` xem đã có bài gần giống chưa. Có rồi thì bổ sung bài cũ, không viết trùng.
 - [x] 1. Bài thi mô phỏng tình huống ô tô từ 1/3/2027 (gấp, vì sắp áp dụng)
-- [ ] 2. Mẹo 600 câu lý thuyết ô tô
+- [x] 2. Mẹo 600 câu lý thuyết ô tô
 - [ ] 3. Thi trên đường trường hạng B: từng việc phải làm
 - [ ] 4. Sa hình hạng A, xe côn và xe ga
 - [ ] 5. Bằng lái sai tên, sai ngày sinh thì sửa ở đâu

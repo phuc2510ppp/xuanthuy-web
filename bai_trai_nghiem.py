@@ -5,6 +5,23 @@ QC=('Chính phủ: QCVN 15:2026/BCA về trung tâm sát hạch lái xe','https:
 TAM=('Báo Lào Cai: vì sao càng thi lái xe càng run','https://baolaocai.vn/thi-bang-lai-xe-truot-18-lan-vi-sao-cang-thi-cang-run-post910511.html')
 MH=' (hình minh họa)'
 TN=[
+dict(url='meo-on-600-cau-ly-thuyet-o-to',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Cách ôn 600 câu lý thuyết ô tô cho người đi làm',
+ tom='Lịch ôn 20 câu mỗi ngày, cách đọc hình giao lộ và cách ghi lại câu dễ nhầm để hôm sau tự kiểm tra.',
+ lead='Nếu học được 20 câu mới mỗi ngày, bạn sẽ đi hết bộ 600 câu trong 30 ngày. Trước khi sang bài mới, hãy làm lại các câu hôm qua bạn phải đoán, kể cả những câu đã chọn đúng.',
+ than=viet('''## Chia 600 câu thành từng chặng
+ Đây là lịch gợi ý theo bộ câu hỏi Cục Cảnh sát giao thông công bố năm 2025. Bạn có thể chia một ngày thành hai lượt, mỗi lượt 10 câu. Nếu lớp có thông báo đổi tài liệu, hãy đối chiếu bộ đề dùng cho ngày thi của mình.''',bang(['Ngày ôn','Số câu trong tài liệu','Cách học'],['1–9','1–180','Gạch dưới điều kiện của từng quy tắc.'],['10–15','181–300','Chia nhóm văn hóa, cứu hộ, kỹ thuật và cấu tạo xe.'],['16–24','301–480','Đặt các biển gần giống nhau cạnh nhau.'],['25–30','481–600','Ôn nốt biển báo rồi vẽ lại các giao lộ.']),'''
+ ## Mỗi câu sai chỉ cần ghi một dòng
+ Kẻ ba cột vào sổ gồm số câu, chỗ đã đọc nhầm và lý do chọn lại. Chẳng hạn, bạn ghi “Mình nhìn đúng biển nhưng bỏ sót biển phụ”. Hôm sau, che đáp án và giải thích lại bằng lời của mình.
+ ## 60 câu thường gọi là câu điểm liệt nằm ở đâu?
+ Xem danh sách tình huống mất an toàn nghiêm trọng trong tài liệu ở cuối bài. Đây là những câu nằm trong bộ 600. Bạn đánh dấu riêng để xem lại, đừng đợi học hết cả bộ mới bắt đầu.
+ ## Phân biệt biển báo và đọc sơ đồ thế nào?
+ - Với hai biển gần giống nhau, che phần đáp án rồi chỉ ra một chi tiết khác nhau trong hình. Tiếp đó, đọc kỹ câu hỏi đang nói tới xe nào và hướng nào.
+ - Với hình giao lộ, lần theo đường đi của từng xe bằng đầu bút. Tìm đèn, biển báo và vạch kẻ trước khi xếp thứ tự. Nếu trả lời sai, thử vẽ lại đúng chỗ hai hướng xe gặp nhau.
+ ## Khi nào nên bấm giờ?
+ Sau một lượt ôn, hãy làm đề trộn câu theo hạng bằng của bạn. Nếu sai cả nhóm câu cùng chủ đề, quay lại nhóm đó trước khi làm đề tiếp. Học viên hạng B có thể <a href="{r}thi-bang-lai-o-to/">xem cấu trúc đề theo ngày thi</a> hoặc vào <a href="{hoconline}" target="_blank" rel="noopener">lớp học trực tuyến</a>.'''),
+ noi='Khi hỏi giáo viên, bạn gửi cả số câu và phần bạn còn phân vân để thầy cô giải thích đúng chỗ.',
+ nguon=[('Cổng Thông tin điện tử Chính phủ hướng dẫn sử dụng bộ 600 câu hỏi','https://xaydungchinhsach.chinhphu.vn/huong-dan-su-dung-bo-600-cau-hoi-dung-de-sat-hach-lai-xe-co-gioi-duong-bo-119250513110514585.htm'),('Danh sách 60 câu về tình huống mất an toàn nghiêm trọng','https://xaydungchinhsach.chinhphu.vn/60-cau-hoi-ve-xu-ly-tinh-huong-mat-an-toan-giao-thong-nghiem-trong-119250513145731021.htm')]),
+
 dict(url='dang-ky-thi-bang-lai-xe-may',muc='Thủ tục',k='xm',ngay='2026-12-30',anh=('van-phong','Văn phòng nhận hồ sơ tại số 99 Thiên Phú'),ten='Đăng ký thi bằng lái xe máy A1, A: quy trình từ làm hồ sơ đến ngày thi',
  tom='Nộp hồ sơ online, học lý thuyết tối thứ Ba, Chủ nhật đến khám và tập xe, khoảng 2 tuần sau đi thi.',
  lead='Bạn điền phiếu online, học lý thuyết qua mạng, rồi đến trung tâm một buổi chiều Chủ nhật để khám sức khỏe, chụp ảnh và tập xe chip. Khoảng 2 tuần sau có lịch thi. Ngày thi có xe đưa đón miễn phí.',
@@ -272,7 +289,7 @@ dict(url='kinh-nghiem-hoc-thi-bang-lai-o-to',muc='Trải nghiệm học',k='oto'
  - Chọn số tự động hay số sàn theo xe bạn sẽ lái, đừng chọn theo bạn bè.
  - Khám mắt trước nếu bạn cận nặng.
  ## Tuần 1–2: học luật sớm
- Lý thuyết hạng B lấy từ bộ 600 câu, để dồn cuối khóa là quá tải. Mỗi ngày 20 câu thì một tháng là xong một lượt.
+ Lý thuyết hạng B lấy từ bộ 600 câu, để dồn cuối khóa là quá tải. Bạn có thể theo <a href="{r}meo-on-600-cau-ly-thuyet-o-to/">lịch ôn 20 câu mỗi ngày</a> để học hết một lượt trong 30 ngày.
  ## Tháng đầu: tập cho chân tay quen
  - Ngồi đúng tư thế rồi mới nổ máy.
  - Nhìn xa 30–50 m, đừng nhìn mũi xe.
