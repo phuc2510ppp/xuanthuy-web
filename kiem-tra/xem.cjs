@@ -13,6 +13,7 @@ const home='https://xuanthuygplx.vn'
  const resp=await p.goto(home+'/'+(slug?slug+'/':'')+'?kiem='+cfg.id+n,{waitUntil:'domcontentloaded'})
  if(resp.status()==200){
  if(term==='@hoi'){
+ if(!slug){await p.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));await p.waitForFunction(()=>!document.body.classList.contains('dang-dien'))}
  await p.click('#mo')
  if(await p.getByRole('button',{name:'Đăng ký thế nào?',exact:true}).count()){
  await p.getByRole('button',{name:'Đăng ký thế nào?',exact:true}).click()
