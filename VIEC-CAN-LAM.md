@@ -8,9 +8,12 @@ Ai làm tiếp (Codex, Claude hay người khác) đọc `AGENTS.md` trước, r
 - [ ] Đã gửi `sitemap.xml` ngày 30/12/2026, Google báo "Không thể tìm nạp". Xem lại sau 1–2 ngày; vẫn lỗi thì gửi thêm `so-do-trang.xml`. Không bấm "Hủy quá trình di chuyển".
 - [x] Trong trang cũ `xuanthuy-gplx.web.app`: Cài đặt > Thay đổi địa chỉ > chọn `xuanthuygplx.vn` > Xác thực và di chuyển.
 
-### Zalo OA (đang tạo)
+### Zalo OA (đang chờ duyệt)
 - [ ] Tên OA: `Xuân Thủy GPLX - xuanthuygplxvn`. Tên này phải giống dòng "Tên giao dịch" ở chân trang (`ten_giao_dich` trong `config.json`), không đổi một bên.
-- [ ] Tạo xong thì nộp xác thực, dùng website làm yếu tố kinh doanh.
+- [x] Đã tạo OA và nộp xác thực ngày 30/12/2026, dùng ảnh chụp chân trang web.
+- [ ] Chờ Zalo duyệt, khoảng 3 ngày làm việc. Trong lúc chờ không sửa tên, trụ sở ở chân trang web và không đổi tên OA.
+- [ ] Nếu bị trả lại vì địa chỉ: giấy đăng ký không có "Số 99", nên sửa địa chỉ trên OA cho giống giấy (chân trang web đã đúng). Gửi lại trong 14 ngày.
+- [ ] Duyệt xong: đưa link OA lên web nếu chủ web muốn.
 
 ### Kiểm tra
 - [ ] Bấm thử hai link nhóm Zalo (xe máy, ô tô) xem đúng nhóm chưa. Sai thì sửa `nhomxemay`, `nhomoto` trong `config.json`.
