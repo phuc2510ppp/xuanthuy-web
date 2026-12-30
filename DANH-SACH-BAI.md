@@ -29,8 +29,10 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Quy trình đăng ký xe máy, từ hồ sơ đến ngày thi
 - [x] Quy trình đăng ký ô tô, từ hồ sơ đến ngày thi
 
+### Bài bổ sung ngày 30/12/2026
+- [x] Bài thi mô phỏng tình huống ô tô từ 1/3/2027
+
 ## Sẽ viết
-- [ ] Bài thi mô phỏng tình huống ô tô từ 1/3/2027
 - [ ] Thi trên đường trường hạng B: từng việc phải làm
 - [ ] Mẹo 600 câu lý thuyết ô tô
 - [ ] Sau khi có bằng: tuần đầu tự lái
