@@ -8,6 +8,10 @@ Ai làm tiếp (Codex, Claude hay người khác) đọc `AGENTS.md` trước, r
 - [ ] Đã gửi `sitemap.xml` ngày 30/12/2026, Google báo "Không thể tìm nạp". Xem lại sau 1–2 ngày; vẫn lỗi thì gửi thêm `so-do-trang.xml`. Không bấm "Hủy quá trình di chuyển".
 - [x] Trong trang cũ `xuanthuy-gplx.web.app`: Cài đặt > Thay đổi địa chỉ > chọn `xuanthuygplx.vn` > Xác thực và di chuyển.
 
+### Zalo OA (đang tạo)
+- [ ] Tên OA: `Xuân Thủy GPLX - xuanthuygplxvn`. Tên này phải giống dòng "Tên giao dịch" ở chân trang (`ten_giao_dich` trong `config.json`), không đổi một bên.
+- [ ] Tạo xong thì nộp xác thực, dùng website làm yếu tố kinh doanh.
+
 ### Kiểm tra
 - [ ] Bấm thử hai link nhóm Zalo (xe máy, ô tô) xem đúng nhóm chưa. Sai thì sửa `nhomxemay`, `nhomoto` trong `config.json`.
 - [ ] Mở bảng tính "Đăng ký web" xem dòng "THỬ NGHIỆM - xóa dòng này" đã vào chưa, thư báo có đến không, rồi xóa dòng đó.
@@ -26,7 +30,7 @@ Ai làm tiếp (Codex, Claude hay người khác) đọc `AGENTS.md` trước, r
 - [ ] Mỗi tháng: cập nhật lịch thi theo thông báo chính thức, đăng đủ, không lọc bớt.
 
 ## Để sau, chủ web chưa quyết
-- Zalo OA, Facebook, chạy quảng cáo.
+- Facebook, chạy quảng cáo.
 - Cuối tháng 11/2027: kiểm tra hạn và gia hạn tên miền.
 
 ## Đã xong ngày 30/12/2026

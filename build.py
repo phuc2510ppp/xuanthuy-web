@@ -22,7 +22,7 @@ NAV=[('','Trang chủ'),('gioi-thieu/','Giới thiệu'),('dua-don/','Đưa đó
 urls=[]
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 _q=C['chu_quan']  # ô nào để trống thì không hiện
-CQ='<p><b>Đơn vị chủ quản</b><br>'+'<br>'.join([_q['ten']]+[f'{t}: {_q[k]}' for k,t in(('so_dang_ky','Số đăng ký kinh doanh'),('ma_so_thue','Mã số thuế')) if _q[k]]+[f'Trụ sở: {_q["tru_so"]}',f'Điện thoại: {C["dien_thoai"]}']+([f'Email: {_q["email"]}'] if _q['email'] else []))+'</p>'
+CQ='<p><b>Đơn vị chủ quản</b><br>'+'<br>'.join([_q['ten'],f'Tên giao dịch: {_q["ten_giao_dich"]}']+[f'{t}: {_q[k]}' for k,t in(('so_dang_ky','Số đăng ký kinh doanh'),('ma_so_thue','Mã số thuế')) if _q[k]]+[f'Trụ sở: {_q["tru_so"]}',f'Điện thoại: {C["dien_thoai"]}']+([f'Email: {_q["email"]}'] if _q['email'] else []))+'</p>'
 def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='san-tap-xe-chip'):
     r='../'*path.count('/') if r is None else r
     for k,v in C['gia'].items(): body=body.replace('{'+k+'}',v)
