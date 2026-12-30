@@ -1,0 +1,33 @@
+name: Doc loi gioi thieu Xuan Thuy
+on:
+  push:
+    branches: ['video/gioi-thieu-hoai-my-1230']
+    paths: ['doc-loi/**', '.github/workflows/giong-doc-xt.yml']
+permissions:
+  contents: write
+jobs:
+  thuyet-minh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tạo lời đọc theo từng cảnh
+        run: |
+          python -m venv "$RUNNER_TEMP/tts"
+          "$RUNNER_TEMP/tts/bin/pip" install --quiet edge-tts
+          "$RUNNER_TEMP/tts/bin/python" doc-loi/doc.py
+      - uses: actions/checkout@v4
+        with:
+          path: output
+      - name: Ghi các câu đọc vào nhánh video
+        run: |
+          mkdir -p output/giong-doc
+          cp giong-doc/*.mp3 output/giong-doc/
+          cd output
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- giong-doc/*.mp3
+          git diff --cached --quiet || git commit -m 'Lời giới thiệu Xuân Thủy bằng giọng Hoài My'
+          git push origin HEAD:refs/heads/video/gioi-thieu-hoai-my-1230
