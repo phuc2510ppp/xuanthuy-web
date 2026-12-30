@@ -168,8 +168,8 @@ def on_thi(rules,version):
 <div class="row"><a class="btn" href="{hoconline}" target="_blank" rel="noopener noreferrer">Vào lớp online</a></div>
 </article>
 </template>
-<template id="dk-xm"><a class="btn" href="{r}dang-ky-xe-may/">Đăng ký xe máy</a></template>
-<template id="dk-oto"><a class="btn" href="{r}dang-ky-o-to/">Đăng ký ô tô</a></template>
+<template id="dk-xm"><a class="btn thi-dk" href="{r}dang-ky-xe-may/"><img src="{r}anh/dk-xe-may-3d.webp" width="144" height="121" alt="" title="Hình minh họa 3D xe máy">Đăng Ký học Xe máy</a></template>
+<template id="dk-oto"><a class="btn thi-dk" href="{r}dang-ky-o-to/"><img src="{r}anh/dk-o-to-3d.webp" width="168" height="113" alt="" title="Hình minh họa 3D ô tô">Đăng Ký học Ô tô</a></template>
 <section id="phong-thi" tabindex="-1" hidden aria-label="Làm bài thi thử"></section>
 <dialog id="xac-nhan-thi" aria-labelledby="hoi-thi"><h3 id="hoi-thi"></h3><p></p><div class="row"><button data-act="cancel">Quay lại</button><button class="btn" data-act="yes">Xác nhận</button></div></dialog>
 <dialog id="xem-cau" aria-label="Xem câu hỏi khổ lớn"><button data-act="close">Đóng ảnh ×</button><div><img alt="Nội dung câu hỏi phóng to"></div></dialog>

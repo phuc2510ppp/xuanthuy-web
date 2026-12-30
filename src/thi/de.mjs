@@ -69,11 +69,16 @@ export function feedback(rows, budget, rubric) {
     g.weak=g.enough && g.correct/g.answered<rubric.ti_le_dung
   }
   const weak=groups.filter(g=>g.weak).sort((a,b)=>a.correct/a.answered-b.correct/b.answered)
+  // Ưu tiên nơi mất nhiều điểm. Tỷ lệ đúng thấp hơn dùng để xếp khi bằng số lỗi.
+  const priority=weak.slice().sort((a,b)=>b.wrong-a.wrong).slice(0,2)
+  const changed=rows.filter(r=>r.changes>0)
   const slow=rows.filter(r=>r.ms>limit).sort((a,b)=>b.ms-a.ms)
   const mostSlow=Math.max(0,...groups.map(g=>g.slow))
   const slowGroups=groups.filter(g=>mostSlow && g.slow===mostSlow)
   const lost=rows.filter(r=>r.change==='lost').length
   const fixed=rows.filter(r=>r.change==='fixed').length
   const critical=rows.filter(r=>r.group===1 && r.status!=='correct')
-  return {groups,weak,slow,slowGroups,lost,fixed,critical,hesitant:lost>=rubric.so_cau_doi_sai}
+  const slowWrong=slow.filter(r=>r.status==='wrong')
+  const strengths=groups.filter(g=>g.enough&&!g.wrong&&!g.blank)
+  return {groups,weak,priority,changed,slow,slowGroups,slowWrong,strengths,lost,fixed,critical,hesitant:lost>=rubric.so_cau_doi_sai}
 }

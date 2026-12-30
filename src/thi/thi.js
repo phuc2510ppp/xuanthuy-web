@@ -232,33 +232,77 @@ function finish(timeout=false) {
   results()
 }
 const tips=[
-  'Đọc kỹ điều kiện trong câu hỏi rồi đối chiếu từng phương án.',
+  'Gạch ra những từ như “được phép”, “bị cấm” hoặc “phải” rồi đối chiếu từng phương án.',
   'Ôn lại các tình huống mất an toàn nghiêm trọng.',
-  'Xem lại cách ứng xử trong từng tình huống.',
+  'Xem lại cách ứng xử trong tình huống này và cân nhắc ảnh hưởng đến người đi đường.',
   'Tách từng thao tác lái xe và ôn theo thứ tự.',
   'Đối chiếu tên từng bộ phận với công dụng của nó.',
-  'Đặt các biển dễ nhầm cạnh nhau, so hình dáng và ký hiệu bên trong.',
-  'Xác định hướng đi của từng xe rồi tự giải thích thứ tự xe qua giao nhau.'
+  'So hình dáng, màu viền và ký hiệu của các biển dễ nhầm. Thử gọi tên từng biển trước khi nhìn đáp án.',
+  'Quan sát biển báo và hướng đi của từng xe. Thử tự xếp thứ tự xe đi rồi mới đối chiếu đáp án.'
 ]
+function seeQuestion(r){
+  return `<button class="thi-link" data-index="${r.number-1}" aria-label="Xem lại câu ${r.number}">Câu ${r.number}</button>`
+}
+function shortReview(g){
+  const rows=report.rows.filter(r=>r.group===g.group)
+  const r=rows[0]
+  if(g.total===1){
+    const link=seeQuestion(r)
+    if(g.blank)return link+' còn trống. '+(g.group===1?'Ưu tiên làm lại câu điểm liệt.':'Thử làm lại câu này.')
+    if(g.correct)return link+(g.group===1?' · Bạn đã xử lý đúng câu điểm liệt.':' · Bạn đã chọn đúng đáp án '+r.answer+'.')
+    const advice=g.group===1?'Ôn lại '+groups[1].length+' câu điểm liệt của hạng '+hang+'.':tips[g.group]
+    return link+' · Bạn chọn '+r.answer+', đáp án đúng là '+bank.key[r.id]+'. '+advice
+  }
+  if(!g.answered)return 'Bạn chưa chọn đáp án nào trong phần này.'
+  const firstWrong=rows.find(q=>q.status==='wrong')
+  const ratio=Math.round(g.correct*100/g.answered)+'% đúng trong '+g.answered+' câu đã chọn.'
+  if(!g.enough)return firstWrong?seeQuestion(firstWrong)+' · '+tips[g.group]:'Bạn đã trả lời đúng '+g.correct+' câu đã chọn.'
+  if(!g.wrong)return g.blank?ratio:'Bạn trả lời đúng cả '+g.total+' câu.'
+  return ratio+' '+(g.group===1?'Ưu tiên xem lại câu điểm liệt.':!practice&&stats.priority.includes(g)?'Xem lại':tips[g.group])+' '+seeQuestion(firstWrong)
+}
 function remarks(questions,blank,wrong){
   const parts=[]
-  for(const r of stats.critical){
-    parts.push(`<p class="thi-crit"><b>Câu ${r.number} là câu điểm liệt.</b> Bạn ${r.answer?'chọn '+r.answer:'bỏ trống'}. Đáp án đúng là ${bank.key[r.id]}. Hãy xem lại câu này trước.</p>`)
+  const critical=stats.critical
+  if(critical.length){
+    const r=critical[0]
+    parts.push(`<p class="thi-crit"><b>${critical.length===1?'Câu điểm liệt cần xem trước':critical.length+' câu điểm liệt chưa đúng'}.</b> ${seeQuestion(r)} · Bạn ${r.answer?'chọn '+r.answer:'bỏ trống'}, đáp án đúng là ${bank.key[r.id]}. ${!practice&&result.score>=spec.dat?'Bạn đã đủ điểm nhưng chưa đạt vì câu này.':''}</p>`)
+  }
+  if(blank===questions.length){
+    parts.push('<p>Bạn chưa chọn đáp án nào. Hãy thử làm từng nhóm không giới hạn thời gian trước khi thi lại.</p>')
+    return parts.join('')
   }
   if(!result.missed.length)parts.push('<p><b>Chúc mừng bạn!</b> Bạn đã trả lời đúng toàn bộ '+questions.length+' câu.</p>')
-  else if(blank===questions.length)parts.push('<p>Bạn chưa chọn đáp án nào. Hãy bắt đầu một lượt mới khi sẵn sàng.</p>')
-  else {
-    if(blank)parts.push('<p>Bạn còn '+blank+' câu trống. Hãy dùng bảng số câu để quay lại các ô chưa chọn trước khi nộp.</p>')
-    if(!wrong)parts.push('<p>Bạn trả lời đúng tất cả những câu đã chọn.</p>')
-    else if(!stats.weak.length&&!stats.critical.length)parts.push('<p>Hãy xem lại '+wrong+' câu sai và thử tự giải thích vì sao đáp án đúng phù hợp hơn.</p>')
-    for(const g of stats.weak)parts.push(`<p><b>Nên ôn thêm ${label(g.group).toLowerCase()}</b> · Đúng ${g.correct}/${g.answered} câu đã trả lời. ${tips[g.group]}</p>`)
+  else{
+    if(!practice){
+      const gap=spec.dat-result.score
+      if(gap>0)parts.push(`<p>Hạng ${hang} cần ${spec.dat}/${ids.length} câu đúng. Bạn còn thiếu <b>${gap} câu</b> để đủ điểm${critical.length?', trong đó phải sửa đúng câu điểm liệt':''}.</p>`)
+      else if(result.passed)parts.push(`<p><b>Chúc mừng bạn đã đạt!</b> Bạn ${gap===0?'vừa đủ':'vượt '+(-gap)+' câu so với'} mức ${spec.dat}/${ids.length} của hạng ${hang} và đã làm đúng câu điểm liệt.</p>`)
+    }
+    if(stats.strengths.length)parts.push('<p><b>Phần làm tốt</b> · '+stats.strengths.map(g=>label(g.group)+' đúng '+g.correct+'/'+g.total).join(', ')+'.</p>')
+    if(blank)parts.push(`<p>Bạn còn ${blank} câu trống. ${report.timeout?'Nếu một câu mất quá nhiều thời gian, hãy chuyển sang câu kế tiếp và quay lại sau.':'Trước khi nộp, hãy dò lại các ô chưa chọn trong bảng số câu.'}</p>`)
+    if(stats.priority.length && !practice){
+      const lost=stats.priority.reduce((sum,g)=>sum+g.wrong,0)
+      const names=stats.priority.map(g=>label(g.group)).join(' và ')
+      parts.push(`<p><b>${names}</b> chiếm ${lost}/${wrong} câu sai. ${critical.length?'Sau khi ôn câu điểm liệt, hãy':'Hãy'} luyện lại theo thứ tự sau.</p>`)
+      const focus=stats.priority.map(g=>`<div><b>${label(g.group)} · Sai ${g.wrong}/${g.answered} câu đã chọn</b><p>${tips[g.group]}</p>${btn('fix-'+g.group,'Làm lại '+g.wrong+' câu sai phần '+label(g.group).toLowerCase())}</div>`)
+      parts.push('<div class="thi-focus">'+focus.join('')+'</div>')
+    }else if(wrong&&!critical.length&&!practice){
+      const r=questions.find(q=>q.status==='wrong')
+      parts.push('<p>Hãy bắt đầu với '+seeQuestion(r)+' ('+label(r.group).toLowerCase()+'). '+tips[r.group]+'</p>')
+    }
   }
-  if(stats.hesitant)parts.push('<p>Bạn hay phân vân, chỉ đổi khi thấy rõ mình đọc nhầm.</p>')
-  if(stats.lost)parts.push('<p>Bạn đổi từ đúng sang sai ở '+stats.lost+' câu.</p>')
-  if(stats.fixed)parts.push('<p>Bạn đã sửa đúng '+stats.fixed+' câu khi xem lại.</p>')
+  if(stats.changed.length){
+    const lost=questions.filter(r=>r.change==='lost')
+    const note=stats.hesitant?'Bạn hay phân vân, chỉ đổi khi thấy rõ mình đọc nhầm.':lost.length?'Hãy đọc lại điều kiện trong câu hỏi trước khi đổi.':''
+    const lines=[`Bạn đổi đáp án ở ${stats.changed.length} câu.`]
+    if(stats.fixed)lines.push(`Bạn đã sửa đúng ${stats.fixed} câu.`)
+    if(lost.length)lines.push(`${lost.length} câu đổi từ đúng sang sai, gồm ${lost.slice(0,3).map(seeQuestion).join(', ')}${lost.length>3?'…':''}.`)
+    parts.push('<p><b>Khi đổi đáp án</b> · '+lines.join(' ')+' '+note+'</p>')
+  }
   if(stats.slow.length){
-    const r=stats.slow[0]
-    parts.push(`<p><b>Thời gian làm bài</b> · ${stats.slow.length} câu vượt mốc tham khảo. ${stats.slowGroups.map(g=>label(g.group)+' ('+g.slow+' câu)').join(', ')}. Bạn dành nhiều thời gian nhất cho câu ${r.number} (${label(r.group).toLowerCase()}, ${seconds(r.ms)} giây).</p>`)
+    const r=stats.slowWrong[0]||stats.slow[0]
+    const hint=stats.slowWrong.length?`Bạn vẫn chọn sai ${stats.slowWrong.length} trong số đó. Hãy xem lại`:'Bạn dành nhiều thời gian nhất cho'
+    parts.push(`<p><b>Nhịp làm bài</b> · ${stats.slow.length} câu vượt mốc ${seconds(budget*rubric.he_so_cham)} giây/câu. ${hint} ${seeQuestion(r)} (${label(r.group).toLowerCase()}, ${seconds(r.ms)} giây).</p>`)
   }
   return parts.join('')
 }
@@ -279,9 +323,9 @@ function results(){
   <h2>Nhận xét <bdi id="thi-ten-kq"></bdi></h2>
   ${remarks(questions,blank,wrong)}
   <table aria-label="Tổng quan từng phần"><thead><tr><th>Phần</th><th>Đúng</th><th>Sai</th><th>Trống</th><th>Chậm</th></tr></thead><tbody>
-  ${stats.groups.map(g=>`<tr><td><b>${label(g.group)}</b><small>${!g.enough?'Chưa đủ bài để nhận xét':g.weak?'Nên ôn thêm':g.correct===g.answered?'Đúng hết các câu đã chọn':'Làm khá tốt'}</small></td><td>${g.correct}</td><td>${g.wrong}</td><td>${g.blank}</td><td>${g.slow}</td></tr>`).join('')}
+  ${stats.groups.map(g=>`<tr><td><b>${label(g.group)}</b><small>${shortReview(g)}</small></td><td>${g.correct}</td><td>${g.wrong}</td><td>${g.blank}</td><td>${g.slow}</td></tr>`).join('')}
   </tbody></table>
-  <details><summary>Cách đọc bảng nhận xét</summary><p>Chỉ xét lượt này. Mỗi phần cần ít nhất ${rubric.so_cau_toi_thieu} câu đã trả lời. Nếu đúng dưới ${Math.round(100*rubric.ti_le_dung)}% số câu đã trả lời, bạn nên ôn thêm phần đó. Câu trống không dùng để đánh giá phần yếu.</p><p>Chậm là khi xem một câu quá ${seconds(limit)} giây, tính theo thời gian đề chia đều cho số câu. Thời gian và số lần đổi đáp án không làm thay đổi điểm.</p></details>
+  <details><summary>Cách đọc bảng nhận xét</summary><p>Chỉ xét lượt này. Với ít hơn ${rubric.so_cau_toi_thieu} câu đã trả lời, nhận xét chỉ nói về từng câu. Từ ${rubric.so_cau_toi_thieu} câu, bảng mới đánh giá cả phần. Khi đó, nếu đúng dưới ${Math.round(100*rubric.ti_le_dung)}% số câu đã trả lời, bạn nên ôn thêm phần đó. Câu trống không dùng để đánh giá phần yếu. Hai phần cần ôn có nhiều câu sai nhất được ưu tiên.</p><p>Chậm là khi xem một câu quá ${seconds(limit)} giây, tính theo thời gian đề chia đều cho số câu. Thời gian và số lần đổi đáp án không làm thay đổi điểm.</p></details>
   ${row(btn('start','Thi đề khác','btn'),result.missed.length?btn('retry','Làm lại '+result.missed.length+' câu chưa đúng'):'',btn('view','Xem đáp án'),btn('setup','Ôn theo nhóm'),
   ...stats.weak.map(g=>btn('group-'+g.group,'Ôn '+label(g.group).toLowerCase())),stats.slow.length?btn('slow-now','Luyện lại câu chậm'):'')}
   </div>
@@ -323,6 +367,11 @@ function act(cmd) {
   else if(cmd==='submit'){
     const left=ids.length-Object.keys(choices).length
     confirmAction('Nộp bài ngay?',left?'Bạn còn '+left+' câu chưa trả lời. Các câu này không được tính điểm.':'Bạn đã trả lời tất cả các câu.','Nộp bài',()=>finish())
+  }
+  else if(cmd.startsWith('fix-') && mode==='result'){
+    const group=Number(cmd.slice(4))
+    const retry=report.rows.filter(r=>r.group===group&&r.status==='wrong')
+    if(retry.length)begin(retry.map(r=>r.id))
   }
   else if(cmd.startsWith('group-')) {
     const pool=groups[Number(cmd.slice(6))]
