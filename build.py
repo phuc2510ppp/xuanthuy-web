@@ -17,6 +17,29 @@ shutil.copy(R/'src/app.js',P/'app.js')
 shutil.copytree(R/'src/video',P/'video')
 import hashlib
 V=lambda f:hashlib.md5((P/f).read_bytes()).hexdigest()[:8]
+# Ảnh chỉ được tải từng câu. Các gói nguồn không được phát hành cùng trang.
+import zipfile
+thi=R/'src/thi'
+out=P/'thi'
+out.mkdir()
+bank=json.loads((thi/'cau-hoi.json').read_text('utf-8'))
+assert len(bank['key'])==len(bank['count'])==601
+seen=set()
+for archive in sorted(thi.glob('cau-*.zip')):
+    with zipfile.ZipFile(archive) as pack:
+        for name in pack.namelist():
+            assert re.fullmatch(r'[1-9][0-9]{0,2}\.webp',name)
+            n=int(name[:-5])
+            assert n not in seen and 1<=n<=600 and 1<=bank['key'][n]<=bank['count'][n]<=4
+            data=pack.read(name)
+            assert data[8:12]==b'WEBP'
+            (out/name).write_bytes(data)
+            seen.add(n)
+assert len(seen)==600
+bundle='(() => {\nconst bank='+json.dumps(bank)+', rules='+json.dumps(C['thi_thu'])+';\n'
+bundle+=(thi/'de.mjs').read_text('utf-8').replace('export function','function')
+bundle+='\n'+(thi/'thi.js').read_text('utf-8')+'\n})();'
+(out/'thi.js').write_text(bundle,'utf-8')
 VC,VJ=V('style.css'),V('app.js')
 NAV=[('','Trang chủ'),('thi-thu-a1/','Ôn thi'),('gioi-thieu/','Giới thiệu'),('dua-don/','Đưa đón'),('hoc-phi/','Học phí'),('tin-tuc/','Tin tức'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
 urls=[]
@@ -87,7 +110,7 @@ for b in BAI:
 <div class="band"><div class="in"><h2>Bài khác</h2><div class="more">{"".join(f'<a href="{{r}}{x["url"]}/">{x["ten"]}</a>' for x in khac)}</div></div></div>''','tin-tuc/',
     [{"@context":"https://schema.org","@type":"Article","headline":b['ten'],"description":b['tom'],"datePublished":b.get("ngay_dang",b["ngay"]),"dateModified":b['ngay'],"inLanguage":"vi","mainEntityOfPage":f'{B}/{b["url"]}/',"image":f'{B}/anh/{(b.get("anh") or ("san-tap-xe-chip",))[0]}.webp',"author":{"@type":"Organization","name":C['ten_web'],"url":B+'/',"logo":B+'/anh/logo.png'}},vun(('Trang chủ',''),('Tin tức','tin-tuc/'),(b['ten'],b['url']+'/'))],ngay=b['ngay'],og=(b.get('anh') or ('san-tap-xe-chip',))[0])
 trang('hoi-dap/','Hỏi đáp về học và thi bằng lái','Học phí A1, xe đón, giấy tờ, học lý thuyết, thi trượt, bằng hết hạn: trả lời ngắn các câu hay hỏi khi học lái xe ở Phủ Lý.','<div class="band"><div class="in faq"><h1>Hỏi đáp</h1>'+''.join(f'<details open><summary>{q}</summary><p>{a}</p></details>' for q,a in HOI)+'<div class="row" style="margin-top:24px"><a class="btn" href="{zalo}" target="_blank" rel="noopener">Hỏi thêm qua Zalo</a></div></div></div>','hoi-dap/',[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in HOI]}])
-trang('thi-thu-a1/','Ôn thi lý thuyết và thi thử A1','Làm đề A1 trên trang Cục CSGT, xem lịch ôn 7 ngày và cách học 250 câu lý thuyết xe máy.',on_thi(),'thi-thu-a1/',[vun(('Trang chủ',''),('Ôn thi','thi-thu-a1/'))],og='lop-ly-thuyet')
+trang('thi-thu-a1/','Thi thử lý thuyết lái xe máy và ô tô','Chọn hạng bằng, luyện đề ngẫu nhiên trên bộ 600 câu, xem điểm và ôn lại câu sai ngay sau mỗi bài.',on_thi(C['thi_thu'],V('thi/thi.js')),'thi-thu-a1/',[vun(('Trang chủ',''),('Ôn thi','thi-thu-a1/'))],og='lop-ly-thuyet')
 trang('gioi-thieu/','Trung tâm GPLX Xuân Thủy ở Phủ Lý, Ninh Bình','Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy): văn phòng, lớp lý thuyết, sân tập xe chip, xe tập lái, địa chỉ và bản đồ.',gioi_thieu(C),'gioi-thieu/',[vun(('Trang chủ',''),('Giới thiệu','gioi-thieu/'))],og='van-phong')
 trang('dua-don/','Xe đưa đón học lái xe ở Phủ Lý, Ninh Bình: giờ đón, phạm vi, quy trình','Xe đón tất cả các ngày trong tuần, trong khoảng 30–40 km quanh Phủ Lý, đưa đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Nhóm từ 3 người, ít hơn thì ghép.',dua_don(C),'dua-don/',[vun(('Trang chủ',''),('Đưa đón','dua-don/'))],og='xe-dua-don')
 trang('doi-bang/','Dịch vụ đổi bằng lái xe ở Phủ Lý, Ninh Bình','Nhận làm hồ sơ đổi bằng, cấp lại bằng lái xe máy, ô tô tại Phủ Lý. Giấy tờ cần có, các bước, thời gian. Phí liên hệ Zalo 0986 106 999.',doi_bang(C),None,[vun(('Trang chủ',''),('Đổi bằng','doi-bang/')),{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in HOI_DOI]}],og='van-phong')

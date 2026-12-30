@@ -14,7 +14,180 @@
     "di_mot_minh": "30.000đ",
     "nhom_tu_3": "50.000đ"
   },
-  "cap_nhat": "2026-12-30",
+  "cap_nhat": "2026-12-31",
+  "thi_thu": {
+    "nhom": [
+      "Quy tắc",
+      "Điểm liệt",
+      "Văn hóa",
+      "Kỹ thuật",
+      "Cấu tạo",
+      "Biển báo",
+      "Sa hình"
+    ],
+    "cau_truc": {
+      "m": [
+        8,
+        1,
+        1,
+        1,
+        0,
+        8,
+        6
+      ],
+      "B": [
+        8,
+        1,
+        1,
+        1,
+        1,
+        9,
+        9
+      ],
+      "C1": [
+        10,
+        1,
+        1,
+        2,
+        1,
+        10,
+        10
+      ],
+      "C": [
+        10,
+        1,
+        1,
+        2,
+        1,
+        14,
+        11
+      ],
+      "D": [
+        10,
+        1,
+        1,
+        2,
+        1,
+        16,
+        14
+      ]
+    },
+    "hang": {
+      "A1": {
+        "bo": "a",
+        "mau": "m",
+        "phut": 19,
+        "dat": 21
+      },
+      "A": {
+        "bo": "a",
+        "mau": "m",
+        "phut": 19,
+        "dat": 23
+      },
+      "B1": {
+        "bo": "b1",
+        "mau": "m",
+        "phut": 19,
+        "dat": 23
+      },
+      "B": {
+        "bo": "all",
+        "mau": "B",
+        "phut": 20,
+        "dat": 27
+      },
+      "C": {
+        "bo": "all",
+        "mau": "C",
+        "phut": 24,
+        "dat": 36
+      },
+      "C1": {
+        "bo": "all",
+        "mau": "C1",
+        "phut": 22,
+        "dat": 32
+      },
+      "D": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "D1": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "D2": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "BE": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "C1E": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "CE": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "D1E": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "D2E": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      },
+      "DE": {
+        "bo": "all",
+        "mau": "D",
+        "phut": 26,
+        "dat": 41
+      }
+    },
+    "tu_20270301": {
+      "A1": {
+        "cau": 40,
+        "phut": 27,
+        "dat": 36,
+        "liet": 0
+      },
+      "A": {
+        "cau": 40,
+        "phut": 27,
+        "dat": 36,
+        "liet": 0
+      },
+      "ghi_chu": "Phải kiểm tra lại bộ câu hỏi và phân bổ theo nhóm trước khi kích hoạt."
+    },
+    "danh_gia": {
+      "phien_ban": "tham-khao-1",
+      "ti_le_dung": 0.8,
+      "so_cau_toi_thieu": 3,
+      "he_so_cham": 1,
+      "so_lan_lap": 2,
+      "lich_su": 10
+    }
+  },
   "dien_thoai": "0986 106 999",
   "dia_chi": "Số 99 Thiên Phú, KĐT Tiến Lộc, Phù Vân, Ninh Bình",
   "ban_do": "https://maps.app.goo.gl/frsiFv85x7BLcYgw7",
