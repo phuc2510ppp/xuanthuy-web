@@ -1,0 +1,20 @@
+name: Xem video tren trang gioi thieu
+on:
+  push:
+    branches: ['video/gioi-thieu-hoai-my-1230']
+    paths: ['.github/workflows/xem-xt.yml', 'doc-loi/xem.cjs']
+permissions:
+  contents: read
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Xem trên điện thoại và máy tính
+        run: |
+          cd doc-loi
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          node xem.cjs https://xuanthuygplx.web.app
