@@ -1,7 +1,6 @@
 # Web GPLX Xuân Thủy
 
-Trang thông tin: https://xuanthuy-gplx.web.app
-
+- Xem web: https://xuanthuygplx.web.app (tên miền chính: https://xuanthuygplx.vn)
 - Giá, Zalo, địa chỉ: `config.json`
-- Bài viết: `noidung.py`
 - Đẩy lên nhánh `main` là web tự cập nhật.
+- Codex, Claude hoặc người mới: **đọc `AGENTS.md` trước khi sửa.**
