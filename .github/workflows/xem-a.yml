@@ -16,6 +16,4 @@ jobs:
           cd kiem-tra
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           node xem.cjs
-          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congbao.chinhphu.vn/van-ban/thong-tu-so-12-2025-tt-bca-44366.htm'
-          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-27-vbhn-bxd-469765.htm'
-          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congan.cantho.gov.vn/tuyen-truyen-pho-bien-giao-duc-phap-luat/nhung-diem-moi-trong-cong-tac-sat-hach-cap-giay-phep-lai-xe-va-phuc-hoi-diem-giay-phep-lai-xe-tu-ngay-01-7-2026-8776.html'
+          node mobile.cjs
