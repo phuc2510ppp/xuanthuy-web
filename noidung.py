@@ -147,6 +147,30 @@ HOI=[('Học phí A1 bao nhiêu?',f'{_C["gia"]["A1"]}, chưa gồm phí khám s�
 ('Bằng ô tô hết hạn có phải thi lại không?','Quá hạn dưới 30 ngày thì không. Từ 30 ngày đến dưới 1 năm thi lại lý thuyết. Từ 1 năm trở lên thi lại cả lý thuyết và thực hành.')]
 def ban_do():
     return '<div class="map"><iframe title="Bản đồ đến trung tâm" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3736!2d105.8938184!3d20.5526622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135cf092963e5fb%3A0x90d33e1721e5422!2zVFJVTkcgVMOCTSDEkMOATyBU4bqgTyBUSEkgQ-G6pFAgR1BMWCBIw4AgTkFN!5e0!3m2!1svi!2s"></iframe></div>'
+def on_thi():
+    return '''<div class="band onthi"><div class="in">
+<section class="onthi-dau" aria-labelledby="tieu-de-on-thi">
+<div class="onthi-chu">
+<p class="onthi-nhan">XE MÁY · HẠNG A1</p>
+<h1 id="tieu-de-on-thi">Ôn thi lý thuyết A1</h1>
+<p>Bạn có thể làm thử một đề trên trang Cục CSGT hoặc xem lại từng phần trước khi bắt đầu.</p>
+<a class="btn" href="https://csgt.bocongan.gov.vn/index.php/trac-nghiem-gplx/de-thi-a1" target="_blank" rel="noopener noreferrer">Thi thử A1 trên trang Cục CSGT <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<small>Đề luyện tập, không phải đề thi chính thức.</small>
+</div>
+<picture><source media="(max-width:760px)" srcset="{r}anh/lop-ly-thuyet-nho.webp"><img src="{r}anh/lop-ly-thuyet.webp" alt="Buổi học lý thuyết tại GPLX Xuân Thủy"></picture>
+</section>
+<section class="onthi-tai-lieu" aria-labelledby="tai-lieu">
+<h2 id="tai-lieu">Tài liệu ôn tập</h2>
+<div class="onthi-ds">
+<a href="{r}on-ly-thuyet-a1/"><span><b>Lịch ôn A1 trong 7 ngày</b><small>Chia 250 câu theo từng buổi học</small></span></a>
+<a href="{r}meo-nho-250-cau-ly-thuyet-a1/"><span><b>Mẹo nhớ 250 câu A1</b><small>Nhận biết biển báo và thứ tự xe đi trước</small></span></a>
+<a href="{r}meo-on-600-cau-ly-thuyet-o-to/"><span><b>Ôn lý thuyết ô tô</b><small>Lịch ôn 600 câu trong 30 ngày</small></span></a>
+</div>
+</section>
+<div class="row"><a class="btn" href="{r}dang-ky-xe-may/">Đăng ký xe máy</a><a class="btn o" href="{nhomxemay}" target="_blank" rel="noopener">Vào nhóm Zalo lớp xe máy</a></div>
+</div></div>'''
+
+
 def gioi_thieu(C):
     g=C['gia']
     return (f'''<div class="band"><article class="in"><div class="art">

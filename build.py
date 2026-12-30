@@ -5,7 +5,7 @@ from pathlib import Path
 R=Path(__file__).parent; C=json.loads((R/'config.json').read_text('utf-8')); P=R/'public'
 from noidung_chung import video_a1
 from noidung import BAI,HOI,trang_chu,hoc_phi,chinh_sach,lien_he,gioi_thieu,anh,dua_don,doi_bang,HOI_DOI
-from noidung import dang_ky_xe_may,dang_ky_o_to
+from noidung import dang_ky_xe_may,dang_ky_o_to,on_thi
 B=C['dia_chi_web'].rstrip('/'); Z='https://zalo.me/'+C['zalo']; T='tel:'+C['dien_thoai'].replace(' ','')
 D=lambda s:'/'.join(str(int(x)) for x in reversed(s.split('-')))
 E=html.escape
@@ -18,7 +18,7 @@ shutil.copytree(R/'src/video',P/'video')
 import hashlib
 V=lambda f:hashlib.md5((P/f).read_bytes()).hexdigest()[:8]
 VC,VJ=V('style.css'),V('app.js')
-NAV=[('','Trang chủ'),('gioi-thieu/','Giới thiệu'),('dua-don/','Đưa đón'),('hoc-phi/','Học phí'),('tin-tuc/','Tin tức'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
+NAV=[('','Trang chủ'),('thi-thu-a1/','Ôn thi'),('gioi-thieu/','Giới thiệu'),('dua-don/','Đưa đón'),('hoc-phi/','Học phí'),('tin-tuc/','Tin tức'),('hoi-dap/','Hỏi đáp'),('lien-he/','Liên hệ')]
 urls=[]
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 _q=C['chu_quan']  # ô nào để trống thì không hiện
@@ -87,6 +87,7 @@ for b in BAI:
 <div class="band"><div class="in"><h2>Bài khác</h2><div class="more">{"".join(f'<a href="{{r}}{x["url"]}/">{x["ten"]}</a>' for x in khac)}</div></div></div>''','tin-tuc/',
     [{"@context":"https://schema.org","@type":"Article","headline":b['ten'],"description":b['tom'],"datePublished":b.get("ngay_dang",b["ngay"]),"dateModified":b['ngay'],"inLanguage":"vi","mainEntityOfPage":f'{B}/{b["url"]}/',"image":f'{B}/anh/{(b.get("anh") or ("san-tap-xe-chip",))[0]}.webp',"author":{"@type":"Organization","name":C['ten_web'],"url":B+'/',"logo":B+'/anh/logo.png'}},vun(('Trang chủ',''),('Tin tức','tin-tuc/'),(b['ten'],b['url']+'/'))],ngay=b['ngay'],og=(b.get('anh') or ('san-tap-xe-chip',))[0])
 trang('hoi-dap/','Hỏi đáp về học và thi bằng lái','Học phí A1, xe đón, giấy tờ, học lý thuyết, thi trượt, bằng hết hạn: trả lời ngắn các câu hay hỏi khi học lái xe ở Phủ Lý.','<div class="band"><div class="in faq"><h1>Hỏi đáp</h1>'+''.join(f'<details open><summary>{q}</summary><p>{a}</p></details>' for q,a in HOI)+'<div class="row" style="margin-top:24px"><a class="btn" href="{zalo}" target="_blank" rel="noopener">Hỏi thêm qua Zalo</a></div></div></div>','hoi-dap/',[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in HOI]}])
+trang('thi-thu-a1/','Ôn thi lý thuyết và thi thử A1','Làm đề A1 trên trang Cục CSGT, xem lịch ôn 7 ngày và cách học 250 câu lý thuyết xe máy.',on_thi(),'thi-thu-a1/',[vun(('Trang chủ',''),('Ôn thi','thi-thu-a1/'))],og='lop-ly-thuyet')
 trang('gioi-thieu/','Trung tâm GPLX Xuân Thủy ở Phủ Lý, Ninh Bình','Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy): văn phòng, lớp lý thuyết, sân tập xe chip, xe tập lái, địa chỉ và bản đồ.',gioi_thieu(C),'gioi-thieu/',[vun(('Trang chủ',''),('Giới thiệu','gioi-thieu/'))],og='van-phong')
 trang('dua-don/','Xe đưa đón học lái xe ở Phủ Lý, Ninh Bình: giờ đón, phạm vi, quy trình','Xe đón tất cả các ngày trong tuần, trong khoảng 30–40 km quanh Phủ Lý, đưa đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Nhóm từ 3 người, ít hơn thì ghép.',dua_don(C),'dua-don/',[vun(('Trang chủ',''),('Đưa đón','dua-don/'))],og='xe-dua-don')
 trang('doi-bang/','Dịch vụ đổi bằng lái xe ở Phủ Lý, Ninh Bình','Nhận làm hồ sơ đổi bằng, cấp lại bằng lái xe máy, ô tô tại Phủ Lý. Giấy tờ cần có, các bước, thời gian. Phí liên hệ Zalo 0986 106 999.',doi_bang(C),None,[vun(('Trang chủ',''),('Đổi bằng','doi-bang/')),{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in HOI_DOI]}],og='van-phong')

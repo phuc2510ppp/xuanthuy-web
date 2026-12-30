@@ -189,10 +189,10 @@ dict(url='di-thi-bang-lai-mang-gi-mac-gi',muc='Trải nghiệm thi',k='xm',ngay=
  ## Đi thi có nên rủ người đi cùng không?
  Nên. Có người chở đi, giữ đồ, cầm điện thoại giúp. Bạn chưa có bằng thì cũng không được tự lái xe đến sân.'''),
  noi='Trước ngày thi, trung tâm nhắn cho bạn giờ, địa điểm và nhắc lại những thứ cần mang.',nguon=[LICH,TT108]),
-dict(url='meo-nho-250-cau-ly-thuyet-a1',muc='Trải nghiệm học',k='xm',ngay=N,anh=('giao-trinh','Lớp học lý thuyết xe máy tại trung tâm'),ten='Mẹo nhớ 250 câu lý thuyết A1 mà không phải học vẹt',
+dict(url='meo-nho-250-cau-ly-thuyet-a1',muc='Trải nghiệm học',k='xm',ngay='2026-12-30',anh=('giao-trinh','Lớp học lý thuyết xe máy tại trung tâm'),ten='Mẹo nhớ 250 câu lý thuyết A1 mà không phải học vẹt',
  tom='Các con số hay hỏi, cách nhớ thứ tự đi trước, nhận biển báo theo hình và mẹo làm bài trên máy.',
  lead='Mẹo nhanh nhất là gom câu hỏi theo nhóm: nhóm con số, nhóm "ai đi trước", nhóm biển báo theo hình dạng. Học xong từng nhóm rồi mới làm đề. Ba nhóm này chiếm phần lớn 250 câu.',
- than=viet('## Nhóm 1: các con số hay hỏi',bang(['Nội dung','Con số cần nhớ'],['Đi xe gắn máy đến 50 cm³','Đủ 16 tuổi'],['Học bằng A1, A, B1, B, C1','Đủ 18 tuổi'],['Tốc độ xe máy trong khu đông dân cư','50 km/h. Đường đôi hoặc đường một chiều nhiều làn: 60 km/h'],['Tốc độ xe máy ngoài khu đông dân cư','60 km/h. Đường đôi hoặc đường một chiều nhiều làn: 70 km/h'],['Tốc độ xe gắn máy','Không quá 40 km/h'],['Nồng độ cồn khi lái xe','Bằng 0'],['Điểm trên giấy phép lái xe','12 điểm']),
+ than=viet('<p><a href="{r}thi-thu-a1/">Ôn thi và mở đề thi thử A1</a></p>','## Nhóm 1: các con số hay hỏi',bang(['Nội dung','Con số cần nhớ'],['Đi xe gắn máy đến 50 cm³','Đủ 16 tuổi'],['Học bằng A1, A, B1, B, C1','Đủ 18 tuổi'],['Tốc độ xe máy trong khu đông dân cư','50 km/h. Đường đôi hoặc đường một chiều nhiều làn: 60 km/h'],['Tốc độ xe máy ngoài khu đông dân cư','60 km/h. Đường đôi hoặc đường một chiều nhiều làn: 70 km/h'],['Tốc độ xe gắn máy','Không quá 40 km/h'],['Nồng độ cồn khi lái xe','Bằng 0'],['Điểm trên giấy phép lái xe','12 điểm']),
  '''Dễ nhớ: trong khu dân cư 50 và 60, ra ngoài cộng thêm 10.
  ## Nhóm 2: ai được đi trước ở ngã tư?
  Hỏi lần lượt năm câu, gặp câu nào trả lời được thì dừng:

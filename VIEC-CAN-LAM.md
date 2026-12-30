@@ -48,7 +48,8 @@ Claude chưa đọc được trang này (máy chủ ở nước ngoài bị quá
 - [ ] **Chấm bài:** hiện số câu đúng, đỗ hay chưa, câu sai kèm đáp án đúng. Có nút làm lại câu sai và làm đề khác.
 - [ ] **Ôn riêng:** biển báo, sa hình, câu điểm liệt, câu hay sai.
 - [ ] Không bắt đăng nhập, không hỏi tên hay số điện thoại. Kết quả chỉ lưu trên máy khách. Cuối bài có nút Đăng ký xe máy và Vào nhóm Zalo.
-- [ ] Đặt ở trang mới `/thi-thu-a1/`, thêm vào menu và dẫn từ bài `on-ly-thuyet-a1`, `meo-nho-250-cau-ly-thuyet-a1`. Ghi rõ "Đề luyện tập, không phải đề thi chính thức".
+- [x] Đặt ở trang mới `/thi-thu-a1/`, thêm vào menu và dẫn từ bài `on-ly-thuyet-a1`, `meo-nho-250-cau-ly-thuyet-a1`. Ghi rõ "Đề luyện tập, không phải đề thi chính thức".
+  - Menu Ôn thi dẫn tới tài liệu và đường dẫn thi thử của Cục CSGT. Chưa có bộ đề tự chấm trên web trung tâm.
 - [ ] Bấm dễ trên điện thoại 360. `test.py` đang báo lỗi với trang có ô nhập nằm ngoài phiếu đăng ký, nên dùng nút bấm hoặc sửa phần kiểm tra đó cho trang này.
 - [ ] A1 chạy ổn rồi mới làm hạng A, sau đó tới ô tô.
 

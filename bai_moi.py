@@ -112,10 +112,10 @@ dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay_dang=N,ngay='2026-12-30',p
  Đi được vòng số 8 năm lần liền không chống chân thì tương đối yên tâm. Nên tập một buổi trên xe gắn chip, vì xe máy ở nhà nặng nhẹ khác xe thi.'''),
  noi='Sân tập xe chip của trung tâm ở đường Phú Quý, KĐT Tiến Lộc. Bạn hẹn giờ tập online hoặc nhắn Zalo.',
  nguon=[('Bộ Công an, Thông tư 12/2025/TT-BCA, Phụ lục II','https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/2/44366/55281-1-2025471-47212-2025-tt-bca.pdf'),('Bộ Công an, Thông tư 108/2026/TT-BCA và thời điểm áp dụng','https://chinhphu.vn/?classid=0&docid=218725&pageid=27160'),('Chính phủ: QCVN 15:2026/BCA về sân sát hạch','https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1.-qcvn-15-2026.pdf'),('Thư viện Pháp luật: điểm đỗ thực hành A1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-a1-bao-nhieu-diem-dau-thuc-hanh-138099575.html'),TT108]),
-dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay=N,anh=('lop-ly-thuyet','Một buổi học lý thuyết tại trung tâm'),ten='Ôn 250 câu lý thuyết A1 thế nào để đỗ ngay lần đầu?',
+dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay='2026-12-30',anh=('lop-ly-thuyet','Một buổi học lý thuyết tại trung tâm'),ten='Ôn 250 câu lý thuyết A1 thế nào để đỗ ngay lần đầu?',
  tom='Bộ câu hỏi chia mấy phần, câu điểm liệt là gì, lịch ôn 7 ngày và lớp học online.',
  lead='Đến hết 28/2/2027, đề A1 có 25 câu lấy từ bộ 250 câu, làm trong 19 phút, đúng 21 câu là đỗ. Trong đề có 1 câu điểm liệt, sai câu này là trượt dù các câu khác đúng hết.',
- than=viet('## 250 câu chia thế nào?',bang(['Phần','Số câu ôn','Học ra sao'],['Luật, văn hóa, kỹ thuật lái','125','Đọc hiểu, nhớ các con số tuổi, tốc độ'],['Biển báo','90','Học theo nhóm hình dạng, màu'],['Sa hình, ai được đi trước','35','Học thứ tự ưu tiên']),
+ than=viet('<p><a href="{r}thi-thu-a1/">Ôn thi và mở đề thi thử A1</a></p>','## 250 câu chia thế nào?',bang(['Phần','Số câu ôn','Học ra sao'],['Luật, văn hóa, kỹ thuật lái','125','Đọc hiểu, nhớ các con số tuổi, tốc độ'],['Biển báo','90','Học theo nhóm hình dạng, màu'],['Sa hình, ai được đi trước','35','Học thứ tự ưu tiên']),
  '''## Câu điểm liệt là gì?
  Là những câu về lỗi rất nguy hiểm, ví dụ uống rượu bia rồi lái xe. Bộ câu hỏi có 20 câu như vậy, mỗi đề có 1 câu. Bạn học thuộc 20 câu này trước tiên.
  ## Lịch ôn trong 7 ngày
