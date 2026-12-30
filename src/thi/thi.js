@@ -16,11 +16,16 @@ function align() {
   room.scrollIntoView({block:'start',behavior:'instant'})
 }
 function show(markup) {
+  const playing=mode==='play'||mode==='review'
+  const stay=playing && room.classList.contains('thi-active') && matchMedia('(min-width:881px)').matches &&
+    Math.abs(room.getBoundingClientRect().top-76)<3
+  room.classList.toggle('thi-active',playing)
   room.innerHTML=markup
   room.hidden=false
   menu.hidden=true
   document.body.classList.add('dang-thi')
-  align()
+  if(stay)room.focus({preventScroll:true})
+  else align()
 }
 function resetAttempt(){
   clearInterval(timer)
@@ -34,6 +39,7 @@ function resetAttempt(){
 function home() {
   resetAttempt()
   mode=''
+  room.classList.remove('thi-active')
   room.hidden=true
   room.innerHTML=''
   menu.hidden=false
@@ -123,13 +129,44 @@ function paint(){
     if(review)el.className=a===bank.key[n]?'dung':choices[n]===a?'sai':''
   })
   $('#thi-count').textContent='Đã chọn '+Object.keys(choices).length+'/'+ids.length
-  $('#thi-grid').innerHTML=ids.map((id,i)=>{
+  const grid=$('#thi-grid')
+  if(!grid.childElementCount)grid.innerHTML=ids.map((_,i)=>`<button data-index="${i}">${i+1}</button>`).join('')
+  ids.forEach((id,i)=>{
     const status=!choices[id]?'':review?choices[id]===bank.key[id]?'dung':'sai':'chon'
     const text=review?['Bỏ trống','Đúng','Sai'][!choices[id]?0:status==='dung'?1:2]:choices[id]?'Đã chọn '+choices[id]:'Chưa trả lời'
-    return `<button data-index="${i}" aria-label="Câu ${i+1}, ${text}" aria-current="${i===at?'step':'false'}" class="${status}">${i+1}</button>`
-  }).join('')
+    const button=grid.children[i]
+    button.setAttribute('aria-label',`Câu ${i+1}, ${text}`)
+    button.setAttribute('aria-current',i===at?'step':'false')
+    button.className=status
+  })
+}
+
+// Bỏ phần nền trắng dư phía dưới khi tính tỉ lệ hiển thị. Giữ nguyên ảnh nguồn.
+const ratios=new Map()
+function fitCard(pic,n){
+  if(!ratios.has(n)){
+    const w=pic.naturalWidth,h=pic.naturalHeight
+    let bottom=h
+    try{
+      const canvas=document.createElement('canvas')
+      canvas.width=w
+      canvas.height=h
+      const ctx=canvas.getContext('2d')
+      ctx.drawImage(pic,0,0)
+      const pixels=ctx.getImageData(0,0,w,h).data
+      for(let i=pixels.length-4;i>=0;i-=4){
+        if(Math.min(pixels[i],pixels[i+1],pixels[i+2])<232){
+          bottom=Math.min(h,Math.floor(i/(4*w))+20)
+          break
+        }
+      }
+    }catch{ /* Nếu trình duyệt chặn, dùng toàn bộ ảnh. */ }
+    ratios.set(n,w/bottom)
+  }
+  pic.parentElement.style.setProperty('--ti-le',ratios.get(n))
 }
 function render() {
+  const scroll=$('#thi-grid')?.scrollTop||0
   const n=ids[at], lastQuestion=at===ids.length-1
   loaded=false
   const back=review?btn('result','Kết quả'):btn('leave','Thoát')
@@ -140,20 +177,35 @@ function render() {
   <div class="thi-line"><b>Câu ${at+1}/${ids.length}</b><span>Câu này <b id="thi-seconds">${fmt(Math.floor(spent[n]/1000))}</b></span>${btn('zoom','Phóng to')}</div>
   <div class="thi-img"><img id="thi-img" alt="Nội dung câu hỏi số ${n} và các phương án" width="945" height="709"></div>
   <div id="thi-error" hidden>Chưa tải được ảnh. ${btn('reload','Tải lại câu này')}</div>
-  <div class="thi-answers" role="group" aria-label="Chọn đáp án">${Array.from({length:bank.count[n]},(_,j)=>'<button disabled data-pick="'+(j+1)+'" aria-label="Đáp án '+(j+1)+'">'+(j+1)+'</button>').join('')}</div>
   ${review?`<p class="thi-note">Mã ${n} · ${groups[1].includes(n)?'Điểm liệt · ':''}${choices[n]?'Bạn chọn '+choices[n]:'Bỏ trống'} · <b>Đáp án đúng ${bank.key[n]}</b></p>`:''}
-  <div class="thi-line">${at?btn('prev','‹ Câu trước'):'<span></span>'}${lastQuestion?submit:btn('next','Câu tiếp ›','btn')}</div></div>
+  <div class="thi-controls">
+  <button data-act="prev" aria-label="Câu trước" ${at?'':'disabled'}>‹ <span>Câu trước</span></button>
+  <div class="thi-answers" role="group" aria-label="Chọn đáp án">${Array.from({length:bank.count[n]},(_,j)=>'<button disabled data-pick="'+(j+1)+'" aria-label="Đáp án '+(j+1)+'">'+(j+1)+'</button>').join('')}</div>
+  ${lastQuestion?submit:'<button class="btn" data-act="next" aria-label="Câu sau"><span>Câu sau</span> ›</button>'}
+  </div></div>
   <aside class="thi-box"><h2 id="thi-count"></h2><div id="thi-grid"></div><div class="thi-line">${submit}</div>
-  <p class="small">${review?'Xanh lá là đúng, cam là sai. Ô trắng là chưa chọn.':'Chọn số câu để quay lại. Dùng phím 1–4 để chọn và phím mũi tên để chuyển câu.'}</p></aside></div>${note}`)
+  <p class="small">${review?'Xanh lá là đúng, cam là sai. Ô chưa tô là câu bỏ trống.':'Phím 1–4 chọn đáp án · ← → chuyển câu.'}</p></aside></div>${note}`)
   paint()
+  const grid=$('#thi-grid')
+  if(grid.scrollHeight>grid.clientHeight){
+    grid.scrollTop=scroll
+    const current=grid.children[at].getBoundingClientRect(), box=grid.getBoundingClientRect()
+    if(current.top<box.top+4)grid.scrollTop+=current.top-box.top-4
+    else if(current.bottom>box.bottom-4)grid.scrollTop+=current.bottom-box.bottom+4
+  }
   const pic=$('#thi-img')
   pic.onload=()=>{
     if(!pic.isConnected)return
+    fitCard(pic,n)
     last=Date.now();loaded=true
     if(!review)room.querySelectorAll('[data-pick]').forEach(el=>el.disabled=false)
     if(!lastQuestion)new Image().src=img(ids[at+1])
   }
-  pic.onerror=()=>{if(pic.isConnected)$('#thi-error').hidden=false}
+  pic.onerror=()=>{
+    if(!pic.isConnected)return
+    pic.parentElement.hidden=true
+    $('#thi-error').hidden=false
+  }
   pic.src=img(n)
   tick()
 }
@@ -299,7 +351,12 @@ document.addEventListener('keydown',e=>{
     return
   }
   if(!['play','review'].includes(mode)||e.ctrlKey||e.altKey||e.metaKey||zoom.open||ask.open||expired())return
-  if(/^[1-4]$/.test(e.key))answer(+e.key)
+  if(e.isComposing||e.shiftKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return
+  const digit=/^[1-4]$/.test(e.key)?e.key:/^(Digit|Numpad)[1-4]$/.test(e.code)?e.code.slice(-1):''
+  if(digit && mode==='play'){
+    e.preventDefault()
+    answer(+digit)
+  }
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
     jump(at+(e.key==='ArrowRight'?1:-1))

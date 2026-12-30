@@ -438,3 +438,61 @@ h2,h3{letter-spacing:-.03em;line-height:1.25}
   .thi-ct th,.thi-ct td{overflow-wrap:anywhere}
   .thi-kq .thi-score{gap:5px}
 }
+
+/* Thanh chọn đáp án nằm cùng hàng với hai nút chuyển câu. */
+.thi-controls{display:flex;align-items:stretch;gap:10px;position:sticky;bottom:0;z-index:1;padding:10px 0 2px;background:var(--card);border-top:1px solid var(--line)}
+.thi-controls .thi-answers{margin:0;flex:1}
+.onthi .thi-controls>button{width:126px;min-height:46px;justify-content:center;white-space:nowrap;padding:6px}
+.onthi .thi-controls button[data-pick]{font-size:22px;padding:4px;color:var(--link);background:var(--soft);border-color:transparent}
+.onthi .thi-controls button[data-act=prev]:disabled{opacity:.52}
+.onthi .thi-controls button.dung{background:#10794e;color:#fff}
+.onthi .thi-controls button.sai{background:#984114;color:#fff}
+.onthi .thi-controls [data-pick]:focus-visible{outline-offset:1px}
+.thi-main .thi-note{margin:6px 0;padding:5px 10px}
+#thi-error{padding:16px}
+@media(min-width:881px){
+  .onthi:has(.thi-active){padding-inline:clamp(14px,2vw,36px);padding-block:12px}
+  .onthi .in:has(.thi-active){max-width:1440px}
+  #phong-thi.thi-active{
+    display:grid;grid-template-columns:clamp(278px,25vw,360px) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;gap:9px 18px;height:calc(100vh - 88px);
+    height:calc(100dvh - 88px);min-height:355px;scroll-margin-top:76px
+  }
+  .thi-active .thi-work{display:contents}
+  .thi-active .thi-head{margin:0;font-size:14px}
+  .thi-active .thi-head button:not(.btn){padding:6px 10px}
+  .thi-active .thi-head span{display:flex;align-items:center;gap:6px}
+  .thi-active #thi-time{font-size:24px}
+  .thi-active .thi-main{grid-column:2;grid-row:1/4;min-height:0;display:flex;flex-direction:column;padding:6px 14px 10px}
+  .thi-main>.thi-line{padding-bottom:6px;font-size:16px}
+  .thi-main>.thi-line>b{font-size:20px}
+  .thi-main>.thi-line>span{color:var(--mute);margin-left:auto;margin-right:12px}
+  .thi-main .thi-img,#thi-error{flex:1;width:100%;margin:0;min-height:0}
+  .thi-main .thi-img{container-type:size;display:flex;justify-content:center;align-items:flex-start;border:0;border-radius:6px}
+  .thi-main #thi-img{width:auto;height:auto;max-width:100%;max-height:100%;object-position:center top}
+  @supports (width:1cqh){
+    .thi-main #thi-img{width:min(100%,calc(100cqh * var(--ti-le,1.33)));height:auto;max-height:none;flex:none}
+  }
+  .thi-active aside{display:flex;flex-direction:column;min-height:0;gap:10px;padding:14px}
+  #thi-count{margin:0;font-size:18px}
+  #thi-grid{margin:0 -4px;overflow-y:auto;overscroll-behavior:contain;align-content:start;flex:1;padding:5px;gap:8px;grid-auto-rows:clamp(40px,6.4vh,60px)}
+  #thi-grid button{min-height:0;font-size:18px;font-weight:700;background:var(--soft);border-color:transparent}
+  #thi-grid button:not(.chon,.dung,.sai):hover{border-color:var(--link)}
+  #thi-grid button[aria-current=step]{outline-width:2px;outline-offset:1px}
+  #thi-grid button[aria-current=step]:not(.chon,.dung,.sai){background:var(--link);color:var(--card)}
+  #thi-grid button.dung{background:#10794e}
+  #thi-grid button.sai{background:#984114}
+  #phong-thi.thi-active .small{font-size:13px;line-height:1.45;margin:0}
+  #phong-thi.thi-active>.small{grid-column:1}
+}
+@media(max-width:880px){
+  .thi-controls{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .thi-answers,.thi-controls{gap:6px}
+}
+@media(max-width:590px){
+  .thi-controls>button span{display:none}
+  .onthi .thi-controls>button{width:42px;font-size:25px;min-width:0;padding:0}
+  .onthi .thi-controls>button:is([data-act=submit],[data-act=result]){font-size:12px;white-space:normal;width:54px;line-height:1.2}
+  .onthi .thi-controls button[data-pick]{font-size:18px;min-width:0}
+}
+@media(max-width:350px){.thi-answers,.thi-controls{gap:3px}}
