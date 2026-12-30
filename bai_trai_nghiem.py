@@ -5,6 +5,25 @@ QC=('Chính phủ: QCVN 15:2026/BCA về trung tâm sát hạch lái xe','https:
 TAM=('Báo Lào Cai: vì sao càng thi lái xe càng run','https://baolaocai.vn/thi-bang-lai-xe-truot-18-lan-vi-sao-cang-thi-cang-run-post910511.html')
 MH=' (hình minh họa)'
 TN=[
+dict(url='bang-lai-sai-ten-ngay-sinh',muc='Đổi bằng',k='doi',ngay='2026-12-30',ten='Bằng lái sai tên hoặc ngày sinh thì sửa ở đâu?',
+ tom='Cách đối chiếu thông tin, chuẩn bị giấy tờ và chọn nơi nộp hồ sơ đổi bằng khi thông tin trên bằng khác căn cước.',
+ lead='Nếu bằng lái do Việt Nam cấp ghi sai họ tên, tên đệm hoặc ngày sinh so với căn cước, bạn làm thủ tục đổi giấy phép lái xe. Bạn có thể nộp trực tuyến trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID.',
+ than=viet('''## Kiểm tra xem thông tin sai ở đâu
+ Đặt bằng lái cạnh căn cước và so từng chữ trong họ tên, cả dấu tiếng Việt, rồi so ngày, tháng và năm sinh. Chẳng hạn, nếu ngày và tháng bị đảo trên bằng, hãy ghi rõ hai giá trị khi khai lý do đổi.
+ Nếu thẻ bằng lái đã đúng mà chỉ ứng dụng hiển thị sai, hãy đề nghị nơi quản lý giấy phép kiểm tra dữ liệu trước khi làm hồ sơ đổi thẻ. Nếu căn cước sai, bạn cần hỏi cơ quan cấp căn cước trước.
+ ## Cần chuẩn bị gì?
+ - Giấy tờ có thông tin đúng để cơ quan tiếp nhận đối chiếu. Hãy chuẩn bị cả bằng đang có và căn cước hoặc hộ chiếu phù hợp với trường hợp của bạn.
+ - Giấy khám sức khỏe lái xe còn hiệu lực dạng điện tử. Nếu lỗi kỹ thuật khiến cơ quan tiếp nhận không dùng được bản điện tử, Điều 21 cho phép dùng bản giấy do cơ sở đủ điều kiện cấp.
+ ## Nộp online hay đến trực tiếp?
+ 1. Vào <a href="https://dichvucong.gov.vn/">Cổng Dịch vụ công quốc gia</a> hoặc VNeID, tìm thủ tục đổi giấy phép lái xe. Chọn lý do phù hợp và kê khai theo giấy tờ đã đối chiếu.
+ 1. Nếu chưa có định danh mức 2, chưa có dữ liệu bằng lái trên hệ thống hoặc Cổng Dịch vụ công quốc gia bị lỗi, bạn có thể đến Phòng Cảnh sát giao thông hoặc Công an cấp xã có bố trí điểm tiếp nhận.
+ 1. Trước khi xác nhận hồ sơ, kiểm tra lại tên và ngày sinh. Giữ mã hồ sơ hoặc giấy hẹn để tra cứu.
+ ## Ở Phủ Lý thì nên đến đâu?
+ Xem <a href="{r}doi-bang-o-dau/">các điểm tiếp nhận tại Ninh Bình</a> và gọi xác nhận trước khi đi. Trung tâm Xuân Thủy hỗ trợ hướng dẫn hồ sơ. Cơ quan có thẩm quyền mới thực hiện việc đổi bằng.
+ Bạn không cần đăng ảnh căn cước hoặc bằng lái lên nhóm lớp hay phần bình luận để hỏi thủ tục.'''),
+ noi='Khi cần tư vấn, bạn chỉ cần nói bằng đang sai mục nào và bạn muốn nộp trực tuyến hay trực tiếp.',
+ nguon=[('Bộ Công an, Thông tư 108/2026/TT-BCA Điều 21 về đổi giấy phép lái xe','https://congbao.chinhphu.vn/van-ban/thong-tu-so-108-2026-tt-bca-470055.htm')]),
+
 dict(url='thi-duong-truong-hang-b',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Thi đường trường hạng B cần làm những gì?',
  tom='Phân biệt bài thi trước và từ ngày 1/3/2027. Xem từng việc từ lúc nhận xe tới khi dừng và mở cửa.',
  lead='Trước tiên, hãy xem ngày thi trên giấy báo. Đến hết 28/2/2027, đoạn đường thi hạng B dài tối thiểu 2 km. Từ 1/3/2027, quãng đường tối thiểu là 5 km với 12 bài theo quy định mới.',
