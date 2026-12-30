@@ -42,7 +42,7 @@ dict(url='san-thi-phu-ly-ha-nam',muc='Sân thi',k='xm',ngay=N,ten='Sân thi bằ
  Phòng CSGT nhắc người thi liên hệ trung tâm sát hạch để xếp giờ tập trước ngày thi. Bạn cũng nên tập quen xe gắn chip trước đó. Trung tâm Xuân Thủy có sân riêng ở đường Phú Quý, KĐT Tiến Lộc, <a href="{tapxe}" target="_blank" rel="noopener">hẹn giờ tập tại đây</a>.
  ## Thi xong xem điểm ở đâu?
  Công an tỉnh có trang tra kết quả riêng. Xem <a href="{r}tra-ket-qua-thi-bang-lai/">cách tra kết quả thi</a>.'''),
- noi='Học ở Xuân Thủy, bạn học lý thuyết online, có xe đón đi làm hồ sơ và tập xe. Có lịch thi thì trung tâm nhắn ngày giờ và sân thi.',
+ noi='Bạn có thể đăng ký một mình và học lý thuyết online. Khi làm hồ sơ, bạn tự đến hoặc chọn xe đón theo nhóm. Trung tâm sẽ nhắn ngày giờ và địa điểm thi.',
  nguon=[LICH,DB,TRA]),
 dict(url='san-thi-ninh-binh',muc='Sân thi',k='chung',ngay=N,ten='Các sân thi bằng lái xe ở tỉnh Ninh Bình',
  tom='12 điểm thi xe máy, ô tô có lịch trong tháng 1/2027, chia theo khu Hà Nam cũ, Ninh Bình cũ và Nam Định cũ.',
@@ -184,12 +184,12 @@ dict(url='hoc-bang-xe-may-mat-bao-lau',muc='Thủ tục',k='xm',ngay=N,ten='Họ
  1. Đi khám sức khỏe và chụp ảnh trong cùng một buổi.
  1. Ôn lý thuyết ngay từ lúc đăng ký.
  ## Người đi làm cả tuần có học được không?
- Được. Bạn chọn thứ Bảy hoặc Chủ nhật để làm hồ sơ, lý thuyết thì học online buổi tối.
+ Được. Bạn học lý thuyết online lúc 20h thứ Ba và tự đến trung tâm lúc 16h00–16h30 Chủ nhật. Nếu cần đi vào ngày khác, bạn có thể hỏi lịch xe đón theo nhóm.
  ## Có chỗ nào thi hộ hoặc lấy bằng ngay không?
  Không có. Ai hứa "bao đỗ", "không cần thi" là lừa đảo. Bằng giả tra trên hệ thống là lộ, tiền mất mà còn bị xử lý.
  ## Có nên thi trước 1/3/2027 không?
  Nếu bạn đã đủ tuổi thì nên. Trước ngày này đề lý thuyết có 25 câu, sau đó <a href="{r}thi-bang-lai-2027/">tăng lên 40 câu</a>.'''),
- noi='Bạn nhắn Zalo hỏi còn kịp kỳ thi gần nhất không. Kịp thì xếp xe đón đi làm hồ sơ luôn.',
+ noi='Bạn nhắn Zalo hỏi kỳ thi gần nhất rồi điền phiếu đăng ký. Bạn tự đến lúc 16h00–16h30 Chủ nhật hoặc chọn xe đón theo nhóm nếu cần.',
  nguon=[LICH,TT108]),
 dict(url='hoc-bang-lai-hang-a',muc='Các hạng',k='xm',ngay=N,ten='Học bằng A để lái SH, Exciter, Winner và xe phân khối lớn',
  tom='Xe nào phải có bằng A, thi khác A1 ở đâu, học phí và có học thẳng hạng A được không.',
@@ -224,7 +224,7 @@ dict(url='khong-co-bang-lai-phat-bao-nhieu',muc='Quy định mới',k='xm',ngay=
  Ô tô quá hạn dưới 1 năm bị phạt 8–10 triệu đồng, quá từ 1 năm trở lên thì phạt nặng hơn. Xem <a href="{r}bang-lai-het-han/">bằng hết hạn phải làm gì</a>.
  ## So với tiền học thì sao?
  Học phí A1 tại trung tâm là {A1}. Một lần bị phạt vì không có bằng ít nhất đã 2 triệu đồng.'''),
- noi='Chưa có bằng thì nên học sớm. Nhóm từ 3 người có xe đón đi làm hồ sơ, đi một mình thì được ghép.',
+ noi='Bạn có thể tự đăng ký và đến làm hồ sơ một mình. Nếu muốn đi xe của trung tâm, bạn chọn xe đón theo nhóm trên phiếu.',
  nguon=[('LuatVietnam: mức phạt không có giấy tờ xe, bằng lái năm 2026','https://luatvietnam.vn/giao-thong/khong-mang-giay-to-xe-bi-phat-bao-nhieu-theo-quy-dinh-863-107145-article.html'),('CafeF: quy định xử phạt mới từ 15/8/2026','https://cafef.vn/quy-dinh-moi-ve-xu-phat-vi-pham-giao-thong-ap-dung-tu-ngay-15-8-tat-ca-nguoi-dan-chu-y-188260730065435832.chn')]),
 dict(url='xe-dien-co-can-bang-lai',muc='Các hạng',k='xm',ngay=N,ten='Đi xe máy điện, xe đạp điện có cần bằng lái không?',
  tom='Xe điện nào không cần bằng, xe nào cần A1 hoặc A, bao nhiêu tuổi được đi.',
@@ -266,11 +266,11 @@ dict(url='can-thi-mu-mau-co-hoc-lai-xe-duoc-khong',muc='Thủ tục',k='chung',n
  noi='Khám sức khỏe làm chung buổi với chụp ảnh và tập xe. Bạn đi khám trước rồi quyết định học cũng được.',
  nguon=[('LuatVietnam: Thông tư 36/2024/TT-BYT về sức khỏe người lái xe','https://luatvietnam.vn/y-te/thong-tu-36-2024-tt-byt-tieu-chuan-suc-khoe-doi-voi-nguoi-lai-xe-nguoi-dieu-khien-xe-may-chuyen-dung-373779-d1.html'),('Báo Lào Cai: quy định khám sức khỏe người lái xe từ 2025','https://baolaocai.vn/nhung-thay-doi-moi-ve-quy-dinh-kham-suc-khoe-voi-nguoi-lai-xe-tu-nam-2025-post393560.html')]),
 dict(url='hoc-bang-lai-cho-cong-nhan-dong-van',muc='Thủ tục',k='xm',ngay=N,anh=('xe-20-cho-do','Học viên lên xe 20 chỗ của trung tâm'),ten='Công nhân KCN Đồng Văn, Duy Tiên học bằng lái thế nào cho tiện?',
- tom='Xe đón tại cổng công ty hoặc phòng trọ, đi ngày nghỉ, học lý thuyết online theo ca.',
- lead='Bạn rủ đủ 3 người cùng công ty hoặc cùng khu trọ là có xe đón tận nơi, chở đi làm hồ sơ, khám sức khỏe, tập xe rồi chở về. Lý thuyết học online, làm ca nào cũng theo được.',
- than=viet('''## Đi vào ngày nào?
- Ngày nào trong tuần cũng có xe. Làm hành chính thì chọn thứ Bảy, Chủ nhật. Làm ca thì chọn ngày nghỉ hoặc hôm xuống ca. Giờ làm việc là 8h–17h.
- ## Một buổi đi gồm những gì?
+ tom='Đăng ký cá nhân, học lý thuyết online và tự đến chiều Chủ nhật. Nhóm làm cùng ca có thể hẹn xe đón.',
+ lead='Bạn có thể đăng ký một mình, không cần chờ đồng nghiệp. Với xe máy, bạn học lý thuyết online lúc 20h thứ Ba và tự đến trung tâm lúc 16h00–16h30 Chủ nhật để khám sức khỏe, chụp ảnh và tập xe chip.',
+ than=viet('''## Nếu muốn đi xe của trung tâm thì hẹn ngày nào?
+ Bạn tích ô “Đi theo nhóm, cần xe đón” trên phiếu. Nhóm từ 3 người có thể hẹn ngày nghỉ trong tuần. Nếu đi một hoặc hai người, bạn có thể nhờ trung tâm ghép chuyến.
+ ## Một buổi đi theo xe của trung tâm gồm những gì?
  1. Xe đón tại cổng công ty hoặc phòng trọ.
  1. Khám sức khỏe, chụp ảnh, làm giấy tờ.
  1. Tập xe gắn chip tại sân.
@@ -286,7 +286,7 @@ dict(url='hoc-bang-lai-cho-cong-nhan-dong-van',muc='Thủ tục',k='xm',ngay=N,a
  Từ 5 người thì xếp nhiều xe 5 chỗ hoặc xe 20 chỗ, hẹn riêng một ngày. Một người đứng ra nhắn Zalo số người, cổng công ty và ngày muốn đi là được.
  ## Hết bao nhiêu tiền?
  Hạng A1 là {A1}, hạng A là {A}, chưa gồm tiền khám sức khỏe. Xem <a href="{r}gia-thi-a1/">chi tiết các khoản</a>.'''),
- noi='Bạn nhắn Zalo số người, tên công ty và ngày nghỉ. Trung tâm xếp chuyến rồi báo lại giờ đón.',
+ noi='Bạn điền phiếu ngay khi muốn học. Chỉ khi cần xe đón, bạn mới cần nhắn thêm số người, nơi đón và ngày nghỉ.',
  nguon=[LICH]),
 dict(url='sa-hinh-o-to-hang-b',muc='Học ô tô',k='oto',ngay=N,anh=('xe-tap-lai','Xe tập lái và học viên tại sân sát hạch'),ten='11 bài sa hình ô tô hạng B và lỗi hay bị trừ điểm',
  tom='Từng bài thi trong sân, lỗi trừ 5 điểm, lỗi trượt ngay và mẹo giữ điểm.',
