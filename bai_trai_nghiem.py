@@ -5,6 +5,30 @@ QC=('Chính phủ: QCVN 15:2026/BCA về trung tâm sát hạch lái xe','https:
 TAM=('Báo Lào Cai: vì sao càng thi lái xe càng run','https://baolaocai.vn/thi-bang-lai-xe-truot-18-lan-vi-sao-cang-thi-cang-run-post910511.html')
 MH=' (hình minh họa)'
 TN=[
+dict(url='thi-duong-truong-hang-b',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Thi đường trường hạng B cần làm những gì?',
+ tom='Phân biệt bài thi trước và từ ngày 1/3/2027. Xem từng việc từ lúc nhận xe tới khi dừng và mở cửa.',
+ lead='Trước tiên, hãy xem ngày thi trên giấy báo. Đến hết 28/2/2027, đoạn đường thi hạng B dài tối thiểu 2 km. Từ 1/3/2027, quãng đường tối thiểu là 5 km với 12 bài theo quy định mới.',
+ than=viet('''## Nếu thi đến hết ngày 28/2/2027
+ Bạn thực hiện bốn nội dung gồm xuất phát, tăng số và tăng tốc, giảm số và giảm tốc, cuối cùng là kết thúc bài. Các phần tăng và giảm có thể lặp lại. Hãy tập với giáo viên trên đúng loại xe số sàn hoặc tự động mà bạn đăng ký.
+ ## Nếu thi từ ngày 1/3/2027
+ Danh sách dưới đây theo Phụ lục III của Thông tư 108/2026/TT-BCA. Ngoài bài đầu và bài cuối, thứ tự các bài có thể thay đổi và một bài có thể gặp nhiều lần. Bài 3 và 11 phụ thuộc điều kiện hạ tầng và tổ chức giao thông trên tuyến.
+ 1. <b>Kiểm tra xe và xuất phát.</b> Quan sát quanh xe, kiểm tra điểm mù, chỉnh ghế và gương, thắt dây an toàn. Kiểm tra bảng đồng hồ. Chờ hiệu lệnh và quan sát trước khi cho xe đi.
+ 1. <b>Tăng tốc vượt xe.</b> Quan sát hai phía và phía sau, giữ khoảng cách, báo hiệu và chờ tín hiệu cho phép. Chỉ vượt khi đủ điều kiện an toàn.
+ 1. <b>Tăng tốc, chuyển làn.</b> Kiểm tra vị trí được chuyển làn, nhìn gương và điểm mù. Bật tín hiệu trước khi chuyển, giữ khoảng cách với xe khác.
+ 1. <b>Rẽ trái.</b> Chọn làn theo biển và vạch, giảm tốc, báo hướng rẽ và quan sát xe đi ngược chiều.
+ 1. <b>Rẽ phải.</b> Kiểm tra phía phải trước khi rẽ, đặc biệt là xe máy đi sát bên và người đang qua đường.
+ 1. <b>Quay đầu.</b> Chọn nơi được phép quay, báo hiệu, quan sát cả hai hướng và chỉ chuyển hướng khi an toàn.
+ 1. <b>Tránh xe ngược chiều.</b> Nhìn đoạn đường phía trước, điều chỉnh tốc độ và giữ khoảng trống bên xe.
+ 1. <b>Nhường đường.</b> Chú ý người đi bộ và người dùng xe lăn qua đường. Giảm tốc, dừng nhường đường khi cần.
+ 1. <b>Dừng khi gặp nguy hiểm.</b> Tập phản ứng với hiệu lệnh cùng giáo viên. Chỉ đi tiếp khi an toàn và đúng hiệu lệnh.
+ 1. <b>Ra đường chính hoặc đường ưu tiên.</b> Giảm tốc, quan sát các hướng và nhường xe trên đường chính, đường ưu tiên.
+ 1. <b>Đi qua nơi có đèn tín hiệu.</b> Quan sát đèn dành cho hướng mình đi và vị trí vạch dừng.
+ 1. <b>Dừng và mở cửa.</b> Khi có lệnh kết thúc, nhìn gương phải, báo hiệu và dừng sát lề đúng quy định. Giữ xe đứng yên bằng phanh đỗ. Quan sát gương trái, hé cửa khi an toàn rồi nhìn trực tiếp phía sau trước khi bước ra.
+ ## Nên tập lại phần nào sau mỗi buổi?
+ Hãy ghi lại một tình huống giáo viên phải nhắc, chẳng hạn chưa nhìn gương phải khi chuẩn bị rẽ. Buổi sau, nhờ thầy cô kiểm tra lại chính thao tác đó. Nếu bạn còn nhầm hai phần thi, xem thêm <a href="{r}sa-hinh-o-to-hang-b/">bài thi trong sân hạng B</a>.'''),
+ noi='Khi đăng ký học ô tô ở Xuân Thủy, bạn cho biết mình dự định lái xe số sàn hay tự động để được tư vấn buổi tập phù hợp.',
+ nguon=[('Bộ Công an, Thông tư 108/2026/TT-BCA về sát hạch và cấp giấy phép lái xe','https://congbao.chinhphu.vn/van-ban/thong-tu-so-108-2026-tt-bca-470055.htm'),('Bộ Công an, Phụ lục IV của Thông tư 12/2025/TT-BCA, phần áp dụng đến hết 28/2/2027','https://bocongan.gov.vn/KND/vb/vbqp/Lists/VBQP/Attachments/2822/Thong%20tu%2012.2025.TT.BCA.pdf#page=63')]),
+
 dict(url='meo-on-600-cau-ly-thuyet-o-to',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Cách ôn 600 câu lý thuyết ô tô cho người đi làm',
  tom='Lịch ôn 20 câu mỗi ngày, cách đọc hình giao lộ và cách ghi lại câu dễ nhầm để hôm sau tự kiểm tra.',
  lead='Nếu học được 20 câu mới mỗi ngày, bạn sẽ đi hết bộ 600 câu trong 30 ngày. Trước khi sang bài mới, hãy làm lại các câu hôm qua bạn phải đoán, kể cả những câu đã chọn đúng.',
