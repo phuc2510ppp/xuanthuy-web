@@ -14,7 +14,7 @@
 Quy trình mới: học viên tự đến 16h00–16h30 Chủ nhật, xe đón theo nhóm là **tùy chọn**. Các bài cũ còn viết như ai cũng đi xe đón.
 - [x] `noidung.py`: hai dòng `noi='Nhóm từ 3 người có xe đón...'` và `noi='Học viên xe máy đi nhóm từ 3 người có xe đón...'`.
 - [x] `bai_moi.py`: các dòng `noi=` có chữ "có xe đón", và "Kịp thì xếp xe đón đi làm hồ sơ luôn".
-- [ ] `src/app.js`, phần Hỏi nhanh: thêm câu "Đăng ký thế nào?" dẫn tới phiếu, "Vào nhóm Zalo lớp" dẫn tới `nhomxemay`, `nhomoto`. Giữ câu hỏi về xe đón nhưng để sau.
+- [x] `src/app.js`, phần Hỏi nhanh: thêm câu "Đăng ký thế nào?" dẫn tới phiếu, "Vào nhóm Zalo lớp" dẫn tới `nhomxemay`, `nhomoto`. Giữ câu hỏi về xe đón nhưng để sau.
 
 Xong khi: đọc bất kỳ trang nào cũng không hiểu nhầm là phải đủ nhóm mới đăng ký được. Trang `/dua-don/` giữ nguyên vì đó là trang riêng về xe đón.
 

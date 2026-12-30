@@ -44,7 +44,23 @@ const zalo=t=>{add('Mình soạn sẵn tin nhắn: "'+t+'"');chips([['Hỏi câu
 const KV=['Phủ Lý','Duy Tiên, Đồng Văn','Kim Bảng','Thanh Liêm','Bình Lục','Lý Nhân','nơi khác, trong 40 km'];
 const xe=()=>{add('Bạn đi mấy người?');chips([['1 người','Mình ghép bạn với nhóm gần đó, đủ 3 người là xe chạy.'],['2 người','Còn thiếu 1 người là đủ chuyến, mình ghép giúp.'],['Từ 3 người','Đủ chuyến rồi, xe đón tận nơi.']].map(([n,r])=>[n,()=>{add(r+' Bạn ở khu nào?');chips(KV.map(k=>[k,()=>{add('Bạn muốn đi ngày nào? Xe chạy tất cả các ngày trong tuần, giờ làm việc 8h–17h.');chips(NG.map((d,i)=>[d,()=>zalo(`Mình xem trên web, muốn đi làm hồ sơ hạng A1. Mình ở ${k}, đi ${n.toLowerCase()}. ${i?'Muốn đi '+d.toLowerCase().replace('chủ','Chủ'):d+''}. Xếp lịch giúp mình nhé.`)]))}]))}]))};
 const NG=['Ngày nào cũng được','thứ Bảy','Chủ nhật','Ngày thường'];
-const menu=()=>chips([...QA.map(([q,t])=>[q,()=>{add(t);chips([['Hỏi lịch xe đón',xe],['Hỏi câu khác',menu]])}]),['Hỏi lịch xe đón',xe]]);
+const ch=$('ch'),duong=ch.dataset;
+const chonLop=nhom=>{
+  add(nhom?'Chọn nhóm lớp của bạn. Xe máy học lúc 20h thứ Ba, ô tô lúc 20h thứ Tư.':'Chọn phiếu, điền thông tin rồi bấm Gửi đăng ký. Bạn có thể đăng ký một mình. Chỉ chọn xe đón theo nhóm nếu cần.');
+  chips([['Hỏi câu khác',menu]]);
+  const ds=nhom?[['Nhóm xe máy',duong.xemay],['Nhóm ô tô',duong.oto]]:[['Đăng ký xe máy',duong.goc+'dang-ky-xe-may/'],['Đăng ký ô tô',duong.goc+'dang-ky-o-to/']];
+  ch.prepend(...ds.map(([ten,url])=>{
+    const a=document.createElement('a');a.href=url;a.className='btn';a.textContent=ten;
+    if(nhom){a.target='_blank';a.rel='noopener'}
+    return a;
+  }));
+  ch.scrollTop=0;
+};
+const menu=()=>{
+  const hoi=QA.map(([q,t])=>[q,()=>{add(t);chips([['Hỏi câu khác',menu],['Hỏi lịch xe đón',xe]])}]);
+  chips([['Đăng ký thế nào?',()=>chonLop(false)],['Vào nhóm Zalo lớp',()=>chonLop(true)],...hoi,['Hỏi lịch xe đón',xe]]);
+  ch.scrollTop=0;
+};
 const dong=()=>{pan.hidden=true;mo.setAttribute('aria-expanded',false);mo.classList.remove('mo')};
 mo.onclick=()=>{if(!pan.hidden)return dong();pan.hidden=false;mo.setAttribute('aria-expanded',true);mo.classList.add('mo');if(!$('log').children.length){add('Chào bạn, đây là trả lời tự động. Bạn muốn hỏi gì?');menu()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus()}});
