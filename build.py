@@ -59,7 +59,7 @@ def trang(path,title,desc,body,on=None,data=(),ngay=None,index=True,r=None,og='s
     f=P/path/'index.html' if path!='404' else P/'404.html'; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h,'utf-8')
     if index: urls.append((path,ngay or C['cap_nhat']))
 def vun(*x): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":f'{B}/{u}'} for i,(n,u) in enumerate(x)]}
-trang('',f'Học và thi bằng lái xe ở Phủ Lý, Ninh Bình, có xe đón | {C["ten_web"]}',f'Học và thi bằng lái A1, A, B, C1 tại Phủ Lý, tỉnh Ninh Bình (Hà Nam cũ). A1 học phí {C["gia"]["A1"]}, nhóm từ 3 người có xe đón, lý thuyết học online. Đăng ký qua Zalo.',trang_chu(C,(R/'src/bus.svg').read_text('utf-8')),'',[{"@context":"https://schema.org","@type":"WebSite","name":C['ten_web'],"alternateName":["Xuân Thủy GPLX","Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)",B.split('//')[1]],"url":B+'/',"inLanguage":"vi"}])
+trang('',f'Học và thi bằng lái xe ở Phủ Lý, Ninh Bình | {C["ten_web"]}',f'Học và thi bằng lái A1, A, B, C1 tại Phủ Lý, tỉnh Ninh Bình (Hà Nam cũ). A1 học phí {C["gia"]["A1"]}, học lý thuyết online. Đăng ký cá nhân, tự đến hoặc chọn xe đón theo nhóm.',trang_chu(C,(R/'src/bus.svg').read_text('utf-8')),'',[{"@context":"https://schema.org","@type":"WebSite","name":C['ten_web'],"alternateName":["Xuân Thủy GPLX","Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy)",B.split('//')[1]],"url":B+'/',"inLanguage":"vi"}])
 trang('hoc-phi/','Học phí bằng lái A1, A, B, C1 ở Phủ Lý, Ninh Bình',f'Học phí từng hạng tại Xuân Thủy: A1 {C["gia"]["A1"]}, A {C["gia"]["A"]}, B {C["gia"]["B"]}, C1 {C["gia"]["C1"]}. Cách đóng và ưu đãi nhóm.',hoc_phi(C),'hoc-phi/',[vun(('Trang chủ',''),('Học phí','hoc-phi/'))])
 b0,*bs=BAI
 the=lambda b:f'<a href="{{r}}{b["url"]}/" data-c="{b["muc"]}"><small>{b["muc"]}, {D(b["ngay"])}</small><b>{b["ten"]}</b><span>{b["tom"]}</span></a>'
@@ -70,10 +70,10 @@ trang('tin-tuc/','Tin tức giấy phép lái xe: lịch thi, quy định mới,
 L=lambda k,t:f'<a href="{{{k}}}" target="_blank" rel="noopener">{t}</a>'
 loai=lambda b:b.get('k') or ('oto' if b['muc']=='Học ô tô' else 'doi' if b['muc']=='Đổi bằng' else 'chung' if b['muc'] in('Các hạng','Quy định mới') else 'xm')
 SAO='4,9 sao từ 216 đánh giá trên Google Maps (24/12/2026)'
-CUOI={'xm':('Đang tính học bằng xe máy ở Phủ Lý?',[f'{L("hoconline","Học lý thuyết online")}, rảnh lúc nào học lúc đó','<a href="{r}dua-don/">Xe đón đi làm hồ sơ, tập xe</a>, ngày nào cũng có',f'{L("tapxe","Hẹn giờ tập xe chip")} trước khi thi','Học phí A1 {A1}, A {A}, chưa gồm khám sức khỏe',SAO],('nophoso','Nộp hồ sơ online')),
+CUOI={'xm':('Đang tính học bằng xe máy ở Phủ Lý?',[f'{L("hoconline","Học lý thuyết online")}, rảnh lúc nào học lúc đó','<a href="{r}dua-don/">Chọn xe đón theo nhóm</a> nếu cần',f'{L("tapxe","Hẹn giờ tập xe chip")} trước khi thi','Học phí A1 {A1}, A {A}, chưa gồm khám sức khỏe',SAO],('nophoso','Nộp hồ sơ online')),
 'oto':('Đang tính học lái ô tô ở Phủ Lý?',['Học phí hạng B {B}, C1 {C1}, nộp trước 50%','Đã gồm tiền <a href="{r}chay-dat-la-gi/">chạy DAT</a>',f'{L("hoconline","Lý thuyết học online")}, thực hành cuối tuần hoặc ngoài giờ','Đi từ 2 người giảm 500.000đ mỗi người','Giáo viên đưa đón ngày thi'],('formoto','Điền phiếu học ô tô')),
 'doi':('Cần đổi bằng ở Phủ Lý?',['Nhận làm hồ sơ đổi bằng, cấp lại bằng','Phí liên hệ, báo trước khi làm','Bằng xe máy và ô tô','Bằng do công an cấp',SAO],('doi','Xem dịch vụ đổi bằng')),
-'chung':('Cần học bằng lái ở Phủ Lý?',['Xe máy: A1 {A1}, A {A}','Ô tô: B {B}, C1 {C1}',f'{L("hoconline","Lý thuyết học online")}','<a href="{r}dua-don/">Xe đón đi làm hồ sơ</a>, ngày nào cũng có',SAO],None)}
+'chung':('Cần học bằng lái ở Phủ Lý?',['Xe máy: A1 {A1}, A {A}','Ô tô: B {B}, C1 {C1}',f'{L("hoconline","Lý thuyết học online")}','<a href="{r}dua-don/">Chọn xe đón theo nhóm</a> nếu cần',SAO],None)}
 def cuoi_doi(b,h,ds): return f'<div class="band about"><div class="in"><div><h2>{h}</h2><p>{b["noi"]}</p><p>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy), {C["dia_chi"]}.</p><div class="row"><a class="btn y" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo hỏi phí</a><a class="btn o" href="{{r}}doi-bang/">Xem dịch vụ đổi bằng</a></div></div><ul>'+''.join(f'<li>{x}</li>' for x in ds)+'</ul></div></div>'
 def cuoi(b):
     h,ds,nut=CUOI[loai(b)]
