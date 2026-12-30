@@ -48,7 +48,7 @@ async function kiemTraOnThi(browser){
  page.on('pageerror',e=>errs.push(e.message))
  page.setDefaultTimeout(20000)
  await page.route('**/*',r=>r.request().method()==='GET'&&new URL(r.request().url()).origin===homeURL?r.continue():r.abort())
- const url=homeURL+'/thi-thu-a1/?test=xtA6v1'+w
+ const url=homeURL+'/thi-thu-a1/?test=xtA7v1'+w
  await page.goto(homeURL+'/?xtmenu31='+w)
  if(await page.locator('#mo-menu').isVisible())await page.locator('#mo-menu').click()
  const a=page.locator('#muc a').nth(1)
@@ -131,7 +131,13 @@ async function kiemTraOnThi(browser){
  assert.match(res[0][1],/Đổi 2 lần/)
  assert.match(res[0][4],/Về lựa chọn đầu/)
  assert.equal(res.filter(r=>r[4].includes('Bỏ trống')).length,24)
- assert((await page.innerText('.thi-kq')).includes('Chưa đủ bài để nhận xét'))
+ assert(!(await page.innerText('.thi-kq')).includes('Chưa đủ bài để nhận xét'))
+ assert.equal(await page.locator('.thi-kq table tr:has(button.thi-link)').count()>=3,true)
+ assert((await page.innerText('.thi-kq')).includes('Hạng A1 cần 21/25'))
+ assert(await page.evaluate(()=>getComputedStyle(document.body).fontFamily.includes('Times New Roman')))
+ assert.equal(await page.locator('.dk2 img').count(),2)
+ assert(await page.locator('.dk2 img').evaluateAll(imgs=>imgs.every(img=>img.naturalWidth>0&&img.getBoundingClientRect().width>0)))
+ assert((await page.textContent('.dk2')).replace(/\s+/g,' ').includes('Đăng Ký học Xe máy'))
  const privateCheck=async()=>{
   assert.deepEqual(sent,[])
   assert(await page.evaluate(()=>!Object.keys(localStorage).concat(Object.keys(sessionStorage)).some(k=>k.includes('xt:thi'))))
