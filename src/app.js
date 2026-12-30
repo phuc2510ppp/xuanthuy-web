@@ -84,15 +84,33 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus
   const chon = document.querySelector('.anh-chon');
   if (chon) {
     const anh = document.querySelectorAll('.dau picture');
-    let i = 0;
+    const tuChuyen = chon.querySelector('.tu-chuyen');
+    const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)');
+    let i = 0, hen, dung = giamChuyenDong.matches;
+
+    function datHen() {
+      clearTimeout(hen);
+      if (!dung && !document.hidden) hen = setTimeout(() => xem(1), 5000);
+    }
     function xem(buoc) {
       i = (i + buoc + anh.length) % anh.length;
-      anh.forEach((a, n) => a.hidden = n !== i);
+      anh.forEach((a, n) => a.setAttribute('aria-hidden', String(n !== i)));
       chon.querySelector('span').textContent = (i + 1) + ' / ' + anh.length;
+      datHen();
     }
-    xem(0);
-    chon.hidden = false;
+    function doiCheDo(tamDung) {
+      dung = tamDung;
+      tuChuyen.setAttribute('aria-label', dung ? 'Tiếp tục chuyển ảnh' : 'Tạm dừng chuyển ảnh');
+      tuChuyen.querySelector('path').setAttribute('d', dung ? 'M7 4l12 8-12 8z' : 'M8 5v14M16 5v14');
+      datHen();
+    }
     chon.firstElementChild.onclick = () => xem(-1);
     chon.lastElementChild.onclick = () => xem(1);
+    tuChuyen.onclick = () => doiCheDo(!dung);
+    document.addEventListener('visibilitychange', datHen);
+    giamChuyenDong.addEventListener('change', e => doiCheDo(e.matches));
+    xem(0);
+    doiCheDo(dung);
+    chon.hidden = false;
   }
 }

@@ -188,7 +188,10 @@ def phieu(C,oto=None):
 <noscript><p>Máy đang tắt JavaScript nên chưa gửi được. Bạn nhắn Zalo {C["dien_thoai"]} giúp.</p></noscript></form>
 <div class="don xong" id="xong" tabindex="-1" hidden><h2>Đã gửi đăng ký</h2><p>Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn để xếp lịch. Cần gấp thì bạn nhắn trước cũng được.</p><a class="btn" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo {C["dien_thoai"]}</a></div>'''
 def _dang_ky(C,oto,h1,p,ds):
-    return f'''<div class="band"><div class="in dkhai"><div><h1>{h1}</h1><p>{p}</p><ol class="st">{"".join(f"<li>{x}</li>" for x in ds)}</ol><p>Cần hỏi ngay? <a href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo</a> hoặc <a href="{{tel}}">gọi {C["dien_thoai"]}</a>.</p></div><div>{phieu(C,oto)}</div></div></div>'''
+    anh_san = '' if oto else '''<div class="anh-xe-may">
+<a href="{tapxe}" target="_blank" rel="noopener"><img src="{r}anh/san-chip-that.webp" width="588" height="330" alt="Cổng sân tập xe chip" loading="lazy"><span>Đăng ký tập xe chip A1, A ↗</span></a>
+<div><img src="{r}anh/van-phong-dong.webp" width="634" height="156" alt="Văn phòng tiếp nhận hồ sơ" loading="lazy"><span>Nơi làm hồ sơ</span></div></div>'''
+    return f'''<div class="band"><div class="in dkhai"><div><h1>{h1}</h1><p>{p}</p><ol class="st">{"".join(f"<li>{x}</li>" for x in ds)}</ol><p>Cần hỏi ngay? <a href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo</a> hoặc <a href="{{tel}}">gọi {C["dien_thoai"]}</a>.</p></div><div class="cot-phieu">{phieu(C,oto)}</div>{anh_san}</div></div>'''
 def dang_ky_xe_may(C):
     return _dang_ky(C,False,'Đăng ký học và thi bằng xe máy','Điền phiếu trong một phút, trung tâm gọi lại để xếp lịch. Chưa phải đóng tiền.',['Trung tâm gọi lại, chốt ngày đi.','Một buổi khám sức khỏe, chụp ảnh hồ sơ và tập xe chip. Nhóm từ 3 người có xe đón, ít hơn thì ghép.','Học lý thuyết <a href="{hoconline}" target="_blank" rel="noopener">online</a> tại nhà.','Đi thi khi có lịch. Học phí chưa gồm khám sức khỏe.'])
 def dang_ky_o_to(C):
@@ -200,7 +203,7 @@ def dau_trang():
 <h1>Học và thi bằng lái <span>xe máy, ô tô</span></h1>
 <p>Học lý thuyết online, thực hành tại sân tập.<br>Nhóm từ 3 người có xe đón tận nơi.</p>
 <div class="row"><a class="btn" href="#dang-ky">Đăng ký tư vấn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="{r}hoc-phi/">Xem học phí</a></div>
-<div class="anh-chon" hidden><button type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="Ảnh tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="anh-chon" hidden><button type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span></span><button class="tu-chuyen" type="button" aria-label="Tạm dừng chuyển ảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button type="button" aria-label="Ảnh tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div></div>'''
 def khoa(C):
     g=C['gia']

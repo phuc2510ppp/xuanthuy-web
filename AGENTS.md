@@ -73,6 +73,11 @@ Cách viết:
 - Ảnh `ten.webp` rộng khoảng 1200, `ten-nho.webp` rộng 640.
 - Phải đẹp trên điện thoại rộng 360, cả nền sáng và nền tối.
 
+## Kế hoạch phát triển kênh YouTube
+Xây dựng kênh YouTube riêng của Trung tâm GPLX Xuân Thủy. Dùng video thực tế để giới thiệu trung tâm và hướng dẫn học viên trước khi đến sân tập.
+
+Khi có kênh chính thức, thêm đường dẫn vào `config.json`, đặt liên kết ở chân trang và gắn video phù hợp với từng bài hướng dẫn. Phần mô tả video dẫn về đúng trang đăng ký trên web. Xem các việc cần làm trong `DANH-SACH-BAI.md`.
+
 ## Không được làm
 1. **Không đưa lên web hay repo:** mã số thuế, mã hộ kinh doanh, số căn cước, giấy tờ, thông tin học viên, doanh thu, chuyện nội bộ. Repo này công khai, ai cũng đọc được.
 2. **Không ghi key, mật khẩu, token vào file, nhật ký hay khung chat.** Key Firebase nằm trong GitHub Secrets tên `FIREBASE_KEY`, máy tự dùng, không cần xem hay xin. Không in nó ra trong workflow.
