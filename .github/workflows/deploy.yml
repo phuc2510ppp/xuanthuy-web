@@ -16,7 +16,7 @@ jobs:
       - name: Chan ghi de trang trung tam
         run: |
           test "$PROJECT_ID" != "gplx-xuanthuy"
-          grep -q "https://$PROJECT_ID.web.app" config.json
+          grep -q '"dia_chi_web": "https://xuanthuygplx.vn"' config.json
       - run: pip install -q pillow && python3 build.py
       - name: Dua len
         run: |

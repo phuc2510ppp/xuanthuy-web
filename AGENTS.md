@@ -10,9 +10,9 @@ Web thông tin và tuyển sinh của trung tâm GPLX Xuân Thủy (Phủ Lý, N
 
 | Địa chỉ | Là gì |
 |---|---|
-| https://xuanthuygplx.vn | Tên miền chính. Ngày 30/12/2026 còn chờ Firebase cấp chứng chỉ |
+| https://xuanthuygplx.vn | Tên miền chính, chạy từ 30/12/2026 |
 | https://xuanthuygplx.web.app | Cùng nội dung, dùng để kiểm tra |
-| https://xuanthuy-gplx.web.app | Địa chỉ cũ, Google đang ghi nhận. Sẽ chuyển hướng sang tên miền chính |
+| https://xuanthuy-gplx.web.app | Địa chỉ cũ, tự chuyển (301) sang tên miền chính. Giữ chuyển hướng này lâu dài, không xóa |
 
 ## Cách sửa, thử và đẩy
 ```
@@ -90,12 +90,3 @@ Khi có kênh chính thức, thêm đường dẫn vào `config.json`, đặt li
 9. Không xóa dòng A và TXT của tên miền ở P.A Việt Nam.
 
 Đổi học phí, ưu đãi, đường dẫn trang, tên miền hoặc xóa trang: hỏi chủ web trước.
-
-## Việc đang chờ: chuyển hẳn sang xuanthuygplx.vn
-Chỉ làm khi https://xuanthuygplx.vn mở được, không báo lỗi bảo mật.
-1. `config.json`: đổi `dia_chi_web` thành `https://xuanthuygplx.vn`.
-2. `.github/workflows`: bước chặn đang tìm `https://xuanthuy-gplx.web.app` trong `config.json`, đổi sang tên miền mới. Giữ dòng chặn `gplx-xuanthuy`.
-3. `firebase.json`: chỗ chứa `xuanthuy-gplx` chuyển hướng 301 mọi đường dẫn sang tên miền mới, giữ nguyên phần đuôi. Chỗ chứa `xuanthuygplx` giữ như cũ.
-4. Đẩy, thử vài link cũ xem có sang đúng trang mới không.
-5. Chủ web thêm tên miền mới vào Google Search Console, gửi `sitemap.xml`, dùng công cụ Thay đổi địa chỉ.
-6. Sửa lại bảng địa chỉ trong file này và xóa mục này.

@@ -52,13 +52,13 @@
       ],
       "redirects": [
         {
-          "source": "/huong-dan",
-          "destination": "/tin-tuc/",
+          "regex": "^/$",
+          "destination": "https://xuanthuygplx.vn/",
           "type": 301
         },
         {
-          "source": "/huong-dan/",
-          "destination": "/tin-tuc/",
+          "regex": "^/(?P<duong>(?:[^g]|g[^o]|go[^o]).*)$",
+          "destination": "https://xuanthuygplx.vn/:duong",
           "type": 301
         }
       ]
