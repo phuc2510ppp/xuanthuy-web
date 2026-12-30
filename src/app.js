@@ -46,3 +46,53 @@ const dong=()=>{pan.hidden=true;mo.setAttribute('aria-expanded',false);mo.classL
 mo.onclick=()=>{if(!pan.hidden)return dong();pan.hidden=false;mo.setAttribute('aria-expanded',true);mo.classList.add('mo');if(!$('log').children.length){add('Chào bạn, đây là trả lời tự động. Bạn muốn hỏi gì?');menu()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus()}});
 }
+
+{
+  const nut = document.getElementById('mo-menu');
+  const muc = document.getElementById('muc');
+  const hep = matchMedia('(max-width: 1120px)');
+  function menu(mo) {
+    nut.hidden = !hep.matches;
+    nut.setAttribute('aria-expanded', String(mo));
+    muc.hidden = hep.matches && !mo;
+  }
+  menu(false);
+  hep.addEventListener('change', () => menu(false));
+  nut.onclick = () => menu(muc.hidden);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && hep.matches && !muc.hidden) {
+      menu(false);
+      nut.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (hep.matches && !nut.contains(e.target)) menu(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (hep.matches && !e.target.closest('.menu')) menu(false);
+  });
+
+  // Tránh che các ô nhập liệu ở cuối màn hình điện thoại.
+  const don = document.getElementById('don');
+  if (don && 'IntersectionObserver' in window) {
+    const theoDoi = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('dang-dien', entry.isIntersecting);
+    }, {threshold: 0});
+    theoDoi.observe(don);
+  }
+
+  const chon = document.querySelector('.anh-chon');
+  if (chon) {
+    const anh = document.querySelectorAll('.dau picture');
+    let i = 0;
+    function xem(buoc) {
+      i = (i + buoc + anh.length) % anh.length;
+      anh.forEach((a, n) => a.hidden = n !== i);
+      chon.querySelector('span').textContent = (i + 1) + ' / ' + anh.length;
+    }
+    xem(0);
+    chon.hidden = false;
+    chon.firstElementChild.onclick = () => xem(-1);
+    chon.lastElementChild.onclick = () => xem(1);
+  }
+}
