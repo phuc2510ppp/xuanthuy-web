@@ -97,5 +97,7 @@ trang('quyen-rieng-tu/','Quyền riêng tư','Trang nhận thông tin gì khi b�
 trang('404','Không tìm thấy trang','Trang không tồn tại.','<div class="band"><div class="in"><h1>Không tìm thấy trang này</h1><p>Địa chỉ có thể đã đổi. Bạn xem danh sách bài hướng dẫn hoặc nhắn Zalo để hỏi.</p><div class="row"><a class="btn" href="{r}tin-tuc/">Xem tin tức</a><a class="btn o" href="{r}">Về trang chủ</a></div></div></div>',index=False,r='/')
 (P/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{B}/{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in urls)+'</urlset>\n')
 (P/'so-do-trang.xml').write_text((P/'sitemap.xml').read_text())  # tên thứ hai cho Search Console, vì sitemap.xml bị báo không tìm nạp được
+# Tệp xác minh Google Search Console cho xuanthuygplx.vn, không xóa
+(P/'googlea475a8e7fbf15ab2.html').write_text('google-site-verification: googlea475a8e7fbf15ab2.html')
 (P/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {B}/sitemap.xml\nSitemap: {B}/so-do-trang.xml\n')
 print(len(urls),'trang')
