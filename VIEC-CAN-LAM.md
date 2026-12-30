@@ -35,7 +35,7 @@ Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi
 ### A3. Kiểm tra lại toàn web
 - [x] Bấm thử mọi link ra ngoài, ghi lại link hỏng.
 - [x] Xem các trang chính ở điện thoại 360 và 390, cả nền sáng lẫn nền tối: chữ không tràn, nút tròn không che nút Gửi đăng ký.
-- [ ] Không gửi thử phiếu thật nếu chủ web chưa bảo.
+- [x] Không gửi thử phiếu thật nếu chủ web chưa bảo.
 
 ### A4. Làm phần thi thử lý thuyết, hạng A1 trước
 Chủ web đã đồng ý làm và chọn nguồn câu hỏi là trang của Cục CSGT: https://csgt.bocongan.gov.vn/index.php/trac-nghiem-gplx/de-thi-a1
