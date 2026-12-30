@@ -40,8 +40,9 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [ ] Chuyện thật của học viên (chỉ đăng khi học viên đồng ý)
 
 ## Kênh YouTube của trung tâm
-- [ ] Xây dựng kênh YouTube riêng của Trung tâm GPLX Xuân Thủy.
-- [ ] Gợi ý video đầu tiên về cách đến sân tập và đăng ký tập xe chip A1, A.
+- [x] Xây dựng kênh YouTube riêng của Trung tâm GPLX Xuân Thủy.
+- [x] Nhúng video 4 bài liên hoàn A1 trên trang chủ và bài /thi-thuc-hanh-a1/.
+- [ ] Làm video về cách đến sân tập và đăng ký tập xe chip A1, A.
 - [ ] Khi kênh sẵn sàng, liên kết kênh với website và dẫn người xem về đúng phiếu đăng ký.
 
 ## Việc định kỳ

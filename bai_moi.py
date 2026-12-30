@@ -82,18 +82,19 @@ dict(url='tra-ket-qua-thi-bang-lai',muc='Thủ tục',k='xm',ngay=N,ten='Tra k�
  Đỗ lý thuyết mà trượt thực hành thì chỉ thi lại thực hành trong vòng 1 năm. Xem <a href="{r}thi-truot-thi-lai/">cách thi lại</a>.'''),
  noi='Học viên của trung tâm vào mục nhập học để xem hồ sơ của mình, hoặc nhắn Zalo hỏi số báo danh.',
  nguon=[TRA,('Công an tỉnh Ninh Bình: có số giấy phép lái xe sau 2 giờ','https://congan.ninhbinh.gov.vn/phong-canh-sat-giao-thong-cong-an-tinh-ninh-binh-sau-1-nam-sap-nhap-dot-pha-cai-cach-tthc-sinh-so-gplx-sau-2-gio-da-chinh-thuc-dua-vao-thong-tu-cua-bca')]),
-dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay=N,anh=('san-tap-xe-chip','Sân tập xe gắn chip của trung tâm'),ten='Thi thực hành xe máy A1: 4 bài thi và cách đi không mất điểm',
- tom='Vòng số 8, đường thẳng, đường có vạch cản, đường gồ ghề. Lỗi nào trừ điểm, lỗi nào trượt ngay.',
- lead='Bài thực hành A1 có 4 phần đi liền nhau: vòng số 8, vạch đường thẳng, đường có vạch cản và đường gồ ghề. Bạn có 100 điểm, mỗi lỗi trừ 5 điểm, còn từ 80 điểm là đỗ.',
- than=viet('''Nói dễ hiểu: bạn được mắc tối đa 4 lỗi nhỏ. Khó nhất là vòng số 8, ba phần sau dễ hơn nhiều.
- ## Lỗi nào bị trừ điểm, lỗi nào trượt luôn?''',bang(['Lỗi','Kết quả'],['Bánh xe đè vạch','Trừ 5 điểm mỗi lần'],['Chống chân xuống đất','Trừ 5 điểm mỗi lần'],['Xe chết máy','Trừ 5 điểm mỗi lần'],['Quá 10 phút','Trừ 5 điểm mỗi phút'],['Đi sai thứ tự bài','<b>Trượt ngay</b>'],['Cả hai bánh ra khỏi hình','<b>Trượt ngay</b>'],['Đổ xe','<b>Trượt ngay</b>']),
- '''## Một lượt thi sa hình diễn ra thế nào?
- 1. Loa gọi số báo danh, bạn đến nhận xe.
- 1. Đội mũ, cài quai, thử ga phanh, đợi hiệu lệnh.
- 1. Qua vạch xuất phát, vào vòng số 8, đi hết một vòng theo hướng của sân rồi ra.
- 1. Đi vạch đường thẳng, lách qua vạch cản, đi đường gồ ghề.
- 1. Về đích, trả xe, nghe máy đọc điểm.
- Cả lượt chỉ vài phút. Phần chờ đến lượt mới lâu.''',anh('3d-tong','Bốn phần nối tiếp: 1 vòng số 8, 2 đường thẳng, 3 vạch cản, 4 gồ ghề (hình minh họa theo kích thước quy chuẩn)'),anh('3d-so8','Vòng số 8 hạng A1: hai vòng trong bán kính 2,3 m, vòng ngoài 3 m (hình minh họa)'),'''## Đi vòng số 8 thế nào cho chắc?
+dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay_dang=N,ngay='2026-12-30',phim_a1=True,anh=('san-tap-xe-chip','Sân tập xe gắn chip của trung tâm'),ten='Hướng dẫn thi sa hình A1 qua 4 bài liên hoàn',
+ tom='Xem video 2 phút 14 giây của GPLX Xuân Thủy để nhớ lối ra vòng số 8, cách chuyển bài và những lỗi cần tránh khi thi xe máy A1.',
+ lead='Ra khỏi vòng số 8 ở đâu? Xem từ giây 32 để theo xe qua nửa hình số 3, rồi cua vào đường thẳng. Bạn có thể chọn từng đoạn bên dưới video.',
+ than=viet('''## Từ vòng số 8 đến vạch kết thúc
+ 1. <b>Vòng số 8.</b> Khi có hiệu lệnh, đi đến cửa vào và rẽ phải. Đi trọn một vòng số 8 rồi đi tiếp nửa hình số 3 đến cửa ra. Trong video, đường màu xanh lá chỉ đoạn đi tiếp này.
+ 1. <b>Đường thẳng.</b> Ra khỏi hình, nhìn về đầu đường hẹp. Cua theo lối nối và chỉnh cả hai bánh thẳng hàng trước khi vào giữa hai vạch.
+ 1. <b>Đường có vạch cản.</b> Trong video, xe vòng sang phải ở cuối đường thẳng, rồi lần lượt đi qua các khoảng trống giữa năm vạch cản xen kẽ.
+ 1. <b>Đường gồ ghề.</b> Qua vạch cản cuối, xe vòng sang trái, vào giữa hai vạch giới hạn và đi hết các gờ trước khi về đích.
+ Sơ đồ và người lái trong video là hình minh họa. Khi đến sân, bạn đi theo mũi tên và hướng dẫn tại sân vì vị trí các đoạn cua có thể khác.
+ Muốn tập thử tại Phủ Lý, Ninh Bình? Bạn có thể <a href="{tapxe}" target="_blank" rel="noopener">hẹn giờ tập xe chip</a> tại sân Phú Quý hoặc <a href="{nophoso}">đăng ký học xe máy</a>.
+ ## Thi thực hành A1 cần bao nhiêu điểm?
+ Thang điểm là 100. Bạn cần đạt từ 80 điểm và không mắc lỗi bị đình chỉ sát hạch.''',bang(['Lỗi','Kết quả'],['Bánh xe đè vạch','Trừ 5 điểm mỗi lần'],['Chống chân xuống đất','Trừ 5 điểm mỗi lần'],['Xe chết máy','Trừ 5 điểm mỗi lần'],['Quá 10 phút','Trừ 5 điểm mỗi phút'],['Đi sai thứ tự bài','<b>Trượt ngay</b>'],['Cả hai bánh ra khỏi hình','<b>Trượt ngay</b>'],['Đổ xe','<b>Trượt ngay</b>']),
+ '''## Đi vòng số 8 thế nào cho chắc?
  1. <b>Vào số thấp và giữ ga đều.</b> Lúc mạnh lúc nhẹ thì xe giật, dễ chống chân.
  1. <b>Mắt nhìn trước 2–3 mét</b> theo hướng muốn đi. Cúi nhìn bánh trước là tay lái loạng choạng.
  1. <b>Cho bánh trước đi gần vạch ngoài.</b> Bánh sau luôn cắt vào trong, đi sát vạch trong là bánh sau đè vạch.
@@ -110,7 +111,7 @@ dict(url='thi-thuc-hanh-a1',muc='Ôn thi',k='xm',ngay=N,anh=('san-tap-xe-chip','
  ## Tập bao nhiêu là đủ?
  Đi được vòng số 8 năm lần liền không chống chân thì tương đối yên tâm. Nên tập một buổi trên xe gắn chip, vì xe máy ở nhà nặng nhẹ khác xe thi.'''),
  noi='Sân tập xe chip của trung tâm ở đường Phú Quý, KĐT Tiến Lộc. Bạn hẹn giờ tập online hoặc nhắn Zalo.',
- nguon=[('Chính phủ: QCVN 15:2026/BCA về sân sát hạch','https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1.-qcvn-15-2026.pdf'),('Thư viện Pháp luật: điểm đỗ thực hành A1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-a1-bao-nhieu-diem-dau-thuc-hanh-138099575.html'),TT108]),
+ nguon=[('Bộ Công an, Thông tư 12/2025/TT-BCA, Phụ lục II','https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/2/44366/55281-1-2025471-47212-2025-tt-bca.pdf'),('Bộ Công an, Thông tư 108/2026/TT-BCA và thời điểm áp dụng','https://chinhphu.vn/?classid=0&docid=218725&pageid=27160'),('Chính phủ: QCVN 15:2026/BCA về sân sát hạch','https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1.-qcvn-15-2026.pdf'),('Thư viện Pháp luật: điểm đỗ thực hành A1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-a1-bao-nhieu-diem-dau-thuc-hanh-138099575.html'),TT108]),
 dict(url='on-ly-thuyet-a1',muc='Ôn thi',k='xm',ngay=N,anh=('lop-ly-thuyet','Một buổi học lý thuyết tại trung tâm'),ten='Ôn 250 câu lý thuyết A1 thế nào để đỗ ngay lần đầu?',
  tom='Bộ câu hỏi chia mấy phần, câu điểm liệt là gì, lịch ôn 7 ngày và lớp học online.',
  lead='Đến hết 28/2/2027, đề A1 có 25 câu lấy từ bộ 250 câu, làm trong 19 phút, đúng 21 câu là đỗ. Trong đề có 1 câu điểm liệt, sai câu này là trượt dù các câu khác đúng hết.',

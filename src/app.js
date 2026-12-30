@@ -114,3 +114,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus
     chon.hidden = false;
   }
 }
+
+// Chỉ kết nối YouTube khi có người chọn phát. Liên kết vẫn dùng được nếu tắt JavaScript.
+document.querySelectorAll('.phim').forEach(khoi=>{
+  const khung=khoi.querySelector('iframe'), bia=khoi.querySelector('.bia-phim');
+  khoi.querySelectorAll('a[data-giay]').forEach(nut=>nut.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0) return;
+    e.preventDefault();
+    const url=new URL(khung.dataset.src);
+    url.search=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',start:nut.dataset.giay});
+    bia.hidden=true;
+    khung.hidden=false;
+    khung.src=url.href;
+    khung.focus({preventScroll:true});
+    const bounds=khung.getBoundingClientRect();
+    if(bounds.top<75||bounds.bottom>innerHeight) khung.scrollIntoView({block:'center'});
+  }));
+});
+
