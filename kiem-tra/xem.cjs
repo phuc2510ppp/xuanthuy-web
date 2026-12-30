@@ -103,6 +103,13 @@ async function kiemTraOnThi(browser){
  if(w>=881)assert(Math.abs(next.top-initial.top)<1&&next.scroll===initial.scroll)
  await page.clock.fastForward(2000)
  await action('prev');await wait()
+ // Câu 8 ở đề đầu chưa được nạp trước. Ở đề sau có thể trùng ảnh đã xem.
+ await page.route('**/thi/*.webp',r=>r.abort('internetdisconnected'))
+ await click('#thi-grid button[data-index="7"]')
+ await page.waitForSelector('#thi-error:not([hidden])',{state:'attached'})
+ await page.unroute('**/thi/*.webp')
+ await action('reload');await wait()
+ await click('#thi-grid button[data-index="0"]');await wait()
  await page.clock.fastForward(46000)
  assert.equal(await page.locator('[data-pick="1"]').getAttribute('aria-pressed'),'true')
  await click('[data-pick="1"]')
@@ -143,11 +150,6 @@ async function kiemTraOnThi(browser){
  assert.equal(await page.locator('.thi-lop').count(),1)
  assert(await page.locator('.thi-crit').isVisible())
  await action('start');await wait()
- await page.route('**/thi/*.webp',r=>r.abort('internetdisconnected'))
- await click('#thi-grid button[data-index="7"]')
- await page.waitForSelector('#thi-error:not([hidden])',{state:'attached'})
- await page.unroute('**/thi/*.webp')
- await action('reload');await wait()
  if(w>=881){
    for(let i of [14,20,24]){
      await click('#thi-grid [data-index="'+i+'"]');await wait()
