@@ -37,6 +37,21 @@ Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi
 - [ ] Xem các trang chính ở điện thoại 360 và 390, cả nền sáng lẫn nền tối: chữ không tràn, nút tròn không che nút Gửi đăng ký.
 - [ ] Không gửi thử phiếu thật nếu chủ web chưa bảo.
 
+### A4. Làm phần thi thử lý thuyết, hạng A1 trước
+Chủ web đã đồng ý làm và chọn nguồn câu hỏi là trang của Cục CSGT: https://csgt.bocongan.gov.vn/index.php/trac-nghiem-gplx/de-thi-a1
+Claude chưa đọc được trang này (máy chủ ở nước ngoài bị quá giờ), nên chưa biết trang có đủ hình và đáp án không. Mở từ máy ở Việt Nam để xem.
+
+- [ ] **Lấy câu hỏi:** đủ câu hỏi, hình, các lựa chọn, đáp án đúng, câu điểm liệt. Lưu thành một file dữ liệu riêng, ghi rõ nguồn và ngày lấy. Trang nguồn chặn thì dừng lại báo chủ web, không tìm cách vượt. Không lấy từ app hay web ôn thi khác.
+- [ ] **Dò lại:** đếm đủ số câu, câu nào cũng có đáp án, câu có hình thì hình phải hiện. Thiếu đáp án thì hỏi chủ web, không tự đoán. Nhờ giáo viên trung tâm xem lại trước khi đăng.
+- [ ] **Tạo đề:** bấm một nút ra đề ngẫu nhiên, có đồng hồ. Đề A1 đến hết 28/2/2027: 25 câu, 19 phút, đúng từ 21 câu, có 1 câu điểm liệt, sai câu đó là trượt.
+- [ ] **Để sẵn cho đề mới:** từ 1/3/2027 đề A1, A là 40 câu, 27 phút, đúng từ 36 câu, bỏ câu điểm liệt. Số câu, thời gian, điểm đỗ đặt trong `config.json` để đổi dễ. Trước ngày đó kiểm tra lại bộ câu hỏi có thay đổi không.
+- [ ] **Chấm bài:** hiện số câu đúng, đỗ hay chưa, câu sai kèm đáp án đúng. Có nút làm lại câu sai và làm đề khác.
+- [ ] **Ôn riêng:** biển báo, sa hình, câu điểm liệt, câu hay sai.
+- [ ] Không bắt đăng nhập, không hỏi tên hay số điện thoại. Kết quả chỉ lưu trên máy khách. Cuối bài có nút Đăng ký xe máy và Vào nhóm Zalo.
+- [ ] Đặt ở trang mới `/thi-thu-a1/`, thêm vào menu và dẫn từ bài `on-ly-thuyet-a1`, `meo-nho-250-cau-ly-thuyet-a1`. Ghi rõ "Đề luyện tập, không phải đề thi chính thức".
+- [ ] Bấm dễ trên điện thoại 360. `test.py` đang báo lỗi với trang có ô nhập nằm ngoài phiếu đăng ký, nên dùng nút bấm hoặc sửa phần kiểm tra đó cho trang này.
+- [ ] A1 chạy ổn rồi mới làm hạng A, sau đó tới ô tô.
+
 ---
 
 ## B. Codex làm khi chủ web trả lời hoặc gửi thông tin
@@ -44,6 +59,8 @@ Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi
 - [ ] **Đếm lượt xem:** chủ web vào Cloudflare Web Analytics thêm `xuanthuygplx.vn` rồi gửi đoạn mã. Thay `cloudflare_token` trong `config.json`. Mã đang dùng là của địa chỉ cũ.
 - [ ] **Địa chỉ có www:** Firebase > dự án `xuanthuy-gplx` > Hosting > trang `xuanthuygplx` > thêm `www.xuanthuygplx.vn`, chọn chuyển sang `xuanthuygplx.vn`. Thêm dòng Firebase đưa ra vào DNS ở P.A Việt Nam. Không xóa dòng A và TXT đang có.
 - [ ] **Zalo OA:** duyệt xong thì hỏi chủ web có đưa link OA lên web không. Zalo tư vấn vẫn là 0986 106 999 cho đến khi chủ web đổi.
+- [ ] **Quảng cáo xe đưa đón:** dẫn về trang `/dua-don/` đang có. Hỏi chủ web chuyến xe đón đi làm hồ sơ có miễn phí không, trả lời rồi mới ghi lên trang. Hiện web chỉ ghi miễn phí cho xe đưa đón ngày thi.
+- [ ] **Chatbot, khung chat Zalo:** đợi OA duyệt xong. Nên đổi nút tròn Zalo sang mở thẳng OA khi đã có người trực OA. Chatbot cài trong OA, xem phí gói trước.
 - [ ] **YouTube:** có link kênh thì thêm vào `config.json`, chân trang và các bài hướng dẫn hợp nội dung.
 - [ ] **Chuyện thật của học viên:** chỉ đăng khi có nội dung thật và học viên đồng ý.
 
