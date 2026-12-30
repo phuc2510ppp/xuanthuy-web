@@ -6,7 +6,7 @@ B='http://localhost:8123/';P=Path('public');bad=[]
 pages=['/'.join(f.relative_to(P).parts[:-1]) for f in P.rglob('index.html')]
 for f in P.rglob('*.html'):
     s=f.read_text()
-    if re.search(r'class="wait"|\{r\}|\{zalo\}|\{(A1|A|B|C1|nophoso|tapxe|nhaphoc|hoconline|formoto|webcu)\}',s) or (re.search('<input|<form',s) and 'dang-ky-' not in str(f)): bad.append((str(f),'sót'))
+    if re.search(r'class="wait"|\{r\}|\{zalo\}|\{(A1|A|B|C1|nophoso|tapxe|nhaphoc|hoconline|formoto|webcu)\}',s) or (re.search('<input|<form',s) and 'dang-ky-' not in str(f) and str(f)!='public/index.html'): bad.append((str(f),'sót'))
     for h in re.findall(r'(?:href|src)="([^"]+)"',s):
         if re.match('https?:|tel:',h): continue
         t=h.split('#')[0].split('?')[0]; q=(P/t.lstrip('/')) if t.startswith('/') else f.parent/t
@@ -22,7 +22,7 @@ try:
             g.goto(B+(u+'/' if u else ''))
             if g.evaluate('document.documentElement.scrollWidth>innerWidth'): bad.append((w,u,'tràn'))
         print(w,'gọi ra ngoài:',ext)
-        g.goto(B);g.select_option('#so','3');g.select_option('#kv','Kim Bảng');g.screenshot(path=f'/tmp/h{w}.png',full_page=True)
+        g.goto(B+'dua-don/');g.select_option('#so','3');g.select_option('#kv','Kim Bảng');g.screenshot(path=f'/tmp/h{w}.png',full_page=True)
         g.evaluate("document.querySelector('#gui').addEventListener('click',e=>e.preventDefault())");g.click('#gui');g.wait_for_timeout(200)
         print(g.evaluate('navigator.clipboard.readText()'),'|',g.inner_text('#done'))
         g.goto(B+'lich-thi/');g.click('#mo');g.click('text=Hỏi lịch xe đón');g.click('text=2 người');g.click('.ch >> text=Phủ Lý');g.click('.ch >> text=thứ Bảy');print(g.get_attribute('.ch a','href'));g.screenshot(path=f'/tmp/b{w}.png')

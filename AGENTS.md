@@ -66,7 +66,9 @@ Cách viết:
 ## Giao diện đã chốt
 - Màu theo logo: xanh da trời, tím than, xanh lá. Không dùng tông đỏ, vàng chói.
 - Giữ vệt sáng thỉnh thoảng lướt qua nút và nền.
-- Trang chủ: ảnh lớn đầu trang, ba ô xe máy, ô tô, đổi bằng. Không nhồi thêm ảnh.
+- Đầu trang: logo, điện thoại, địa chỉ; bên dưới là menu có hai nút Đăng ký xe máy, Đăng ký ô tô luôn nhìn thấy.
+- Trang chủ: ảnh lớn, rồi tới phiếu đăng ký ngay bên dưới, rồi ba ô xe máy, ô tô, đổi bằng. Đăng ký phải dễ thấy, không giấu sâu.
+- Nút Zalo, gọi, hỏi nhanh là nút tròn nhỏ ở góc phải, không làm thanh to che màn hình.
 - Ảnh thật của trung tâm không chỉnh sửa, chỉ nén nhỏ. Ảnh dựng 3D phải ghi "hình minh họa".
 - Ảnh `ten.webp` rộng khoảng 1200, `ten-nho.webp` rộng 640.
 - Phải đẹp trên điện thoại rộng 360, cả nền sáng và nền tối.
