@@ -37,10 +37,10 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Bằng lái sai tên, sai ngày sinh thì sửa ở đâu
 - [x] Bị trừ hết 12 điểm thì kiểm tra lại thế nào
 - [x] Nâng hạng B lên C1, C
+- [x] Khám sức khỏe lái xe gồm những gì
 
 ## Sẽ viết
 - [ ] Sau khi có bằng: tuần đầu tự lái
-- [ ] Khám sức khỏe lái xe gồm những gì
 - [ ] Chuyện thật của học viên (chỉ đăng khi học viên đồng ý)
 
 ## Kênh YouTube của trung tâm

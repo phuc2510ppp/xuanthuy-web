@@ -27,7 +27,7 @@ Trước khi viết, tìm trong `noidung.py`, `bai_moi.py`, `bai_trai_nghiem.py`
 - [x] 5. Bằng lái sai tên, sai ngày sinh thì sửa ở đâu
 - [x] 6. Bị trừ hết 12 điểm thì kiểm tra lại thế nào (đã có `tru-diem-giay-phep-lai-xe`, xem nên bổ sung hay viết riêng)
 - [x] 7. Nâng hạng B lên C1, C (đã có `nang-hang-bang-lai`, nên bổ sung)
-- [ ] 8. Khám sức khỏe lái xe gồm những gì (đã có `kham-suc-khoe-lai-xe`, nên bổ sung)
+- [x] 8. Khám sức khỏe lái xe gồm những gì (đã có `kham-suc-khoe-lai-xe`, nên bổ sung)
 - [ ] 9. Sau khi có bằng: tuần đầu tự lái
 
 Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi `nguon`. Không chắc thì để trống và hỏi, không đoán. Không hứa đỗ, không ghi tỉ lệ đỗ.
