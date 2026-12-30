@@ -56,6 +56,7 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 - [x] A1 chạy ổn rồi mới làm hạng A, sau đó tới ô tô.
 
 ### A5. Nhận xét sau mỗi bài thi thử
+- [x] Thêm nền đường chân trời cho thanh menu, làm dịu màu nút đăng ký và giữ chỗ cho hàng đáp án.
 - [x] Nhận xét trực tiếp từng câu ở nhóm ít câu, ưu tiên phần mất nhiều điểm, cho xem lại và luyện đúng câu sai trong từng phần.
 - [x] Dùng Times New Roman, thêm hình minh họa xe 3D và đổi tên hai nút đăng ký học.
 - [x] Ghim hàng chọn đáp án và chuyển câu. Trên máy tính, đặt bảng câu bên trái, mở rộng ảnh bên phải và hỗ trợ cả hai dãy phím số 1–4.
