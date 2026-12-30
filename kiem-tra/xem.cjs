@@ -42,13 +42,13 @@ async function kiemTraOnThi(browser){
  const homeURL=home
  const local=false
  for(const w of [360,1280]){
- const page=await browser.newPage({viewport:{width:w,height:w<700?800:900},colorScheme:[390,1280].includes(w)?'dark':'light'})
+ const page=await browser.newPage({viewport:{width:w,height:w<700?800:w===1280?640:600},colorScheme:[390,1280].includes(w)?'dark':'light'})
  const errs=[],sent=[]
  page.on('request',r=>{if(r.method()!=='GET'||r.url().includes('KiemThu'))sent.push(r.method())})
  page.on('pageerror',e=>errs.push(e.message))
  page.setDefaultTimeout(20000)
  await page.route('**/*',r=>r.request().method()==='GET'&&new URL(r.request().url()).origin===homeURL?r.continue():r.abort())
- const url=homeURL+'/thi-thu-a1/?test=xtA5v2'+w
+ const url=homeURL+'/thi-thu-a1/?test=xtA6v1'+w
  await page.goto(homeURL+'/?xtmenu31='+w)
  if(await page.locator('#mo-menu').isVisible())await page.locator('#mo-menu').click()
  const a=page.locator('#muc a').nth(1)
@@ -62,7 +62,7 @@ async function kiemTraOnThi(browser){
  const action=a=>click('[data-act="'+a+'"]')
  const screen=async name=>{
   await page.evaluate(()=>document.fonts.ready)
-  if(local&&[360,1280].includes(w))await page.screenshot({path:'check/'+name+w+'v3.png'})
+  if(local)await page.screenshot({path:'check/'+name+w+'v6.png'})
   assert.equal(page.url(),url)
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   assert.deepEqual(errs,[])
@@ -80,19 +80,36 @@ async function kiemTraOnThi(browser){
  await action('start')
  const wait=()=>page.waitForSelector('[data-pick]:enabled')
  await wait()
+ const controls=async()=>{
+   const info=await page.evaluate(()=>{
+     const box=s=>document.querySelector(s).getBoundingClientRect()
+     const bar=box('.thi-controls'),img=box('.thi-img')
+     return {top:bar.top,bottom:bar.bottom,grid:box('#thi-grid').right,img:img.left,
+       fit:bar.bottom<=innerHeight+1&&bar.top>60&&bar.right<=innerWidth&&[...document.querySelectorAll('.thi-controls button')].every(b=>b.getBoundingClientRect().bottom<=innerHeight+1),
+       scroll:scrollY}
+   })
+   assert(info.fit,JSON.stringify(info))
+   if(w>=881)assert(info.grid<info.img)
+   return info
+ }
  await screen('de')
+ const initial=await controls()
  assert.match(await page.innerText('#thi-time'),/^(19:00|18:5\d)$/)
  assert.equal(await page.locator('#thi-grid button').count(),25)
  await page.clock.fastForward(5000)
  await click('[data-pick="1"]')
  await action('next');await wait()
+ const next=await controls()
+ if(w>=881)assert(Math.abs(next.top-initial.top)<1&&next.scroll===initial.scroll)
  await page.clock.fastForward(2000)
  await action('prev');await wait()
  await page.clock.fastForward(46000)
  assert.equal(await page.locator('[data-pick="1"]').getAttribute('aria-pressed'),'true')
  await click('[data-pick="1"]')
- await click('[data-pick="2"]')
- await click('[data-pick="1"]')
+ await page.keyboard.press('Digit2')
+ assert.equal(await page.locator('[data-pick="2"]').getAttribute('aria-pressed'),'true')
+ await page.keyboard.press('Numpad1')
+ assert.equal(await page.locator('[data-pick="1"]').getAttribute('aria-pressed'),'true')
  await action('zoom');await action('close')
  await action('submit');await action('yes')
  await screen('kq')
@@ -131,6 +148,20 @@ async function kiemTraOnThi(browser){
  await page.waitForSelector('#thi-error:not([hidden])',{state:'attached'})
  await page.unroute('**/thi/*.webp')
  await action('reload');await wait()
+ if(w>=881){
+   for(let i of [14,20,24]){
+     await click('#thi-grid [data-index="'+i+'"]');await wait()
+     await controls()
+     const count=await page.locator('[data-pick]').count()
+     for(let n=1;n<=4;n++){
+       await page.keyboard.press('Digit'+n)
+       assert.equal(await page.locator('[data-pick][aria-pressed=true]').innerText(),String(Math.min(count,n)))
+     }
+     await page.keyboard.press('Numpad2')
+     assert.equal(await page.locator('[data-pick][aria-pressed=true]').innerText(),'2')
+     await screen('cau'+i)
+   }
+ }
  await page.reload()
  await page.waitForSelector('[data-hang]:enabled')
  assert.equal(await page.locator('#thi-time').count(),0)
@@ -141,6 +172,14 @@ async function kiemTraOnThi(browser){
  if(w===360||w===1280)for(const h of ['A','B1','B','C','C1','D','D1','D2','BE','C1E','CE','D1E','D2E','DE']){
   await click('[data-hang='+h+']');await action('start');await wait()
   assert.equal(await page.locator('#thi-grid button').count(),({A:25,B1:25,B:30,C1:35,C:40})[h]||45)
+  await controls()
+  if(h==='D'&&w>=881){
+    await click('#thi-grid [data-index="44"]');await wait()
+    await controls()
+    await page.keyboard.press('ArrowLeft');await wait()
+    assert.equal(await page.locator('#thi-grid [aria-current=step]').innerText(),'44')
+    await controls()
+  }
   const minutes=({A:19,B1:19,B:20,C1:22,C:24})[h]||26
   const [mm,ss]=(await page.innerText('#thi-time')).split(':').map(Number)
   assert(mm*60+ss<=minutes*60&&mm*60+ss>minutes*60-15,h)
