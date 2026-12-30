@@ -38,28 +38,42 @@ export function grade(ids, choices, key, fatal, pass) {
   return {score,missed,failed,passed:score>=pass && !failed}
 }
 
-// Chỉ nhận xét bài làm. Không thay đổi điểm sát hạch hay tiêu chí đạt.
-export function feedback(rows, history, budget, rubric) {
-  const slowLimit = budget*rubric.he_so_cham
-  const stats = new Map(), freq = new Map()
+export function pick(record, answer) {
+  if(!record)return {first:answer,answer,changes:0}
+  if(record.answer===answer)return record
+  return {first:record.first,answer,changes:record.changes+1}
+}
+
+export function changeType(r,key) {
+  if(!r.changes)return ''
+  if(r.first===r.answer)return 'back'
+  if(r.first===key)return 'lost'
+  return r.answer===key?'fixed':'other'
+}
+
+// Chỉ xét bài vừa làm. Không thay đổi điểm sát hạch hay tiêu chí đạt.
+export function feedback(rows, budget, rubric) {
+  const limit=budget*rubric.he_so_cham
+  const stats=new Map()
   for(const r of rows) {
-    const s=stats.get(r.group)||{group:r.group,total:0,correct:0,wrong:0,blank:0,ms:0,slow:0}
-    s.total++
-    s[r.status]++
-    s.ms+=r.ms
-    if(r.ms>slowLimit) s.slow++
-    stats.set(r.group,s)
+    const g=stats.get(r.group)||{group:r.group,total:0,correct:0,wrong:0,blank:0,slow:0}
+    g.total++
+    g[r.status]++
+    if(r.ms>limit)g.slow++
+    stats.set(r.group,g)
   }
   const groups=[...stats.values()].sort((a,b)=>a.group-b.group)
-  const weak=groups.filter(g=>g.total-g.blank>=rubric.so_cau_toi_thieu && g.correct/(g.total-g.blank)<rubric.ti_le_dung)
-  const slow=rows.filter(r=>r.ms>slowLimit).sort((a,b)=>b.ms-a.ms)
-  for(const report of history) for(const r of report.rows) {
-    const f=freq.get(r.id)||{id:r.id,wrong:0,slow:0,total:0}
-    f.total++
-    if(r.status==='wrong')f.wrong++
-    if(r.ms>slowLimit)f.slow++
-    freq.set(r.id,f)
+  for(const g of groups){
+    g.answered=g.correct+g.wrong
+    g.enough=g.answered>=rubric.so_cau_toi_thieu
+    g.weak=g.enough && g.correct/g.answered<rubric.ti_le_dung
   }
-  const repeats=field=>[...freq.values()].filter(f=>f[field]>=rubric.so_lan_lap).sort((a,b)=>b[field]-a[field])
-  return {groups,weak,slow,repeatWrong:repeats('wrong'),repeatSlow:repeats('slow')}
+  const weak=groups.filter(g=>g.weak).sort((a,b)=>a.correct/a.answered-b.correct/b.answered)
+  const slow=rows.filter(r=>r.ms>limit).sort((a,b)=>b.ms-a.ms)
+  const mostSlow=Math.max(0,...groups.map(g=>g.slow))
+  const slowGroups=groups.filter(g=>mostSlow && g.slow===mostSlow)
+  const lost=rows.filter(r=>r.change==='lost').length
+  const fixed=rows.filter(r=>r.change==='fixed').length
+  const critical=rows.filter(r=>r.group===1 && r.status!=='correct')
+  return {groups,weak,slow,slowGroups,lost,fixed,critical,hesitant:lost>=rubric.so_cau_doi_sai}
 }

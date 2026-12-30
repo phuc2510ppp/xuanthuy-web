@@ -6,10 +6,14 @@ Ngày đối chiếu 31/12/2026. Trang hiện hành là /thi-thu-a1/ cho cả 15
 
 Điểm và thời gian theo các phụ lục sát hạch của Thông tư 12/2025/TT-BCA. Cấu trúc đề theo mục II công văn. Đối chiếu lại toàn bộ trước 01/03/2027 theo Thông tư 108/2026/TT-BCA. Thông số dự kiến không tự dùng khi chưa có phân bổ mới.
 
+Năm vị trí đã đọc lại trực tiếp nét gạch dưới trong PDF (đếm từ trang đầu của tệp). Câu 93 trang 27 chọn 1, câu 174 trang 45 chọn 4, câu 263 trang 65 chọn 4, câu 283 trang 69 chọn 3, câu 509 trang 146 chọn 3.
+
 ## Nhận xét và lớp học
 
-Chấm đạt và trượt độc lập với nhận xét tham khảo trong thi_thu.danh_gia của config.json. Tốc độ dựa trên thời gian đề chia cho số câu. Đếm thời gian xem khi ảnh tải xong và trang hiện, cộng dồn cả khi quay lại. Đồng hồ đề chạy theo hạn kết thúc kể cả khi ẩn trang. Không tính câu bỏ trống vào tỷ lệ nhận xét nhóm yếu. Lịch sử chỉ tính đề thi hoàn chỉnh đã nộp, giữ tối đa 10 đề mỗi hạng trên trình duyệt, có nút xóa. Không suy ra danh tính người làm trên thiết bị dùng chung.
+Tên gọi là tùy chọn và chỉ dùng khi hiện kết quả. Bài làm chỉ nằm trong bộ nhớ của trang. Không đọc hay ghi lịch sử, không gửi dữ liệu. Bắt đầu đề mới thì thay toàn bộ kết quả cũ. Chỉ giữ các mã đề gần nhất theo hạng khi trang còn mở để tránh bốc trùng toàn bộ.
 
-Theo D-043 trong GPLX Online, giữ licenseCategory độc lập với lớp. Chưa có kết nối tài khoản hoặc gửi dữ liệu. Khi được duyệt, lấy khung chấm theo lớp ở bước chọn hạng để thay rubric tham khảo. Điểm chờ sau khi chấm là sự kiện xuanthuy:ketqua trên #phong-thi. detail.report gồm phiên bản, hạng, thời lượng, chế độ, kết quả và rows theo mã câu, nhóm, phương án, trạng thái và thời gian ms. detail.stats có thống kê theo nhóm, câu chậm và câu lặp lỗi. Không dùng dữ liệu tự khai từ trình duyệt làm điểm chính thức. Cần kiểm tra quyền lớp, chính sách dữ liệu, cập nhật trang quyền riêng tư và chống ghi trùng trước khi bật gửi.
+Chấm đạt độc lập với nhận xét trong thi_thu.danh_gia của config.json. Đồng hồ đề chạy theo hạn kết thúc kể cả khi ẩn trang. Thời gian xem câu chỉ tính khi đã tải ảnh và hiện trang, cộng dồn khi quay lại. Mốc chậm là thời lượng đề chia cho số câu nhân he_so_cham. Không tính câu bỏ trống vào tỷ lệ đúng khi nhận xét. Từ 5 câu đã chọn mới xét nhóm yếu. Chỉ tính đổi đáp án nếu lựa chọn thay đổi. Nhắc phân vân khi ít nhất 2 câu từ đúng thành sai. Luôn giới thiệu cùng một lớp dưới nhận xét.
+
+Điểm nối với khung theo lớp là hàm feedback(rows, budget, rubric). Hạng thi độc lập với lớp. Từng dòng có mã, số câu trong đề, nhóm, trạng thái, thời gian xem, đáp án đầu và cuối, số lần đổi và loại thay đổi. Không kèm tên. Chưa kết nối tài khoản hay hệ thống nhận bài.
 
 Chạy python build.py rồi node cong-cu/test-thi.mjs và python test.py. Không đưa public/ lên git.

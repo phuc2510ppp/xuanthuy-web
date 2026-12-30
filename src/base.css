@@ -410,3 +410,31 @@ h2,h3{letter-spacing:-.03em;line-height:1.25}
   #chon-hang .luoi-hang button{padding-inline:7px}
   .luoi-hang button::after{display:none}
 }
+
+/* Bắt đầu và nhận xét một lượt thi */
+.thi-ten{display:block;font-weight:700;color:var(--title);margin-top:18px}
+.thi-ten span{font-weight:400;color:var(--mute)}
+#ten-thi{display:block;color:var(--ink);background:var(--bg);border:1px solid var(--line);font:inherit;font-size:16px;width:100%;border-radius:9px;padding:12px;margin:6px 0 14px}
+#ten-thi:focus{outline:2px solid var(--link)}
+#phong-thi .thi-start{width:100%;min-height:48px}
+.thi-kq h1,.thi-kq h2{overflow-wrap:anywhere}
+.thi-kq h1{margin-bottom:8px}
+.thi-kq .thi-score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:16px 0}
+.thi-score span{background:var(--soft);padding:10px 3px;border-radius:9px}
+.thi-score b{display:block;font-size:22px;color:var(--title);line-height:1.2}
+.thi-kq .thi-score span:first-child b{color:light-dark(#107447,#81e1b1)}
+.thi-kq p{margin:8px 0}
+.thi-kq .thi-crit{border-left:4px solid var(--link);padding:8px 12px;background:var(--soft)}
+.thi-kq details{margin:14px 0}
+.thi-kq summary{font-weight:700;cursor:pointer;color:var(--link);padding:8px 0}
+.thi-kq table small,.thi-ct small{display:block;font-size:inherit;color:var(--mute)}
+.thi-kq td:first-child,.thi-kq th:first-child{text-align:left}
+.thi-box.thi-lop{border-top:4px solid var(--link)}
+.thi-lich{display:flex;flex-wrap:wrap;gap:8px 24px}
+.thi-lich a{padding:6px 0}
+.thi-ct td{font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+  .thi-kq .row button{width:100%}
+  .thi-ct th,.thi-ct td{overflow-wrap:anywhere}
+  .thi-kq .thi-score{gap:5px}
+}

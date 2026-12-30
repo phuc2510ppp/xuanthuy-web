@@ -39,7 +39,7 @@ Luật, điểm số, thời gian thi phải tra văn bản mới nhất và ghi
 
 ### A4. Làm phần thi thử lý thuyết, 15 hạng
 Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chiếu PDF Cục CSGT và đăng khi đủ đáp án, không cần chờ giáo viên.
-- [x] 600 câu, gồm 250 mã A1/A và 300 mã B1. Đề bốc lại theo nhóm, chấm ngay trong trang, có đồng hồ từng câu và lịch sử cục bộ.
+- [x] 600 câu, gồm 250 mã A1/A và 300 mã B1. Đề bốc lại theo nhóm, chấm ngay trong trang, có đồng hồ từng câu. A5 bỏ lưu lịch sử.
 - [x] Đã chuẩn bị dữ liệu kết quả để tích hợp đánh giá theo lớp. Xem src/thi/README.md.
 - [ ] Chờ khung chấm của trung tâm và nơi nhận được duyệt mới đồng bộ kết quả.
 
@@ -48,12 +48,21 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 - [x] **Tạo đề:** bấm một nút ra đề ngẫu nhiên, có đồng hồ. Đề A1 đến hết 28/2/2027: 25 câu, 19 phút, đúng từ 21 câu, có 1 câu điểm liệt, sai câu đó là trượt.
 - [ ] **Kiểm tra lại trước khi bật cấu trúc mới, đã để sẵn thông số A1 và A:** từ 1/3/2027 đề A1, A là 40 câu, 27 phút, đúng từ 36 câu, bỏ câu điểm liệt. Số câu, thời gian, điểm đỗ đặt trong `config.json` để đổi dễ. Trước ngày đó kiểm tra lại bộ câu hỏi có thay đổi không.
 - [x] **Chấm bài:** hiện số câu đúng, đỗ hay chưa, câu sai kèm đáp án đúng. Có nút làm lại câu sai và làm đề khác.
-- [x] **Ôn riêng:** biển báo, sa hình, câu điểm liệt, câu hay sai.
-- [x] Không bắt đăng nhập, không hỏi tên hay số điện thoại. Kết quả chỉ lưu trên máy khách. Cuối bài có nút Đăng ký xe máy và Vào nhóm Zalo.
+- [x] **Ôn riêng:** biển báo, sa hình, câu điểm liệt, câu sai trong bài vừa làm.
+- [x] Không bắt đăng nhập, không hỏi số điện thoại. Tên gọi tùy chọn và kết quả chỉ dùng trong lượt thi. Cuối bài có nút Đăng ký xe máy và Vào nhóm Zalo.
 - [x] Đặt ở trang mới `/thi-thu-a1/`, thêm vào menu và dẫn từ bài `on-ly-thuyet-a1`, `meo-nho-250-cau-ly-thuyet-a1`. Ghi rõ "Đề luyện tập, không phải đề thi chính thức".
   - Giữ đường dẫn cũ cho toàn bộ 15 hạng, không chuyển trang khi làm đề.
 - [x] Bấm dễ trên điện thoại 360. `test.py` đang báo lỗi với trang có ô nhập nằm ngoài phiếu đăng ký, nên dùng nút bấm hoặc sửa phần kiểm tra đó cho trang này.
 - [x] A1 chạy ổn rồi mới làm hạng A, sau đó tới ô tô.
+
+### A5. Nhận xét sau mỗi bài thi thử
+- [x] Chọn hạng, nhập tên gọi nếu muốn rồi bấm Bắt đầu làm bài mới tính giờ.
+- [x] Ghi nhận trong lượt làm bài đáp án đầu, cuối và số lần đổi. Nhắc khi đổi đúng thành sai từ hai câu.
+- [x] Nhắc câu điểm liệt trước, nhận xét theo nhóm từ 5 câu đã trả lời, chỉ ra câu chậm và chúc mừng khi đúng hết.
+- [x] Đặt bài giới thiệu lớp GPLX online cố định dưới nhận xét, kèm lịch và hai nhóm Zalo.
+- [x] Không lưu lịch sử hoặc gửi bài. Đã cập nhật Quyền riêng tư. Giữ chỗ cho khung đánh giá theo lớp.
+- [x] Kiểm tra bộ đề, thời gian, đổi đáp án, tải lại và mất mạng giữa bài.
+- [ ] Rà lại cấu trúc mới trước 01/03/2027 theo A4, chưa tự bật.
 
 ---
 

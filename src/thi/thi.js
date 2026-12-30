@@ -8,7 +8,7 @@ const img=n=>'../thi/'+n+'.webp'
 const sum=ns=>ns.reduce((a,b)=>a+b,0)
 const label=i=>i===3&&hang==='B1'?'Kỹ thuật và cấu tạo':rules.nhom[i]
 let wasHidden=document.hidden
-let hang, spec, groups, quota, total, budget, rubric, history=[], storage, stored=true
+let hang, spec, groups, quota, total, budget, rubric, nameForResult='', picks={}
 let ids=[], choices, spent, at, startTime, deadline, last, timer, mode='', practice, review, report, result, stats
 let pending, previous={}, loaded=false
 function align() {
@@ -22,7 +22,17 @@ function show(markup) {
   document.body.classList.add('dang-thi')
   align()
 }
+function resetAttempt(){
+  clearInterval(timer)
+  nameForResult=''
+  picks={}
+  ids=[]
+  choices=spent=report=result=stats=pending=null
+  if(ask.open)ask.close()
+  if(zoom.open)zoom.close()
+}
 function home() {
+  resetAttempt()
   mode=''
   room.hidden=true
   room.innerHTML=''
@@ -38,13 +48,6 @@ function confirmAction(title,text,ok,fn) {
   ask.querySelector('[data-act=yes]').textContent=ok
   ask.showModal()
 }
-function historyIds(field) {
-  const valid=new Set(groups.flat())
-  const map=new Map()
-  for(const h of history)for(const r of h.rows)if(valid.has(r.id) && (field==='wrong'?r.status==='wrong':r.ms>budget*rubric.he_so_cham))
-    map.set(r.id,(map.get(r.id)||0)+1)
-  return [...map.keys()].sort((a,b)=>map.get(b)-map.get(a))
-}
 function select(h) {
   hang=h
   spec=rules.hang[h]
@@ -53,36 +56,34 @@ function select(h) {
   total=sum(quota)
   budget=spec.phut*60000/total
   rubric=rules.danh_gia
-  storage='xt:thi:2025:v1:'+h
-  history=[]
-  try {
-    const past=JSON.parse(localStorage.getItem(storage)||'[]')
-    if(Array.isArray(past))history=past.filter(a=>a && Array.isArray(a.rows)&&a.rows.every(r=>r&&Number.isInteger(r.id)&&Number.isFinite(r.ms))).slice(-rubric.lich_su)
-  }catch{stored=false}
   setup()
 }
 function setup(){
+  resetAttempt()
   mode='setup'
   const quick=quota.map((count,i)=>count?btn('group-'+i,label(i)+' · '+groups[i].length):'').join('')
-  const n=historyIds('wrong').length, t=historyIds('slow').length
   const old=new Date(Date.now()+7*3600000).toISOString().slice(0,10)>='2027-03-01'
   show(`<div class="thi-head">${btn('home','‹ Chọn hạng khác')}<b>Hạng ${hang}</b></div>
   <div class="thi-cols"><div class="thi-box">
   <h1>Thi thử hạng ${hang}</h1>
   <p class="thi-lead">${total} câu · ${spec.phut} phút · Đạt từ ${spec.dat}/${total}</p>
-  <p>Mỗi lần thi, máy chọn một đề mới từ ${sum(groups.map(g=>g.length))} câu. Sai hoặc bỏ trống câu điểm liệt sẽ không đạt.</p>
+  <label class="thi-ten" for="ten-thi">Tên của bạn <span>(không bắt buộc)</span></label>
+  <input id="ten-thi" type="text" autocomplete="off" spellcheck="false" maxlength="50" placeholder="Nhập tên gọi" aria-describedby="thi-rieng">
+  ${btn('start','Bắt đầu làm bài','btn thi-start')}
+  <p class="small" id="thi-rieng">Đồng hồ chạy khi bạn bấm bắt đầu. Hết giờ, bài tự nộp. Tên và bài làm chỉ dùng trong lượt này, không lưu hay gửi đi.</p>
+  <p>Đề được chọn ngẫu nhiên từ ${sum(groups.map(g=>g.length))} câu. Sai hoặc bỏ trống câu điểm liệt sẽ không đạt.</p>
   ${old?'<p>Đang dùng cấu trúc luyện tập đến 28/02/2027. Chưa cập nhật đề mới.</p>':''}
   <div class="thi-parts">${quota.map((n,i)=>n?`<span>${label(i)} <b>${n}</b></span>`:'').join('')}</div>
-  ${btn('start','Bắt đầu thi','btn')}
-  <p class="small">Khi hết giờ, bài được chấm tự động. Kết quả chỉ lưu trên trình duyệt này.</p>
-  </div><div class="thi-box"><h2>Ôn theo nhóm</h2><p>Ôn tối đa 10 câu mỗi lượt, không giới hạn thời gian.</p><div class="thi-groups">${quick}
-  ${n?btn('wrong','Câu từng sai · '+n):''}${t?btn('slow','Câu làm chậm · '+t):''}</div>
-  ${history.length?'<p class="small">Đã lưu '+history.length+' đề gần nhất của hạng '+hang+'</p>'+btn('clear','Xóa lịch sử hạng '+hang):''}
+  </div><div class="thi-box"><h2>Ôn theo nhóm</h2><p>Ôn tối đa 10 câu mỗi lượt, không giới hạn thời gian.</p><div class="thi-groups">${quick}</div>
   </div></div>${note}`)
 }
 function begin(list=null) {
+  const input=$('#ten-thi')
+  if(input)nameForResult=input.value.trim()
+  report=result=stats=null
+  picks={}
   practice=!!list
-  ids=list||draw(groups,quota,previous[hang]||history.at(-1)?.rows.map(r=>r.id)||[])
+  ids=list||draw(groups,quota,previous[hang]||[])
   if(!practice)previous[hang]=ids
   choices={};spent=Object.fromEntries(ids.map(id=>[id,0]))
   at=0;mode='play';review=false
@@ -109,7 +110,9 @@ function tick(){
 }
 function answer(a) {
   if(!loaded||mode!=='play'||a>bank.count[ids[at]])return
-  choices[ids[at]]=a
+  const id=ids[at]
+  picks[id]=pick(picks[id],a)
+  choices[id]=a
   paint()
 }
 function paint(){
@@ -166,55 +169,77 @@ function finish(timeout=false) {
   const rows=ids.map((id,i)=>({
     id, number:i+1, group:groups.findIndex(g=>g.includes(id)),
     status:!choices[id]?'blank':choices[id]===bank.key[id]?'correct':'wrong',
-    answer:choices[id]||0, ms:spent[id]
+    first:picks[id]?.first||0,answer:choices[id]||0,changes:picks[id]?.changes||0,
+    change:picks[id]?changeType(picks[id],bank.key[id]):'',ms:spent[id]
   }))
-  report={schema:1, rubric:rubric.phien_ban, licenseCategory:hang, practice, timeout,
+  report={schema:2, rubric:rubric.phien_ban, licenseCategory:hang, practice, timeout,
     duration:Math.min(deadline,Date.now())-startTime, score:result.score,
     passed:practice?null:result.passed,failedCritical:result.failed,rows}
-  if(!practice) {
-    history.push(report)
-    history=history.slice(-rubric.lich_su)
-    try { localStorage.setItem(storage,JSON.stringify(history));stored=true }catch{ stored=false }
-  }
-  stats=feedback(rows,history,budget,rubric)
-  // Điểm nối nội bộ cho lớp học sau này. Không đăng ký dịch vụ nhận hoặc gửi mạng.
-  room.dispatchEvent(new CustomEvent('xuanthuy:ketqua',{detail:JSON.parse(JSON.stringify({report,stats}))}))
+  // Điểm nối với khung nhận xét theo lớp. Tên không nằm trong dữ liệu chấm.
+  stats=feedback(rows,budget,rubric)
   results()
 }
+const tips=[
+  'Đọc kỹ điều kiện trong câu hỏi rồi đối chiếu từng phương án.',
+  'Ôn lại các tình huống mất an toàn nghiêm trọng.',
+  'Xem lại cách ứng xử trong từng tình huống.',
+  'Tách từng thao tác lái xe và ôn theo thứ tự.',
+  'Đối chiếu tên từng bộ phận với công dụng của nó.',
+  'Đặt các biển dễ nhầm cạnh nhau, so hình dáng và ký hiệu bên trong.',
+  'Xác định hướng đi của từng xe rồi tự giải thích thứ tự xe qua giao nhau.'
+]
+function remarks(questions,blank,wrong){
+  const parts=[]
+  for(const r of stats.critical){
+    parts.push(`<p class="thi-crit"><b>Câu ${r.number} là câu điểm liệt.</b> Bạn ${r.answer?'chọn '+r.answer:'bỏ trống'}. Đáp án đúng là ${bank.key[r.id]}. Hãy xem lại câu này trước.</p>`)
+  }
+  if(!result.missed.length)parts.push('<p><b>Chúc mừng bạn!</b> Bạn đã trả lời đúng toàn bộ '+questions.length+' câu.</p>')
+  else if(blank===questions.length)parts.push('<p>Bạn chưa chọn đáp án nào. Hãy bắt đầu một lượt mới khi sẵn sàng.</p>')
+  else {
+    if(blank)parts.push('<p>Bạn còn '+blank+' câu trống. Hãy dùng bảng số câu để quay lại các ô chưa chọn trước khi nộp.</p>')
+    if(!wrong)parts.push('<p>Bạn trả lời đúng tất cả những câu đã chọn.</p>')
+    else if(!stats.weak.length&&!stats.critical.length)parts.push('<p>Hãy xem lại '+wrong+' câu sai và thử tự giải thích vì sao đáp án đúng phù hợp hơn.</p>')
+    for(const g of stats.weak)parts.push(`<p><b>Nên ôn thêm ${label(g.group).toLowerCase()}</b> · Đúng ${g.correct}/${g.answered} câu đã trả lời. ${tips[g.group]}</p>`)
+  }
+  if(stats.hesitant)parts.push('<p>Bạn hay phân vân, chỉ đổi khi thấy rõ mình đọc nhầm.</p>')
+  if(stats.lost)parts.push('<p>Bạn đổi từ đúng sang sai ở '+stats.lost+' câu.</p>')
+  if(stats.fixed)parts.push('<p>Bạn đã sửa đúng '+stats.fixed+' câu khi xem lại.</p>')
+  if(stats.slow.length){
+    const r=stats.slow[0]
+    parts.push(`<p><b>Thời gian làm bài</b> · ${stats.slow.length} câu vượt mốc tham khảo. ${stats.slowGroups.map(g=>label(g.group)+' ('+g.slow+' câu)').join(', ')}. Bạn dành nhiều thời gian nhất cho câu ${r.number} (${label(r.group).toLowerCase()}, ${seconds(r.ms)} giây).</p>`)
+  }
+  return parts.join('')
+}
+const seconds=ms=>(ms/1000).toFixed(1).replace('.',',')
+const changes={lost:'Đúng → sai',fixed:'Sai → đúng',other:'Sai → sai khác',back:'Về lựa chọn đầu'}
 function results(){
   mode='result'
   const questions=report.rows
   const blank=questions.filter(r=>r.status==='blank').length
   const wrong=result.missed.length-blank
-  const explain=result.failed?'Sai hoặc bỏ trống câu điểm liệt.':''
   const words={correct:'Đúng',wrong:'Sai',blank:'Bỏ trống'}
-  const trouble=stats.weak.map(g=>label(g.group)+' ('+g.correct+'/'+(g.total-g.blank)+' câu đã chọn đúng)')
-  const rec=blank===questions.length?'Chưa có câu trả lời để nhận xét. Hãy làm lại đề khi bạn sẵn sàng.':trouble.length?'Nên ôn thêm '+trouble.join(', ')+'.':result.missed.length?'Xem lại những câu chưa đúng trước khi sang đề mới.':'Bạn đã trả lời đúng tất cả các câu trong lượt này.'
-  const repeat=(a,key)=>a.slice(0,6).map(f=>'mã '+f.id+' ('+f[key]+'/'+f.total+' lần)').join(', ')
-  const average=budget*rubric.he_so_cham/1000
+  const limit=budget*rubric.he_so_cham
   show(`<div class="thi-head">${btn('home','‹ Đổi hạng')}<strong>Hạng ${hang} · ${fmt(Math.floor(report.duration/1000))}</strong></div>
-  <div class="thi-box">
+  <div class="thi-box thi-kq">
   <h1>${practice?'Kết quả ôn tập':result.passed?'Đạt':'Chưa đạt'} · ${result.score}/${ids.length}</h1>
-  <p>${report.timeout?'Hết giờ, bài đã được chấm. ':''}${result.score} đúng · ${wrong} sai · ${blank} bỏ trống. ${!practice?explain:''}</p>
-  ${row(btn('start','Thi đề khác','btn'),result.missed.length?btn('retry','Làm lại '+result.missed.length+' câu chưa đúng'):'',btn('view','Xem đáp án'),btn('setup','Ôn theo nhóm'))}
+  ${report.timeout?'<p>Hết giờ, bài đã được chấm.</p>':''}
+  <div class="thi-score"><span><b>${result.score}</b>Đúng</span><span><b>${wrong}</b>Sai</span><span><b>${blank}</b>Bỏ trống</span></div>
+  <h2>Nhận xét <bdi id="thi-ten-kq"></bdi></h2>
+  ${remarks(questions,blank,wrong)}
+  <table aria-label="Tổng quan từng phần"><thead><tr><th>Phần</th><th>Đúng</th><th>Sai</th><th>Trống</th><th>Chậm</th></tr></thead><tbody>
+  ${stats.groups.map(g=>`<tr><td><b>${label(g.group)}</b><small>${!g.enough?'Chưa đủ bài để nhận xét':g.weak?'Nên ôn thêm':g.correct===g.answered?'Đúng hết các câu đã chọn':'Làm khá tốt'}</small></td><td>${g.correct}</td><td>${g.wrong}</td><td>${g.blank}</td><td>${g.slow}</td></tr>`).join('')}
+  </tbody></table>
+  <details><summary>Cách đọc bảng nhận xét</summary><p>Chỉ xét lượt này. Mỗi phần cần ít nhất ${rubric.so_cau_toi_thieu} câu đã trả lời. Nếu đúng dưới ${Math.round(100*rubric.ti_le_dung)}% số câu đã trả lời, bạn nên ôn thêm phần đó. Câu trống không dùng để đánh giá phần yếu.</p><p>Chậm là khi xem một câu quá ${seconds(limit)} giây, tính theo thời gian đề chia đều cho số câu. Thời gian và số lần đổi đáp án không làm thay đổi điểm.</p></details>
+  ${row(btn('start','Thi đề khác','btn'),result.missed.length?btn('retry','Làm lại '+result.missed.length+' câu chưa đúng'):'',btn('view','Xem đáp án'),btn('setup','Ôn theo nhóm'),
+  ...stats.weak.map(g=>btn('group-'+g.group,'Ôn '+label(g.group).toLowerCase())),stats.slow.length?btn('slow-now','Luyện lại câu chậm'):'')}
   </div>
-  <div class="thi-box">
-  <h2>Gợi ý ôn tập</h2>
-  <p>${rec}</p>
-  ${stats.slow.length?'<p>Câu cần nhiều thời gian hơn mức tham khảo ('+average.toFixed(1).replace('.',',')+' giây/câu) · '+stats.slow.map(r=>'câu '+r.number+' ('+Math.round(r.ms/1000)+' giây)').join(', ')+'.</p>':''}
-  ${stats.repeatWrong.length?'<p>Hay sai trong '+history.length+' đề gần nhất trên máy này · '+repeat(stats.repeatWrong,'wrong')+'</p>':''}
-  ${stats.repeatSlow.length?'<p>Thường làm chậm · '+repeat(stats.repeatSlow,'slow')+'</p>':''}
-  ${row(...stats.weak.map(g=>btn('group-'+g.group,'Ôn '+label(g.group).toLowerCase())),stats.slow.length?btn('slow-now','Luyện lại câu chậm'):'')}
-  <p class="small">Mốc tham khảo dựa trên thời gian đề chia đều cho số câu. Nhóm có từ ${rubric.so_cau_toi_thieu} câu đã trả lời và đúng dưới ${Math.round(100*rubric.ti_le_dung)}% được gợi ý ôn thêm. Tốc độ không làm thay đổi điểm thi.</p>
-  <table><thead><tr><th>Nhóm</th><th>Đúng</th><th>Sai</th><th>Trống</th><th>Chậm</th></tr></thead><tbody>
-  ${stats.groups.map(g=>`<tr><td>${label(g.group)}</td><td>${g.correct}/${g.total}</td><td>${g.wrong}</td><td>${g.blank}</td><td>${g.slow}</td></tr>`).join('')}
+  ${$('#lop-gplx').innerHTML}
+  <div class="thi-box thi-ct"><h2>Chi tiết từng câu</h2><p class="small">Bấm số câu để xem hình. Cột chọn ghi đáp án đầu → cuối nếu bạn đổi ý. Thời gian được cộng dồn khi quay lại.</p>
+  <table><thead><tr><th>Câu</th><th>Chọn</th><th>Đúng</th><th>Giây</th><th>Kết quả</th></tr></thead><tbody>
+  ${questions.map(r=>`<tr><td><button data-index="${r.number-1}" aria-label="Xem câu ${r.number}">${r.number}</button></td><td>${r.changes?r.first+' → '+r.answer+'<small>Đổi '+r.changes+' lần</small>':r.answer||'–'}</td><td>${bank.key[r.id]}</td><td>${seconds(r.ms)}${r.ms>limit?'<small>Chậm</small>':''}</td><td>${words[r.status]}${r.group===1?' · Điểm liệt':''}${r.change?'<small>'+changes[r.change]+'</small>':''}</td></tr>`).join('')}
   </tbody></table></div>
-  <div class="thi-box"><h2>Chi tiết từng câu</h2><p class="small">Bấm số câu để xem lại hình và đáp án. Thời gian cộng dồn khi quay lại.</p>
-  <table><thead><tr><th>Câu</th><th>Chọn</th><th>Đúng</th><th>Thời gian</th><th>Kết quả</th></tr></thead><tbody>
-  ${questions.map(r=>`<tr><td><button data-index="${r.number-1}">${r.number}</button></td><td>${r.answer||'–'}</td><td>${bank.key[r.id]}</td><td>${(r.ms/1000).toFixed(1).replace('.',',')} s</td><td>${words[r.status]}${r.group===1?' · Điểm liệt':''}</td></tr>`).join('')}
-  </tbody></table></div>
-  ${stored?'':'<p>Trình duyệt chưa cho lưu lịch sử. Bạn vẫn xem được bài này.</p>'}
   <div class="row">${$(spec.bo==='all'?'#dk-oto':'#dk-xm').innerHTML}</div>${note}`)
+  if(nameForResult)$('#thi-ten-kq').textContent='cho '+nameForResult
 }
 function jump(index){
   if(index<0||index>=ids.length)return
@@ -241,11 +266,8 @@ function act(cmd) {
     zoom.querySelector('img').src=img(ids[at])
     zoom.showModal()
     zoom.querySelector('div').scrollLeft=0
-  } else if(cmd==='clear')confirmAction('Xóa lịch sử hạng '+hang+'?','Các đề đã làm trên trình duyệt này sẽ bị xóa.','Xóa lịch sử',()=>{
-    try{localStorage.removeItem(storage)}catch{}
-    delete previous[hang];history=[];setup()
-  })
-  else if(cmd==='leave')confirmAction('Thoát bài này?','Bài đang làm sẽ không được ghi vào lịch sử.','Thoát bài',()=>{clearInterval(timer);setup()})
+  }
+  else if(cmd==='leave')confirmAction('Thoát bài này?','Nếu thoát, bạn sẽ mất bài đang làm.','Thoát bài',()=>{clearInterval(timer);setup()})
   else if(cmd==='submit'){
     const left=ids.length-Object.keys(choices).length
     confirmAction('Nộp bài ngay?',left?'Bạn còn '+left+' câu chưa trả lời. Các câu này không được tính điểm.':'Bạn đã trả lời tất cả các câu.','Nộp bài',()=>finish())
@@ -253,7 +275,7 @@ function act(cmd) {
   else if(cmd.startsWith('group-')) {
     const pool=groups[Number(cmd.slice(6))]
     begin(take(pool,Math.min(10,pool.length)))
-  } else if(cmd==='wrong'||cmd==='slow')begin(historyIds(cmd).slice(0,10))
+  }
 }
 function expired(){
   if(mode==='play'&&Date.now()>=deadline){finish(true);return true}
@@ -271,6 +293,11 @@ $('.onthi').addEventListener('click',e=>{
   else if(d.act)act(d.act)
 })
 document.addEventListener('keydown',e=>{
+  if(mode==='setup' && e.target.id==='ten-thi' && e.key==='Enter' && !e.isComposing){
+    e.preventDefault()
+    begin()
+    return
+  }
   if(!['play','review'].includes(mode)||e.ctrlKey||e.altKey||e.metaKey||zoom.open||ask.open||expired())return
   if(/^[1-4]$/.test(e.key))answer(+e.key)
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -279,6 +306,10 @@ document.addEventListener('keydown',e=>{
   }
 })
 document.addEventListener('visibilitychange',()=>{tick();wasHidden=document.hidden})
-window.addEventListener('pageshow',tick)
+window.addEventListener('pagehide',()=>{
+  previous={}
+  if(mode)home()
+})
+window.addEventListener('pageshow',()=>{wasHidden=document.hidden;tick()})
 menu.querySelectorAll('[data-hang]').forEach(el=>el.disabled=false)
 $('#tai-de').hidden=true

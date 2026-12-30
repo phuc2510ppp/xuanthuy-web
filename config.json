@@ -180,12 +180,11 @@
       "ghi_chu": "Phải kiểm tra lại bộ câu hỏi và phân bổ theo nhóm trước khi kích hoạt."
     },
     "danh_gia": {
-      "phien_ban": "tham-khao-1",
+      "phien_ban": "tham-khao-2",
       "ti_le_dung": 0.8,
-      "so_cau_toi_thieu": 3,
+      "so_cau_toi_thieu": 5,
       "he_so_cham": 1,
-      "so_lan_lap": 2,
-      "lich_su": 10
+      "so_cau_doi_sai": 2
     }
   },
   "dien_thoai": "0986 106 999",

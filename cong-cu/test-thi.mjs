@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {draw,grade,pools,feedback} from '../src/thi/de.mjs'
+import {draw,grade,pools,feedback,pick,changeType} from '../src/thi/de.mjs'
 const bank=JSON.parse(readFileSync('src/thi/cau-hoi.json'))
 const rules=JSON.parse(readFileSync('config.json')).thi_thu
 const check={m:[8,1,1,1,0,8,6],B:[8,1,1,1,1,9,9],C1:[10,1,1,2,1,10,10],C:[10,1,1,2,1,14,11],D:[10,1,1,2,1,16,14]}
@@ -40,9 +40,26 @@ for(const [name,spec] of Object.entries(rules.hang)){
  }
  assert.equal(seen.size,all.length)
 }
-const rows=[1,2,3].map(id=>({id,group:5,status:id===2?'wrong':'correct',ms:id===1?50001:6000}))
-const f=feedback(rows,[{rows},{rows}],45000,rules.danh_gia)
-assert.equal(f.weak[0].group,5)
-assert.equal(f.repeatWrong[0].id,2)
-assert.equal(f.repeatSlow[0].id,1)
-console.log('OK',tries,'random exams, 600 cards, 15 categories, thresholds, fatal and feedback')
+const rubric=rules.danh_gia
+function sample(answers,ms=10000,group=5){
+ const p=answers.reduce(pick,null)
+ return {group,ms,status:!p?'blank':p.answer===1?'correct':'wrong',change:p?changeType(p,1):''}
+}
+assert.deepEqual([1,1,2,2,1].reduce(pick,null),{first:1,answer:1,changes:2})
+assert.deepEqual([[1],[1,2],[2,1],[2,3],[2,1,2]].map(a=>sample(a).change),['','lost','fixed','other','back'])
+const good=sample([1]),bad=sample([1,2]),blank=sample([])
+const rate=rows=>feedback(rows,45000,rubric)
+const few=rate([bad,bad,bad,bad,blank,blank])
+assert(!few.groups[0].enough&&!few.weak.length)
+const ok=rate([good,good,good,good,bad,blank])
+assert(ok.groups[0].enough&&!ok.weak.length&&!ok.hesitant)
+const review=rate([bad,bad,good,sample([2,1],45001),sample([1],45000),sample([],90000,1)])
+assert.equal(review.weak[0].group,5)
+assert.equal(review.slow.length,2)
+assert.equal(review.critical[0].status,'blank')
+assert.equal(review.fixed,1)
+assert.equal(review.lost,2)
+assert(review.hesitant)
+assert.equal(rate([sample([2],1000,1)]).critical.length,1)
+assert.deepEqual(rate([good,good,good,good,good]).weak,[])
+console.log('OK',tries,'random exams, 600 cards, 15 categories, thresholds, fatal, changes and feedback')
