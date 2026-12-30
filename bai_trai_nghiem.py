@@ -5,6 +5,26 @@ QC=('Chính phủ: QCVN 15:2026/BCA về trung tâm sát hạch lái xe','https:
 TAM=('Báo Lào Cai: vì sao càng thi lái xe càng run','https://baolaocai.vn/thi-bang-lai-xe-truot-18-lan-vi-sao-cang-thi-cang-run-post910511.html')
 MH=' (hình minh họa)'
 TN=[
+dict(url='tuan-dau-tu-lai-o-to',muc='Học ô tô',k='oto',ngay='2026-12-30',ten='Tuần đầu tự lái ô tô sau khi có bằng nên đi đâu?',
+ tom='Một lịch tập lái bảy ngày, từ đường quen đến chỗ đỗ xe. Cách xử lý khi lỡ lối rẽ hoặc có xe sau bấm còi.',
+ lead='Chuyến đầu tiên nên là một vòng ngắn trên đường bạn đã quen, có chỗ đỗ hợp lệ ở cả hai đầu. Chọn lúc trời sáng, đường ít xe và không có cuộc hẹn sát giờ. Bạn có thể lặp lại cùng tuyến vài lần trước khi đi xa hơn.',
+ than=viet('''## Trước khi ra khỏi chỗ đỗ
+ Chỉ tự lái khi đã có giấy phép còn hiệu lực phù hợp với chiếc xe. Nếu trước đây bạn chỉ học trên xe của trường, hãy dành vài phút làm quen với xe nhà khi xe đang đỗ an toàn. Chỉnh ghế, gương, cài dây an toàn và tìm trước nút đèn, gạt mưa, phanh đỗ.
+ Hãy đặt lộ trình trước khi đi. Chọn sẵn một điểm dừng hợp lệ để nghỉ nếu thấy căng thẳng. Khi có người đi cùng, thống nhất để họ nhắc đường sớm và từng việc một.
+ ## Lịch gợi ý cho bảy ngày
+ Đây là gợi ý để bạn lựa chọn theo mức độ tự tin. Bạn có thể dành cả tuần cho hai buổi đầu nếu cần.
+ - <b>Ngày 1 và 2.</b> Đi một vòng quen rồi về. Giữ làn, nhìn xa và để khoảng cách an toàn với xe trước. Sau khi đỗ, nhớ lại chỗ nào bạn đã phải phanh vội.
+ - <b>Ngày 3 và 4.</b> Chọn đường có một giao lộ quen. Đọc biển và chọn làn từ sớm. Nhìn gương và kiểm tra điểm mù trước khi chuyển làn ở nơi cho phép.
+ - <b>Ngày 5.</b> Tới bãi đỗ được phép sử dụng, chọn ô rộng và tập đưa xe vào rồi ra. Nếu mất dấu người đi bộ hoặc vật cản, hãy dừng để kiểm tra.
+ - <b>Ngày 6.</b> Thử một phần đường từ nhà tới nơi làm việc ngoài giờ cao điểm. Tìm trước cổng vào và chỗ quay về.
+ - <b>Ngày 7.</b> Đi lại tuyến dễ nhất, tự nhận xét một điều đã làm tốt và một điều muốn nhờ giáo viên hướng dẫn thêm.
+ ## Lỡ lối rẽ hoặc bị xe sau giục thì sao?
+ Nếu đã qua lối rẽ, cứ đi tiếp đúng làn tới vị trí có thể đổi hướng hợp lệ. Đừng phanh gấp hay cắt ngang làn để kịp rẽ. Khi xe sau bấm còi, hãy kiểm tra tình hình xung quanh và chỉ thay đổi hướng khi an toàn.
+ ## Khi nào nên hoãn chuyến đi?
+ Nếu buồn ngủ, mất tập trung hoặc mưa khiến bạn khó nhìn rõ, hãy hoãn chuyến. Nếu đã đi, tìm nơi an toàn được phép dừng để nghỉ. Bạn có thể xem lại <a href="{r}thi-duong-truong-hang-b/">các tình huống đã tập trên đường</a> trước buổi sau.'''),
+ noi='Nếu vẫn ngại một thao tác cụ thể như ghép xe hoặc chuyển làn, bạn có thể hỏi Xuân Thủy cách ôn lại với giáo viên.',
+ nguon=[('Luật Trật tự, an toàn giao thông đường bộ, quy tắc giao thông và điều kiện của người lái xe','https://xaydungchinhsach.chinhphu.vn/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-119240909105718285.htm')]),
+
 dict(url='bang-lai-sai-ten-ngay-sinh',muc='Đổi bằng',k='doi',ngay='2026-12-30',ten='Bằng lái sai tên hoặc ngày sinh thì sửa ở đâu?',
  tom='Cách đối chiếu thông tin, chuẩn bị giấy tờ và chọn nơi nộp hồ sơ đổi bằng khi thông tin trên bằng khác căn cước.',
  lead='Nếu bằng lái do Việt Nam cấp ghi sai họ tên, tên đệm hoặc ngày sinh so với căn cước, bạn làm thủ tục đổi giấy phép lái xe. Bạn có thể nộp trực tuyến trên Cổng Dịch vụ công quốc gia hoặc ứng dụng VNeID.',
@@ -351,7 +371,7 @@ dict(url='kinh-nghiem-hoc-thi-bang-lai-o-to',muc='Trải nghiệm học',k='oto'
  '''## Có nên thuê thêm giờ tập trước khi thi không?
  Nên, nếu bạn vẫn mất điểm ở cùng một bài. Thuê đúng sân và đúng loại xe sẽ thi thì đáng tiền. Đã đi trọn vòng ổn định thì không cần.
  ## Lấy bằng rồi có dám lái ngay không?
- Nhiều người có bằng mà để đó, vài tháng sau lại sợ. Nên lái ngay trong tuần đầu, đường quen, giờ vắng, có người biết lái ngồi cạnh.'''),
+ Khi đã có bằng phù hợp, bạn có thể bắt đầu từ đường quen, giờ vắng. Xem <a href="{r}tuan-dau-tu-lai-o-to/">lịch gợi ý cho tuần đầu tự lái ô tô</a>.'''),
  noi='Học phí hạng B là {B}, đã gồm chạy DAT, nộp trước 50%. Bạn nhắn Zalo giờ rảnh để xếp thử lịch học.',nguon=[('Thư viện Pháp luật: điểm đỗ thực hành hạng B','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-b-bao-nhieu-diem-dau-thuc-hanh-138098174.html'),TT108]),
 dict(url='nguoi-lon-tuoi-hoc-lai-xe',muc='Trải nghiệm học',k='chung',ngay=N,ten='Trên 50 tuổi, lâu không đi học có thi bằng lái được không?',
  tom='Tuổi tối đa, mắt kém, ngại máy tính, học chậm: từng nỗi lo và cách xử lý.',
