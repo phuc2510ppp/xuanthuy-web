@@ -48,7 +48,7 @@ async function kiemTraOnThi(browser){
  page.on('pageerror',e=>errs.push(e.message))
  page.setDefaultTimeout(20000)
  await page.route('**/*',r=>r.request().method()==='GET'&&new URL(r.request().url()).origin===homeURL?r.continue():r.abort())
- const url=homeURL+'/thi-thu-a1/?test=xtA7v1'+w
+ const url=homeURL+'/thi-thu-a1/?test=xtA8v1'+w
  await page.goto(homeURL+'/?xtmenu31='+w)
  if(await page.locator('#mo-menu').isVisible())await page.locator('#mo-menu').click()
  const a=page.locator('#muc a').nth(1)
@@ -70,6 +70,15 @@ async function kiemTraOnThi(browser){
  await page.waitForSelector('[data-hang]:enabled')
  assert.equal(await page.locator('[data-hang]').count(),15)
  await screen('chon')
+ assert(await page.evaluate(async()=>{
+   const menu=document.querySelector('.menu')
+   if(!getComputedStyle(menu).backgroundImage.includes('anh/chan-troi-menu.webp'))return false
+   const pic=new Image()
+   pic.src='/anh/chan-troi-menu.webp'
+   await pic.decode()
+   return pic.naturalWidth>1200&&[...menu.querySelectorAll('.dk2 a')].every(a=>a.getBoundingClientRect().right<=innerWidth && a.scrollWidth<=a.clientWidth+2)
+ }))
+ console.log('MENU_OK',w)
  assert(await page.locator('[data-hang]').evaluateAll(bs=>bs.every(b=>{let r=b.getBoundingClientRect();return r.right<=innerWidth})))
  if(w===360)assert(await page.evaluate(()=>document.querySelector('.luoi-hang').getBoundingClientRect().right<=document.querySelector('.bar').getBoundingClientRect().left))
  await click('[data-hang=A1]')
