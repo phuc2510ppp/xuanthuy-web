@@ -4,9 +4,9 @@ Ai làm tiếp (Codex, Claude hay người khác) đọc `AGENTS.md` trước, r
 
 ## Chủ web tự làm
 ### Google Search Console
-- [ ] Bấm **Xác minh** cho `https://xuanthuygplx.vn/`. Tệp `googlea475a8e7fbf15ab2.html` đã có trên web, không được xóa.
-- [ ] Trong trang `xuanthuygplx.vn`: Sơ đồ trang web > gõ `sitemap.xml` > Gửi.
-- [ ] Trong trang cũ `xuanthuy-gplx.web.app`: Cài đặt > Thay đổi địa chỉ > chọn `xuanthuygplx.vn` > Xác thực và di chuyển.
+- [x] Bấm **Xác minh** cho `https://xuanthuygplx.vn/`. Tệp `googlea475a8e7fbf15ab2.html` đã có trên web, không được xóa.
+- [ ] Đã gửi `sitemap.xml` ngày 30/12/2026, Google báo "Không thể tìm nạp". Xem lại sau 1–2 ngày; vẫn lỗi thì gửi thêm `so-do-trang.xml`. Không bấm "Hủy quá trình di chuyển".
+- [x] Trong trang cũ `xuanthuy-gplx.web.app`: Cài đặt > Thay đổi địa chỉ > chọn `xuanthuygplx.vn` > Xác thực và di chuyển.
 
 ### Kiểm tra
 - [ ] Bấm thử hai link nhóm Zalo (xe máy, ô tô) xem đúng nhóm chưa. Sai thì sửa `nhomxemay`, `nhomoto` trong `config.json`.
