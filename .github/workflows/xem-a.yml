@@ -1,4 +1,4 @@
-name: Mo cac lien ket ngoai cua web
+name: Xem trang da dang tren may tinh va dien thoai
 on:
   push:
     branches: ['kiem-tra/phan-a-3012']
@@ -12,13 +12,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: e580bf7ba943534a6420254ff036b23c65149991
-          persist-credentials: false
-          path: web
       - run: |
-          cd web
-          pip install -q pillow
-          python3 build.py
-          python3 ../kiem-tra/links.py
+          cd kiem-tra
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          node xem.cjs
+          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congbao.chinhphu.vn/van-ban/thong-tu-so-12-2025-tt-bca-44366.htm'
+          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-27-vbhn-bxd-469765.htm'
+          curl -fsSL -o /dev/null --max-time 30 --retry 1 'https://congan.cantho.gov.vn/tuyen-truyen-pho-bien-giao-duc-phap-luat/nhung-diem-moi-trong-cong-tac-sat-hach-cap-giay-phep-lai-xe-va-phuc-hoi-diem-giay-phep-lai-xe-tu-ngay-01-7-2026-8776.html'
