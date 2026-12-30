@@ -39,6 +39,7 @@ git add -A && git commit -m "Nói rõ đã sửa gì" && git push
 | Phiếu đăng ký chạy thế nào, hỏi nhanh, ô soạn tin Zalo | `src/app.js` |
 | Ảnh | `src/anh` |
 | Chuyển hướng, hai chỗ chứa web | `firebase.json` |
+| **Việc đang dở, cần làm tiếp** | `VIEC-CAN-LAM.md` |
 | Bài còn phải viết, việc hằng tháng | `DANH-SACH-BAI.md` |
 
 Trong nội dung có các chỗ thay tự động, giữ nguyên dấu ngoặc: `{r}` là đường về thư mục gốc, `{A1} {A} {B} {C1}` là học phí, `{zalo} {tel}` là liên hệ, `{nophoso} {formoto} {tapxe} {hoconline} {nhaphoc} {webcu} {nhomxemay} {nhomoto}` là link trong `config.json`. Học phí luôn lấy từ `config.json`, không gõ tay vào bài.
