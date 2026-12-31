@@ -68,6 +68,32 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 - [x] Kiểm tra bộ đề, thời gian, đổi đáp án, tải lại và mất mạng giữa bài.
 - [ ] Rà lại cấu trúc mới trước 01/03/2027 theo A4, chưa tự bật.
 
+### A5. Thi thử cá nhân hóa: phần còn thiếu, làm nối vào A4
+Chủ web yêu cầu ngày 31/12/2026: mỗi lần làm xong một đề, học viên thấy mình yếu phần nào, nên học gì tiếp, rồi được mời vào lớp online. Làm trên bộ câu hỏi và trang của A4, không làm bản thứ hai.
+
+**Codex báo đã làm trên máy riêng** (theo ảnh chủ web gửi 0h25 ngày 31/12/2026, chưa có trên GitHub nên chưa ai dò lại). Không làm lại các phần này, đẩy lên nhánh riêng rồi đánh dấu ở A4:
+- Đối chiếu đủ 600 đáp án với tài liệu Cục CSGT. Khi đẩy lên, ghi rõ cách đã dò 5 câu mà bản kiểm tra trên GitHub chưa đọc ra: 93, 174, 263, 283, 509.
+- Ra đề đúng số câu từng nhóm cho 15 hạng, không trùng câu, sai câu điểm liệt là trượt.
+- Làm bài, quay lại câu cũ, hết giờ, xem đáp án, làm lại câu sai, trên màn hình 320 đến 1.280.
+- Nhận xét tách khỏi điểm đỗ, trượt: nhóm hay sai, câu làm chậm, gợi ý ôn lại, dựa trên bài vừa làm và lịch sử trên máy. Câu bỏ trống không tính là yếu. Mốc nhanh chậm là mốc tham khảo, chỉnh được.
+- Để sẵn chỗ nối với khung đánh giá của lớp, chưa gửi dữ liệu đi đâu.
+
+**Còn phải làm:**
+- [ ] **1. Đổi đáp án.** Với từng câu, ghi đáp án chọn đầu tiên, đáp án cuối và số lần đổi. Trang kết quả nói rõ câu nào đổi đúng thành sai, sai thành đúng, sai thành sai khác. Đổi đúng thành sai từ 2 câu trong một đề thì nhắc: "Bạn hay phân vân, chỉ đổi khi thấy rõ mình đọc nhầm."
+- [ ] **2. Rà lại nhận xét đang có.** Cần đủ bài mới kết luận: chưa làm đủ 5 câu của một phần thì nói "chưa đủ bài để nhận xét", vì phần văn hóa và kỹ thuật của đề A1 mỗi đề chỉ có 1 câu. Sai câu điểm liệt luôn nhắc đầu tiên. Câu chữ nhẹ nhàng, không đoán tỉ lệ đỗ, không hứa đỗ.
+- [ ] **3. Mời vào lớp online.** Đặt ngay dưới nhận xét và nói đúng phần đang yếu, ví dụ: "Bạn hay nhầm sa hình. Lớp lý thuyết online của Xuân Thủy học 20h tối thứ Ba, mời bạn vào học cùng." Hạng ô tô thì là 20h tối thứ Tư. Nút chính mở `hoconline`, nút phụ vào `nhomxemay` hoặc `nhomoto` trong `config.json`. Không che kết quả, không bắt bấm mới được xem điểm.
+- [ ] **4. Cách lưu và quyền riêng tư (CHỜ CHỦ WEB CHỐT, chưa chốt thì chưa làm việc 5).** Dòng "Kết quả chỉ lưu trên máy khách" ở A4 không khớp với việc 5. Đề xuất: không hỏi tên, số điện thoại, không đăng nhập; lần đầu hỏi "Gửi kết quả ẩn danh để trung tâm soạn bài sát hơn?" với hai nút Đồng ý và Chỉ lưu trên máy tôi. Chọn nút nào cũng làm bài và xem nhận xét như nhau. Sửa trang Quyền riêng tư cùng lần đăng, nhất là câu "Trung tâm không theo dõi từng người".
+- [ ] **5. Gửi kết quả về kho và chấm lại.** Chấm trên máy học viên trước để có kết quả liền, rồi mới gửi. Gửi lỗi thì học viên vẫn xem bình thường.
+  - Kho là bảng tính Google riêng và Apps Script riêng, tách khỏi phiếu đăng ký để bên này lỗi không làm hỏng bên kia. Link đặt trong `config.json`, tên `nhan_ket_qua`. Chủ web tạo bảng và bấm Triển khai, máy không tự làm.
+  - Mỗi bài một dòng: lúc nộp, mã bài, mã máy ngẫu nhiên, hạng, phiên bản bộ câu hỏi, điểm, đỗ hay chưa, tổng thời gian, kết quả từng phần, chi tiết từng câu (số giây, đáp án đầu, đáp án cuối, số lần đổi).
+  - Kho tự chấm lại từ đáp án gốc, không tin điểm máy khách gửi lên. Trùng mã bài thì chỉ ghi một lần. Giới hạn số bài mỗi phút.
+  - Thêm một trang tổng hợp cho giáo viên: phần nào, câu nào nhiều người sai hoặc làm lâu, để chọn nội dung dạy buổi tới.
+  - Xóa chi tiết từng câu sau 6 tháng, giữ số tổng hợp.
+- [ ] **6. Đề mới từ 1/3/2027.** Số câu, thời gian, điểm đỗ và tỉ lệ từng phần đặt trong `config.json`. Chưa thấy công bố tỉ lệ từng phần của đề 40 câu, có văn bản rồi mới điền, không đoán.
+- [ ] **7. Thử trước khi đăng.** Mất mạng giữa bài, tắt trang mở lại, đổi đáp án nhiều lần, từ chối gửi dữ liệu. Soạn vài bài mẫu biết trước kết quả để dò phần nhận xét. Bài gửi thử ghi rõ là thử nghiệm rồi nhắc chủ web xóa. Nhờ giáo viên đọc lại nhận xét và lời mời.
+
+Việc 1 đến 3 chạy hẳn trên máy khách nên đăng được trước. Việc 4 và 5 làm sau.
+
 ---
 
 ## B. Codex làm khi chủ web trả lời hoặc gửi thông tin
