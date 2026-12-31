@@ -32,7 +32,7 @@ git add -A && git commit -m "Nói rõ đã sửa gì" && git push
 |---|---|
 | Học phí, Zalo, điện thoại, địa chỉ, đơn vị chủ quản, các link | `config.json` |
 | Trang chủ, đăng ký, đưa đón, học phí, giới thiệu, liên hệ, đổi bằng, quyền riêng tư, hỏi đáp | `noidung.py` |
-| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN) |
+| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN), `bai_tra_cuu.py` (TC) |
 | Thứ tự bài | `THU_TU` ở cuối `bai_moi.py` |
 | Đầu trang, chân trang, menu, tiêu đề Google, sitemap | `build.py` |
 | Màu, cỡ chữ, bố cục | `src/base.css` |
@@ -56,6 +56,9 @@ Cách viết:
 - Không chép bài, ảnh, câu chữ của trang khác. Không bịa đánh giá, số liệu, tỉ lệ đỗ. Không hứa đỗ.
 - Lịch thi đăng đủ như thông báo gốc, không tự lọc bớt.
 - Gọi nơi này là "Phủ Lý, Ninh Bình". "Hà Nam" chỉ nhắc là tên cũ.
+
+## Bài tra cứu (phạt nguội, bằng lái, nộp phạt)
+Chỉ hướng dẫn và gắn link sang trang chính thức đuôi `.gov.vn`. Không nhúng trang nhà nước, không làm ô nhập biển số hay số bằng trên web này.
 
 ## Phiếu đăng ký
 - Hai trang: `/dang-ky-xe-may/` và `/dang-ky-o-to/`. Hai đường dẫn này đã gửi khách, không đổi.

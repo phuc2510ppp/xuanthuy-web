@@ -124,7 +124,8 @@ dict(url='doi-bang-o-dau',muc='Đổi bằng',ngay='2026-12-30',ten='Đổi bằ
 ]
 from bai_moi import MOI,THU_TU
 from bai_trai_nghiem import TN
-BAI+=MOI+TN
+from bai_tra_cuu import TC
+BAI+=MOI+TN+TC
 from lich import tach
 BAI+=tach(next(b for b in BAI if b['url']=='lich-thi'))
 BAI.sort(key=lambda b:THU_TU.index(b['url']) if b['url'] in THU_TU else 99)

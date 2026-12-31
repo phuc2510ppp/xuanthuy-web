@@ -22,6 +22,11 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Ô tô hạng B: một lượt thi, 11 bài
 - [x] Bài dốc và ghép xe
 - [x] Hạng C1
+### Tra cứu
+- [x] Tra phạt nguội
+- [x] Tra giấy phép lái xe
+- [x] Nộp phạt giao thông online
+- [x] Xem điểm bằng lái trên VNeID
 ### Thủ tục
 - [x] Học xong nơi khác, chuyển về Hà Nam, Ninh Bình thi
 - [x] Bằng A1 đi được xe gì
@@ -50,5 +55,6 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [ ] Khi kênh sẵn sàng, liên kết kênh với website và dẫn người xem về đúng phiếu đăng ký.
 
 ## Việc định kỳ
+- [ ] Mỗi 3 tháng: mở lại các link trong `bai_tra_cuu.py`, sửa nếu trang chính thức đổi địa chỉ hoặc đổi các bước
 - [ ] Cuối mỗi tháng: cập nhật lịch thi tháng sau
 - [ ] Trước 1/3/2027: sửa các bài có ghi "từ 1/3/2027"
