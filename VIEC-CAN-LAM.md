@@ -70,11 +70,14 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 
 ---
 
+### Trang chủ theo mẫu đã duyệt ngày 01/01/2027
+- [x] Chia nhóm xe máy và ô tô, 7 ảnh đổi mỗi 4 giây, hai lịch xe máy và phần ngày thi chung, tư vấn qua phiếu, Zalo hoặc điện thoại.
+
 ## B. Codex làm khi chủ web trả lời hoặc gửi thông tin
 - [ ] **Thêm 2 số điện thoại** 0948 916 897 và 0967 235 066 vào trang Liên hệ. Hỏi chủ web trước. Khi Zalo chưa duyệt xong thì chỉ thêm ở trang Liên hệ, chưa đụng chân trang.
 - [x] **Đếm lượt xem:** 31/12/2026 đã thay `cloudflare_token` trong `config.json` bằng mã của `xuanthuygplx.vn`. Mã này chỉ đếm cho tên miền .vn.
 - [ ] **Địa chỉ có www:** Firebase > dự án `xuanthuy-gplx` > Hosting > trang `xuanthuygplx` > thêm `www.xuanthuygplx.vn`, chọn chuyển sang `xuanthuygplx.vn`. Thêm dòng Firebase đưa ra vào DNS ở P.A Việt Nam. Không xóa dòng A và TXT đang có.
-- [ ] **Zalo OA:** duyệt xong thì hỏi chủ web có đưa link OA lên web không. Zalo tư vấn vẫn là 0986 106 999 cho đến khi chủ web đổi.
+- [x] **Zalo OA:** các nút nhắn tư vấn mở OA Xuân Thủy GPLX theo yêu cầu của chủ web. Giữ số gọi 0986 106 999 và nhóm Zalo từng lớp.
 - [ ] **Quảng cáo xe đưa đón:** dẫn về trang `/dua-don/` đang có. Hỏi chủ web chuyến xe đón đi làm hồ sơ có miễn phí không, trả lời rồi mới ghi lên trang. Hiện web chỉ ghi miễn phí cho xe đưa đón ngày thi.
 - [ ] **Chatbot, khung chat Zalo:** đợi OA duyệt xong. Nên đổi nút tròn Zalo sang mở thẳng OA khi đã có người trực OA. Chatbot cài trong OA, xem phí gói trước.
 - [ ] **YouTube:** có link kênh thì thêm vào `config.json`, chân trang và các bài hướng dẫn hợp nội dung.

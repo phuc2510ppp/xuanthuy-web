@@ -22,13 +22,13 @@ if($('don')){
     if(d.ten.trim().length<2)return bao('Bạn ghi giúp họ tên.',f.elements.ten);
     if(!/^0\d{9}$/.test(sdt))return bao('Số điện thoại cần đủ 10 số, ví dụ 0912 345 678.',f.elements.sdt);
     if(!f.elements.dongy.checked)return bao('Bạn tích giúp ô đồng ý để trung tâm gọi lại.',f.elements.dongy);
-    // Không chọn xe đón: tự đến. Xe máy hẹn chiều Chủ nhật
-    if(d.xedon)d.songuoi='Xe đón, '+d.songuoi.toLowerCase();else{d.songuoi='Tự đến';if(oxd.contains(f.elements.ngay))d.ngay=/^A/.test(d.hang)?'Chủ nhật 16h00–16h30':''}delete d.xedon;
+    // Người học online hẹn ngày đến riêng với văn phòng.
+    if(d.xedon)d.songuoi='Xe đón, '+d.songuoi.toLowerCase();else{d.songuoi='Tự đến';if(oxd.contains(f.elements.ngay))d.ngay=/^A/.test(d.hang)?'Hẹn lịch với văn phòng':''}delete d.xedon;
     bao('');nut.disabled=true;nut.textContent='Đang gửi…';
     const dung=new AbortController(),hen=setTimeout(()=>dung.abort(),25000);
     try{const k=await(await fetch(f.dataset.gui,{method:'POST',body:JSON.stringify({...d,sdt,dongy:true}),signal:dung.signal})).json();
       if(k.ok){f.hidden=true;f.reset();$('xong').hidden=false;$('xong').focus()}else bao(k.loi||'Chưa gửi được, bạn thử lại giúp.')}
-    catch{bao('Chưa chắc đã gửi được, có thể do mạng. Bạn bấm gửi lại hoặc nhắn Zalo 0986 106 999.')}
+    catch{bao('Chưa chắc đã gửi được, có thể do mạng. Bạn bấm gửi lại hoặc chọn nút Zalo để nhắn cho Xuân Thủy.')}
     clearTimeout(hen);nut.disabled=false;nut.textContent='Gửi đăng ký'};
 }
 // Lịch thi: làm mờ ngày đã qua
@@ -67,29 +67,22 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus
 }
 
 {
-  const nut = document.getElementById('mo-menu');
-  const muc = document.getElementById('muc');
-  const hep = matchMedia('(max-width: 1120px)');
-  function menu(mo) {
-    nut.hidden = !hep.matches;
-    nut.setAttribute('aria-expanded', String(mo));
-    muc.hidden = hep.matches && !mo;
+  const routeButton=document.getElementById('lt-open');
+  const routes=document.getElementById('lt-links');
+  function showRoutes(open){
+    routes.hidden=!open;
+    routeButton.setAttribute('aria-expanded',String(open));
+    const invitation=document.getElementById('kh-moi');
+    if(open && invitation)invitation.hidden=true;
   }
-  menu(false);
-  hep.addEventListener('change', () => menu(false));
-  nut.onclick = () => menu(muc.hidden);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && hep.matches && !muc.hidden) {
-      menu(false);
-      nut.focus();
-    }
+  routeButton.addEventListener('click',()=>showRoutes(routes.hidden));
+  document.addEventListener('click',e=>{
+    if(!routeButton.contains(e.target))showRoutes(false);
   });
-  document.addEventListener('click', e => {
-    if (hep.matches && !nut.contains(e.target)) menu(false);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!routes.hidden){showRoutes(false);routeButton.focus()}
   });
-  document.addEventListener('focusin', e => {
-    if (hep.matches && !e.target.closest('.menu')) menu(false);
-  });
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.lt-nav'))showRoutes(false)});
 
   // Tránh che các ô nhập liệu ở cuối màn hình điện thoại.
   const don = document.getElementById('don');
@@ -100,38 +93,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){dong();mo.focus
     theoDoi.observe(don);
   }
 
-  const chon = document.querySelector('.anh-chon');
-  if (chon) {
-    const anh = document.querySelectorAll('.dau picture');
-    const tuChuyen = chon.querySelector('.tu-chuyen');
-    const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)');
-    let i = 0, hen, dung = giamChuyenDong.matches;
-
-    function datHen() {
-      clearTimeout(hen);
-      if (!dung && !document.hidden) hen = setTimeout(() => xem(1), 5000);
-    }
-    function xem(buoc) {
-      i = (i + buoc + anh.length) % anh.length;
-      anh.forEach((a, n) => a.setAttribute('aria-hidden', String(n !== i)));
-      chon.querySelector('span').textContent = (i + 1) + ' / ' + anh.length;
-      datHen();
-    }
-    function doiCheDo(tamDung) {
-      dung = tamDung;
-      tuChuyen.setAttribute('aria-label', dung ? 'Tiếp tục chuyển ảnh' : 'Tạm dừng chuyển ảnh');
-      tuChuyen.querySelector('path').setAttribute('d', dung ? 'M7 4l12 8-12 8z' : 'M8 5v14M16 5v14');
-      datHen();
-    }
-    chon.firstElementChild.onclick = () => xem(-1);
-    chon.lastElementChild.onclick = () => xem(1);
-    tuChuyen.onclick = () => doiCheDo(!dung);
-    document.addEventListener('visibilitychange', datHen);
-    giamChuyenDong.addEventListener('change', e => doiCheDo(e.matches));
-    xem(0);
-    doiCheDo(dung);
-    chon.hidden = false;
-  }
 }
 
 // Chỉ kết nối YouTube khi có người chọn phát. Liên kết vẫn dùng được nếu tắt JavaScript.
@@ -150,4 +111,3 @@ document.querySelectorAll('.phim').forEach(khoi=>{
     if(bounds.top<75||bounds.bottom>innerHeight) khung.scrollIntoView({block:'center'});
   }));
 });
-
