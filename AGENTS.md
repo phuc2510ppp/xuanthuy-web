@@ -56,6 +56,7 @@ Cách viết:
 - Không chép bài, ảnh, câu chữ của trang khác. Không bịa đánh giá, số liệu, tỉ lệ đỗ. Không hứa đỗ.
 - Lịch thi đăng đủ như thông báo gốc, không tự lọc bớt.
 - Trang chính gọi nơi này là "Phủ Lý, Ninh Bình". Bài tin tức được dùng "Phủ Lý, Hà Nam" trong tên bài vì khách hay tìm như vậy (chủ web chốt 2/1/2027), trong bài nói rõ nay thuộc Ninh Bình.
+- Tạm không viết bài ngoài chuyện học và thi bằng lái, như mức phạt, tin giao thông chung (chủ web chốt 2/1/2027).
 - Chọn bài theo câu học viên hay gõ khi chuẩn bị đi thi: thi ở đâu, bao nhiêu tiền, lịch thi, trung tâm nào. Mỗi câu hỏi một bài, có bài gần giống thì bổ sung bài cũ.
 - Được tự giới thiệu là "trung tâm uy tín tại Hà Nam", không dùng chữ "nhất", "số 1".
 
