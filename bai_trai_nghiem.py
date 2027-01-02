@@ -96,7 +96,7 @@ dict(url='dang-ky-thi-bang-lai-xe-may',muc='Thủ tục',k='xm',ngay='2026-12-30
  - Học phí chưa gồm tiền khám sức khỏe. Bạn đóng tiền trực tiếp tại trung tâm, không phải chuyển trước.
  - Bạn cần đủ 18 tuổi.
  ## Bước 2: học lý thuyết online
- Vào <a href="{nhomxemay}" target="_blank" rel="noopener">nhóm Zalo lớp xe máy</a>. Lớp học 20h tối thứ Ba hằng tuần, giảng luật giao thông và mẹo làm bài. Ở xa vẫn học được. Bạn tự ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a> và xem <a href="{r}meo-nho-250-cau-ly-thuyet-a1/">mẹo nhớ 250 câu</a>.
+ Bạn <a href="{zalo}" target="_blank" rel="noopener">nhắn Zalo OA Xuân Thủy</a> để được thêm vào lớp xe máy. Lớp học 20h tối thứ Ba hằng tuần, giảng luật giao thông và mẹo làm bài. Ở xa vẫn học được. Bạn tự ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a> và xem <a href="{r}meo-nho-250-cau-ly-thuyet-a1/">mẹo nhớ 250 câu</a>.
  Muốn học trực tiếp thì đến lớp lúc 12h30 Chủ nhật.
  ## Bước 3: chiều Chủ nhật đến trung tâm
  Có mặt lúc 16h00–16h30 tại số 99 Thiên Phú, KĐT Tiến Lộc. Mang căn cước hoặc điện thoại có VNeID.
@@ -122,7 +122,7 @@ dict(url='dang-ky-hoc-lai-xe-o-to',muc='Thủ tục',k='oto',ngay='2026-12-30',a
  - Khám sức khỏe và chụp ảnh thẻ.
  - Đóng trước 50% học phí. Phần còn lại đóng khi có lịch chạy đường trường.
  ## Bước 3: học lý thuyết
- Vào <a href="{nhomoto}" target="_blank" rel="noopener">nhóm Zalo lớp ô tô</a>. Lớp online học 20h tối thứ Tư hằng tuần. Bạn cũng có thể học tại trung tâm hoặc ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a>.
+ Bạn <a href="{zalo}" target="_blank" rel="noopener">nhắn Zalo OA Xuân Thủy</a> để được thêm vào lớp ô tô. Lớp online học 20h tối thứ Tư hằng tuần. Bạn cũng có thể học tại trung tâm hoặc ôn thêm ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a>.
  ## Bước 4: học thực hành
  1. <b>Cabin tập lái</b> 120 phút, chỉ tính giờ học, không chấm điểm.
  1. <b>Tập xe trong sân,</b> học 1 kèm 1 hoặc nhóm 2–4 người.

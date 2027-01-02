@@ -136,7 +136,7 @@ HOI=[('Học phí A1 bao nhiêu?',f'{_C["gia"]["A1"]}, chưa gồm phí khám s�
 ('Cần mang giấy tờ gì?','Căn cước hoặc điện thoại có VNeID. Bạn khám sức khỏe và chụp ảnh khi đến trung tâm.'),
 ('Đi thi phải mang giấy tờ gì?','Mang thẻ căn cước gắn chip, thẻ còn nguyên. Từ 1/1/2027 phải <a href="{r}xac-thuc-dien-tu-khi-thi/">xác thực bằng thẻ này</a> trước khi thi.'),
 ('Học lái xe xong ở nơi khác, chuyển về đây thi được không?','Được. Bạn đã có giấy xác nhận hoàn thành khóa học thì trung tâm làm hồ sơ chuyển về thi. Xem <a href="{r}chuyen-noi-thi-bang-lai-ve-ha-nam/">cách chuyển nơi thi</a>.'),
-('Lý thuyết học thế nào?','Học online. Lớp xe máy 20h tối thứ Ba, vào <a href="{nhomxemay}" target="_blank" rel="noopener">nhóm Zalo xe máy</a>. Lớp ô tô 20h tối thứ Tư, vào <a href="{nhomoto}" target="_blank" rel="noopener">nhóm Zalo ô tô</a>. Bạn cũng có thể tự ôn ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a>. Thích học trực tiếp thì đến lớp xe máy 12h30 Chủ nhật.'),
+('Lý thuyết học thế nào?','Học online. Lớp xe máy 20h tối thứ Ba, lớp ô tô 20h tối thứ Tư. Bạn <a href="{zalo}" target="_blank" rel="noopener">nhắn Zalo OA Xuân Thủy</a> để được thêm vào lớp. Bạn cũng có thể tự ôn ở <a href="{hoconline}" target="_blank" rel="noopener">trang học online</a>. Thích học trực tiếp thì đến lớp xe máy 12h30 Chủ nhật.'),
 ('Ngày thi xe máy có xe đón không?','Có. Xe của trung tâm đưa đón ra sân thi, miễn phí. Giờ và chỗ lên xe được nhắn trong nhóm Zalo của lớp.'),
 ('Học ô tô hạng B bao nhiêu tiền, bao lâu?',f'Học phí {_C["gia"]["B"]}, nộp trước 50%. Khai giảng sau khoảng 7 ngày từ khi nộp hồ sơ, thi sau khoảng 3 tháng.'),
 ('Trung tâm có làm đổi bằng không?','Có. Trung tâm nhận làm hồ sơ <a href="{r}doi-bang/">đổi bằng, cấp lại bằng</a>. Phí tùy trường hợp, bạn nhắn Zalo hoặc gọi 0986 106 999 để hỏi. Bằng do công an cấp.'),
@@ -162,7 +162,7 @@ def on_thi(rules,version):
 <article class="thi-box thi-lop">
 <h2>Lớp lý thuyết GPLX online của Xuân Thủy</h2>
 <p>Bạn có thể học tại nhà bằng điện thoại hoặc máy tính. Khi vào lớp, hãy mang theo một câu bạn còn phân vân để cùng giáo viên phân tích biển báo, quy tắc giao thông hoặc thứ tự xe đi trong sa hình.</p>
-<div class="thi-lich"><a href="{nhomxemay}" target="_blank" rel="noopener noreferrer">Nhóm Zalo xe máy · 20h thứ Ba</a><a href="{nhomoto}" target="_blank" rel="noopener noreferrer">Nhóm Zalo ô tô · 20h thứ Tư</a></div>
+<div class="thi-lich"><span>Lớp xe máy: 20h thứ Ba</span><span>Lớp ô tô: 20h thứ Tư</span><a href="{zalo}" target="_blank" rel="noopener noreferrer">Nhắn Zalo OA để vào lớp</a></div>
 <div class="row"><a class="btn" href="{hoconline}" target="_blank" rel="noopener noreferrer">Vào lớp online</a></div>
 </article>
 </template>
@@ -180,7 +180,7 @@ def on_thi(rules,version):
 <a href="{r}meo-on-600-cau-ly-thuyet-o-to/"><span><b>Ôn lý thuyết ô tô</b><small>Lịch ôn 600 câu trong 30 ngày</small></span></a>
 </div>
 </section>
-<div class="row"><a class="btn" href="{r}dang-ky-xe-may/">Đăng ký xe máy</a><a class="btn o" href="{nhomxemay}" target="_blank" rel="noopener">Vào nhóm Zalo lớp xe máy</a></div>
+<div class="row"><a class="btn" href="{r}dang-ky-xe-may/">Đăng ký xe máy</a><a class="btn o" href="{zalo}" target="_blank" rel="noopener">Nhắn Zalo OA để vào lớp</a></div>
 </div></div>'''
 
 
@@ -236,7 +236,7 @@ def phieu(C,oto=None):
     hang=(o('A1',f'<b>Xe máy A1</b>{g["A1"]}')+o('A',f'<b>Xe máy A</b>{g["A"]}')+o('B số tự động',f'<b>Ô tô B tự động</b>{g["B"]}')+o('B số sàn',f'<b>Ô tô B số sàn</b>{g["B"]}')+o('C1',f'<b>Xe tải C1</b>{g["C1"]}')) if oto is None else (o('B số tự động',f'<b>B số tự động</b>{g["B"]}')+o('B số sàn',f'<b>B số sàn</b>{g["B"]}')+o('C1',f'<b>C1 xe tải</b>{g["C1"]}')) if oto else (o('A1',f'<b>A1</b>Đến 125 cm³, {g["A1"]}')+o('A',f'<b>A</b>Trên 125 cm³, {g["A"]}'))
     kv=''.join(f'<option>{x}</option>' for x in('Phủ Lý','Duy Tiên, Đồng Văn','Kim Bảng','Thanh Liêm','Bình Lục','Lý Nhân','Nơi khác'))
     ngay=''.join(f'<option>{x}</option>' for x in(('Ngày nào cũng được','Cuối tuần','Ngoài giờ làm','Ngày thường') if oto else ('Ngày nào cũng được','Ngày thường','Thứ Bảy','Chủ nhật')))
-    nhom='<p class="row">'+('' if oto else '<a class="btn" href="{nhomxemay}" target="_blank" rel="noopener">Vào nhóm lớp xe máy</a>')+('<a class="btn" href="{nhomoto}" target="_blank" rel="noopener">Vào nhóm lớp ô tô</a>' if oto or oto is None else '')+'</p>'
+    nhom='<p class="row"><a class="btn" href="{zalo}" target="_blank" rel="noopener">Nhắn Zalo OA Xuân Thủy</a></p>'
     return f'''<form class="don" id="don" data-gui="{C['nhan_dang_ky']}" novalidate>
 <fieldset><legend>Bạn muốn học hạng nào?</legend><div class="chons{" sau" if oto is None else ""}">{hang}{o('Chưa rõ, cần tư vấn','<b>Chưa rõ</b>Nhờ tư vấn giúp')}</div></fieldset>
 <div class="two"><label>Họ và tên<input name="ten" autocomplete="name" maxlength="60" required></label><label>Số điện thoại<input name="sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></label></div>
@@ -249,16 +249,16 @@ def phieu(C,oto=None):
 <p class="loi" id="loi" role="alert" hidden></p>
 <button class="btn" type="submit">Gửi đăng ký</button>
 <noscript><p>Máy đang tắt JavaScript nên chưa gửi được. Bạn có thể <a href="{{zalo}}" target="_blank" rel="noopener">nhắn Zalo OA Xuân Thủy</a>.</p></noscript></form>
-<div class="don xong" id="xong" tabindex="-1" hidden><h2>Đã gửi đăng ký</h2><p>Văn phòng sẽ gọi hoặc nhắn Zalo để làm trước hồ sơ cho bạn.</p><p><b>Việc tiếp theo:</b> vào nhóm Zalo để học lý thuyết online và nhận thông báo.</p>{nhom}<p>Cần gấp thì <a href="{{zalo}}" target="_blank" rel="noopener">nhắn Zalo OA Xuân Thủy</a>.</p></div>'''
+<div class="don xong" id="xong" tabindex="-1" hidden><h2>Đã gửi đăng ký</h2><p>Văn phòng sẽ gọi hoặc nhắn Zalo để làm trước hồ sơ cho bạn.</p><p><b>Việc tiếp theo:</b> nhắn Zalo OA Xuân Thủy họ tên và hạng bằng, để được thêm vào lớp lý thuyết online và nhận thông báo.</p>{nhom}<p>Cần gấp thì <a href="{{tel}}">gọi 0986 106 999</a>.</p></div>'''
 def _dang_ky(C,oto,h1,p,ds,bai):
     anh_san = '' if oto else '''<div class="anh-xe-may">
 <a href="{tapxe}" target="_blank" rel="noopener"><img src="{r}anh/san-chip-that.webp" width="588" height="330" alt="Cổng sân tập xe chip" loading="lazy"><span>Đăng ký tập xe chip A1, A ↗</span></a>
 <div><img src="{r}anh/van-phong-dong.webp" width="634" height="156" alt="Văn phòng tiếp nhận hồ sơ" loading="lazy"><span>Nơi làm hồ sơ</span></div></div>'''
     return f'''<div class="band"><div class="in dkhai"><div><h1>{h1}</h1><p>{p}</p><ol class="st">{"".join(f"<li>{x}</li>" for x in ds)}</ol><p><a href="{{r}}{bai}/">Xem kỹ từng bước</a></p><div class="chuy"><b>Tùy chọn: đi theo nhóm có xe đón</b><p>Nhóm từ 3 người, xe đón tận nơi đưa đến trung tâm rồi chở về, tất cả các ngày trong tuần. Đi ít hơn thì được ghép. <a href="{{r}}dua-don/">Xem xe đưa đón</a></p></div><p>Cần hỏi ngay? <a href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo</a> hoặc <a href="{{tel}}">gọi {C["dien_thoai"]}</a>.</p></div><div class="cot-phieu">{phieu(C,oto)}</div>{anh_san}</div></div>'''
 def dang_ky_xe_may(C):
-    return _dang_ky(C,False,'Đăng ký học và thi bằng xe máy','Nộp hồ sơ online, văn phòng làm trước giấy tờ cho bạn. Chưa phải đóng tiền khi điền phiếu.',['Điền phiếu trên trang này. Văn phòng gọi lại để làm trước hồ sơ.','Vào <a href="{nhomxemay}" target="_blank" rel="noopener">nhóm Zalo lớp xe máy</a>, học lý thuyết online 20h tối thứ Ba hằng tuần.','Hẹn giờ từ <b>8h đến 17h hằng ngày</b> để đến trung tâm khám sức khỏe, chụp ảnh thẻ, tập xe chip. Mang căn cước hoặc VNeID.','Khoảng 2 tuần sau có lịch thi. Số báo danh nhắn trong nhóm Zalo của lớp.','Ngày thi có xe đưa đón ra sân thi, miễn phí.'],'dang-ky-thi-bang-lai-xe-may')
+    return _dang_ky(C,False,'Đăng ký học và thi bằng xe máy','Nộp hồ sơ online, văn phòng làm trước giấy tờ cho bạn. Chưa phải đóng tiền khi điền phiếu.',['Điền phiếu trên trang này. Văn phòng gọi lại để làm trước hồ sơ.','<a href="{zalo}" target="_blank" rel="noopener">Nhắn Zalo OA Xuân Thủy</a> để được thêm vào lớp xe máy, học lý thuyết online 20h tối thứ Ba hằng tuần.','Hẹn giờ từ <b>8h đến 17h hằng ngày</b> để đến trung tâm khám sức khỏe, chụp ảnh thẻ, tập xe chip. Mang căn cước hoặc VNeID.','Khoảng 2 tuần sau có lịch thi. Số báo danh nhắn trong nhóm Zalo của lớp.','Ngày thi có xe đưa đón ra sân thi, miễn phí.'],'dang-ky-thi-bang-lai-xe-may')
 def dang_ky_o_to(C):
-    return _dang_ky(C,True,'Đăng ký học lái xe ô tô','Nộp hồ sơ online, văn phòng gọi lại tư vấn hạng và làm trước giấy tờ. Chưa phải đóng tiền khi điền phiếu.',['Điền phiếu trên trang này. Văn phòng gọi lại, tư vấn hạng phù hợp.','Vào <a href="{nhomoto}" target="_blank" rel="noopener">nhóm Zalo lớp ô tô</a>, học lý thuyết online 20h tối thứ Tư hằng tuần.','Đến trung tâm hoàn thiện hồ sơ, mang căn cước hoặc VNeID, đóng trước 50% học phí.','Khai giảng sau khoảng 7 ngày. Học cuối tuần hoặc ngoài giờ.','Thi sau khoảng 3 tháng, giáo viên đưa đón ngày thi.'],'dang-ky-hoc-lai-xe-o-to')
+    return _dang_ky(C,True,'Đăng ký học lái xe ô tô','Nộp hồ sơ online, văn phòng gọi lại tư vấn hạng và làm trước giấy tờ. Chưa phải đóng tiền khi điền phiếu.',['Điền phiếu trên trang này. Văn phòng gọi lại, tư vấn hạng phù hợp.','<a href="{zalo}" target="_blank" rel="noopener">Nhắn Zalo OA Xuân Thủy</a> để được thêm vào lớp ô tô, học lý thuyết online 20h tối thứ Tư hằng tuần.','Đến trung tâm hoàn thiện hồ sơ, mang căn cước hoặc VNeID, đóng trước 50% học phí.','Khai giảng sau khoảng 7 ngày. Học cuối tuần hoặc ngoài giờ.','Thi sau khoảng 3 tháng, giáo viên đưa đón ngày thi.'],'dang-ky-hoc-lai-xe-o-to')
 def trang_chu():
     from pathlib import Path
     return (Path(__file__).parent / 'src/trang-chu.html').read_text('utf-8')

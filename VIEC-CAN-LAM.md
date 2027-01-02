@@ -86,7 +86,7 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 ---
 
 ## C. Chủ web tự làm
-- [ ] Bấm thử hai link nhóm Zalo (xe máy, ô tô) xem đúng nhóm chưa. Sai thì gửi link đúng để sửa `nhomxemay`, `nhomoto`.
+- [x] Link nhóm Zalo đã bỏ khỏi web ngày 2/1/2027, thay bằng Zalo OA. Khách nhắn OA thì trung tâm gửi link nhóm lớp.
 - [ ] Mở bảng tính "Đăng ký web": xem dòng "THỬ NGHIỆM - xóa dòng này" đã vào chưa, thư báo có đến không, rồi xóa dòng đó.
 - [ ] Đổi link sang `https://xuanthuygplx.vn` trên Google Maps trước, rồi Zalo, Facebook, biển hiệu, tờ rơi.
 - [ ] Chờ Zalo duyệt OA `Xuân Thủy GPLX - xuanthuygplxvn`, khoảng 3 ngày làm việc từ 30/12/2026. Bị trả lại vì địa chỉ thì sửa địa chỉ trên OA giống giấy đăng ký (giấy không có "Số 99"), gửi lại trong 14 ngày.
