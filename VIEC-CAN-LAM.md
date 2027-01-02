@@ -97,6 +97,7 @@ Chủ web chốt 31/12/2026 dùng ảnh trong TuLuyen_600Cau_BCA.rar, đối chi
 
 ## D. Việc định kỳ
 - [ ] Cuối mỗi tháng: cập nhật lịch thi tháng sau theo thông báo chính thức, đăng đủ, không lọc bớt.
+- [ ] Mỗi tuần đến 1/3/2027: xem Cục CSGT đã công bố bộ câu hỏi mới chưa. Có rồi thì sửa bài `bo-cau-hoi-thi-bang-lai-moi-2027` và phần Ôn thi.
 - [ ] Trước 1/3/2027: rà các bài có ghi "từ 1/3/2027" và sửa lại cho đúng lúc đó.
 - [ ] Cuối tháng 11/2027: kiểm tra hạn và gia hạn tên miền.
 

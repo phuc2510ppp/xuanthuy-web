@@ -29,6 +29,12 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Lịch thi ở Hà Nam (tự tạo từ bài lich-thi, sửa THANG và ngay trong lich.py mỗi tháng)
 - [x] Thi bằng lái xe máy ở Hà Nam
 - [x] Kim Bảng, Thanh Liêm, Bình Lục, Lý Nhân thi ở đâu
+### Quy định mới từ 1/3/2027
+- [x] Thay đổi những gì, bảng so sánh
+- [x] Bộ câu hỏi mới
+- [x] Nên thi xe máy trước hay sau 1/3/2027
+- [x] Thi ô tô từ 1/3/2027
+- [x] Bằng lái xe máy có hết hạn không
 ### Tra cứu
 - [x] Tra phạt nguội
 - [x] Tra giấy phép lái xe

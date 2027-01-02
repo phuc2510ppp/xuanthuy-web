@@ -1092,3 +1092,6 @@ body:has(#trang-chu.intro-visible) .bar:not(:has(.mo)) > :not(.a){display:none}
  #chan-trang .ft-grid{padding-right:0}
  #chan-trang .ft-grid>div:last-child{padding-right:44px}
 }
+
+/* Cuối bài tin tức: mỗi câu hỏi một dòng, rồi mời đến trung tâm */
+.hoicuoi h2{margin-top:0}.hoicuoi ul{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}.hoicuoi li{margin:0;padding:0;border-top:1px solid var(--line)}.hoicuoi li:first-child{border-top:0}.hoicuoi a{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px 18px;text-decoration:none;color:var(--ink)}.hoicuoi a:hover span{text-decoration:underline}.hoicuoi a b{color:var(--link);white-space:nowrap}.hoicuoi i{font-style:normal}@media(max-width:560px){.hoicuoi a{padding:13px 14px}.hoicuoi i{display:none}}

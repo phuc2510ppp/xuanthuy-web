@@ -115,8 +115,17 @@ CUOI={'xm':('Đang tính học bằng xe máy ở Phủ Lý?',[f'{L("hoconline",
 'doi':('Cần đổi bằng ở Phủ Lý?',['Nhận làm hồ sơ đổi bằng, cấp lại bằng','Phí liên hệ, báo trước khi làm','Bằng xe máy và ô tô','Bằng do công an cấp',SAO],('doi','Xem dịch vụ đổi bằng')),
 'chung':('Cần học bằng lái ở Phủ Lý?',['Xe máy: A1 {A1}, A {A}','Ô tô: B {B}, C1 {C1}',f'{L("hoconline","Lý thuyết học online")}','<a href="{r}dua-don/">Chọn xe đón theo nhóm</a> nếu cần',SAO],None)}
 def cuoi_doi(b,h,ds): return f'<div class="band about"><div class="in"><div><h2>{h}</h2><p>{b["noi"]}</p><p>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy), {C["dia_chi"]}.</p><div class="row"><a class="btn y" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo hỏi phí</a><a class="btn o" href="{{r}}doi-bang/">Xem dịch vụ đổi bằng</a></div></div><ul>'+''.join(f'<li>{x}</li>' for x in ds)+'</ul></div></div>'
-def cuoi(b):
-    h,ds,nut=CUOI[loai(b)]
+HOI_CUOI='<div class="band"><div class="in"><div class="art hoicuoi"><h2>Bạn có ý định thi bằng lái xe?</h2><ul>'+''.join(f'<li><a href="{u}"{x}><span>{q}</span><b><i>{t}</i> →</b></a></li>' for q,u,x,t in (
+ ('Bạn muốn học bằng lái xe máy?','{r}dang-ky-xe-may/','','Đăng ký A1, A'),
+ ('Bạn muốn học bằng lái ô tô?','{r}dang-ky-o-to/','','Đăng ký B, C1'),
+ ('Bạn chưa biết nên học hạng nào?','{zalo}',' target="_blank" rel="noopener"','Hỏi qua Zalo'),
+ ('Bạn muốn biết học phí bao nhiêu?','{r}hoc-phi/','','Xem học phí'),
+ ('Bạn ở xa, muốn có xe đón?','{r}dua-don/','','Xem xe đón nhóm'),
+ ('Bằng cũ hỏng, mất hoặc sắp hết hạn?','{r}doi-bang/','','Xem đổi bằng')))+'</ul></div></div></div>'
+MOI_DEN='Hãy đến với GPLX Xuân Thủy'
+def cuoi(b): return HOI_CUOI+cuoi_bai(b)
+def cuoi_bai(b):
+    _,ds,nut=CUOI[loai(b)];h=MOI_DEN
     if nut and nut[0]=='doi': return cuoi_doi(b,h,ds)
     return f'<div class="band about"><div class="in"><div><h2>{h}</h2><p>{b["noi"]}</p><p>Trung tâm đào tạo thi cấp GPLX Hà Nam (Xuân Thủy), {C["dia_chi"]}.</p><div class="row"><a class="btn y" href="{{zalo}}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>'+(f'<a class="btn o" href="{{{nut[0]}}}" target="_blank" rel="noopener">{nut[1]}</a>' if nut else '<a class="btn o" href="{r}gioi-thieu/">Xem trung tâm</a>')+'</div></div><ul>'+''.join(f'<li>{x}</li>' for x in ds)+'</ul></div></div>'
 for b in BAI:
