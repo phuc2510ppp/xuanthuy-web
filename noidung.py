@@ -121,7 +121,8 @@ from bai_trai_nghiem import TN
 from bai_tra_cuu import TC
 from bai_ha_nam import HN
 from bai_2027 import S7
-BAI+=MOI+TN+TC+HN+S7
+from bai_nguoi_moi import NM
+BAI+=MOI+TN+TC+HN+S7+NM
 from lich import tach
 BAI+=tach(next(b for b in BAI if b['url']=='lich-thi'))
 BAI.sort(key=lambda b:THU_TU.index(b['url']) if b['url'] in THU_TU else 99)

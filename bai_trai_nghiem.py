@@ -455,7 +455,7 @@ dict(url='sa-hinh-hang-c1',muc='Ôn thi',k='oto',ngay=N,anh=('3d-ghep-doc','Hạ
  noi='Học phí hạng C1 là {C1}, đã gồm chạy DAT. Bạn nhắn Zalo hỏi ngày khai giảng.',nguon=[('Thư viện Pháp luật: thi thực hành hạng C1 từ 1/3/2027','https://thuvienphapluat.vn/hoi-dap-phap-luat/tu-132027-thi-bang-lai-c1-bao-nhieu-diem-dau-thuc-hanh-138099482.html'),QC]),
 dict(url='chuyen-noi-thi-bang-lai-ve-ha-nam',muc='Thủ tục',k='oto',ngay=N,ten='Học lái xe xong ở nơi khác, chuyển về Hà Nam, Ninh Bình thi được không?',
  tom='Được. Đã tốt nghiệp khóa học mà chưa thi thì chuyển về đây thi được, trung tâm nhận làm hồ sơ.',
- lead='Được. Bạn đã học xong, có giấy xác nhận hoàn thành khóa học thì chuyển về Hà Nam cũ, nay thuộc Ninh Bình, để thi được. Trung tâm Xuân Thủy nhận làm hồ sơ chuyển nơi thi và đã làm cho nhiều người. Bạn nhắn Zalo 0986 106 999 để được xem giấy tờ trước.',
+ lead='Được. Bạn đã học xong, có giấy xác nhận hoàn thành khóa học thì chuyển về Hà Nam cũ, nay thuộc Ninh Bình, để thi được. Trung tâm Xuân Thủy nhận làm hồ sơ chuyển nơi thi và đã làm cho nhiều người. Bạn <a href="{zalo}" target="_blank" rel="noopener">nhắn Zalo Xuân Thủy</a> để được xem giấy tờ trước.',
  than=viet('''## "Tốt nghiệp" và "thi sát hạch" khác nhau thế nào?
  - <b>Tốt nghiệp:</b> bài kiểm tra cuối khóa do nơi dạy tổ chức. Đỗ thì được cấp giấy xác nhận hoàn thành khóa học.
  - <b>Sát hạch:</b> kỳ thi do công an tổ chức. Đỗ mới có bằng.

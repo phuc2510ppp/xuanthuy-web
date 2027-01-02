@@ -5,26 +5,22 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 
 **Chủ web chốt 2/1/2027:** tạm dừng bài không liên quan đến học lái (mức phạt, tin giao thông chung). Chỉ viết điều người sắp đi học lái muốn biết.
 
-## Đề xuất viết tiếp (chờ chủ web chọn)
-Viết 1–2 bài mỗi tuần. Mục có dấu (hỏi) phải lấy thông tin thật của trung tâm trước, không tự đoán.
-### Trước khi đăng ký
-- [ ] Học phí lái ô tô gồm những gì, có phát sinh thêm không? (hỏi)
-- [ ] Cách nhận ra nơi dạy lái xe lừa đảo, "bao đỗ"
-- [ ] Học lái ô tô có trả góp, đóng nhiều đợt được không? (hỏi)
-- [ ] Sinh viên, người tỉnh khác thi bằng lái ở Hà Nam cần gì?
-### Lo lắng của người mới
-- [ ] Buổi đầu học lái ô tô làm gì?
-- [ ] Phụ nữ học lái ô tô: nên chọn số sàn hay tự động?
-- [ ] Chưa biết đi xe máy có thi bằng A1 được không? (hỏi)
-- [ ] Học mấy buổi thì tự lái ô tô được? (hỏi)
-### Trong lúc học
-- [ ] Bận việc giữa chừng có bảo lưu, đổi lịch, đổi giáo viên được không? (hỏi)
-- [ ] Đã có bằng xe máy, học ô tô có được miễn phần nào không?
-### Học xong
-- [ ] Có bằng rồi mà chưa dám lái: học bổ túc tay lái thế nào? (hỏi)
-- [ ] Học bằng C1 để chạy xe tải: học gì, ra làm được gì?
+## Để sau
+- [ ] Bảo lưu khi học lái ô tô: chờ chủ web hỏi rõ quy trình
+Bỏ, không viết: bài học phí ô tô gồm những gì (chủ web chốt 2/1/2027, khách cần thì nhắn Zalo).
 
 ## Đã đăng
+### Người sắp đi học (2/1/2027)
+- [x] Nhận ra lừa đảo, "bao đỗ"
+- [x] Buổi đầu học lái ô tô, không phải bồi dưỡng thầy
+- [x] Học mấy buổi thì lái được
+- [x] Phụ nữ chọn số sàn hay tự động
+- [x] Chưa biết đi xe máy thi A1
+- [x] Sinh viên, người tỉnh khác
+- [x] Đóng học phí nhiều đợt
+- [x] Có bằng xe máy học ô tô
+- [x] Bổ túc tay lái
+- [x] Bằng C1 lái xe tải
 ### Trải nghiệm thi
 - [x] Đi thi bị run, giữ bình tĩnh
 - [x] Đi thi mang gì, mặc gì, mũ bảo hiểm

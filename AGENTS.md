@@ -32,7 +32,7 @@ git add -A && git commit -m "Nói rõ đã sửa gì" && git push
 |---|---|
 | Học phí, Zalo, điện thoại, địa chỉ, đơn vị chủ quản, các link | `config.json` |
 | Trang chủ, đăng ký, đưa đón, học phí, giới thiệu, liên hệ, đổi bằng, quyền riêng tư, hỏi đáp | `noidung.py` |
-| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN), `bai_tra_cuu.py` (TC), `bai_ha_nam.py` (HN), `bai_2027.py` (S7) |
+| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN), `bai_tra_cuu.py` (TC), `bai_ha_nam.py` (HN), `bai_2027.py` (S7), `bai_nguoi_moi.py` (NM) |
 | Thứ tự bài | `THU_TU` ở cuối `bai_moi.py` |
 | Đầu trang, chân trang, menu, tiêu đề Google, sitemap | `build.py` |
 | Màu, cỡ chữ, bố cục | `src/base.css` |
@@ -77,6 +77,10 @@ Chỉ hướng dẫn và gắn link sang trang chính thức đuôi `.gov.vn`. K
 - Mặc định: điền phiếu online, học lý thuyết online trong nhóm Zalo (xe máy 20h thứ Ba, ô tô 20h thứ Tư), xe máy đến 16h00–16h30 Chủ nhật để khám, chụp ảnh, tập xe chip, khoảng 2 tuần sau có lịch thi.
 - Ngày thi có xe đưa đón học viên ra sân thi miễn phí.
 - Xe đón theo nhóm đi làm hồ sơ là **tùy chọn riêng**, không viết như bước bắt buộc.
+
+- Học viên không phải bồi dưỡng thầy, không góp tiền xăng. Bận thì dời lịch được. Có dạy người chưa biết đi xe máy. Bổ túc tay lái tính theo buổi (chủ web trả lời 2/1/2027).
+- Bảo lưu có quy trình riêng, chủ web chưa rõ: **chưa viết lên web**. Không viết bài riêng về học phí ô tô gồm những gì, khách cần thì nhắn Zalo.
+- Mọi nút và link Zalo tư vấn dẫn về Zalo OA (`{zalo}`), không dùng Zalo số cá nhân. Chỉ hai nhóm lớp học giữ link nhóm riêng.
 
 ## Giao diện đã chốt
 - Màu theo logo: xanh da trời, tím than, xanh lá. Không dùng tông đỏ, vàng chói.
