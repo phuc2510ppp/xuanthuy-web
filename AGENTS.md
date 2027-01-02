@@ -32,7 +32,7 @@ git add -A && git commit -m "Nói rõ đã sửa gì" && git push
 |---|---|
 | Học phí, Zalo, điện thoại, địa chỉ, đơn vị chủ quản, các link | `config.json` |
 | Trang chủ, đăng ký, đưa đón, học phí, giới thiệu, liên hệ, đổi bằng, quyền riêng tư, hỏi đáp | `noidung.py` |
-| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN), `bai_tra_cuu.py` (TC) |
+| Bài tin tức | `noidung.py` (BAI), `bai_moi.py` (MOI), `bai_trai_nghiem.py` (TN), `bai_tra_cuu.py` (TC), `bai_ha_nam.py` (HN) |
 | Thứ tự bài | `THU_TU` ở cuối `bai_moi.py` |
 | Đầu trang, chân trang, menu, tiêu đề Google, sitemap | `build.py` |
 | Màu, cỡ chữ, bố cục | `src/base.css` |
@@ -55,7 +55,9 @@ Cách viết:
 - Quy định, mức phạt, lịch thi phải tra nguồn chính thức mới nhất và ghi trong `nguon`. Không chắc thì không viết.
 - Không chép bài, ảnh, câu chữ của trang khác. Không bịa đánh giá, số liệu, tỉ lệ đỗ. Không hứa đỗ.
 - Lịch thi đăng đủ như thông báo gốc, không tự lọc bớt.
-- Gọi nơi này là "Phủ Lý, Ninh Bình". "Hà Nam" chỉ nhắc là tên cũ.
+- Trang chính gọi nơi này là "Phủ Lý, Ninh Bình". Bài tin tức được dùng "Phủ Lý, Hà Nam" trong tên bài vì khách hay tìm như vậy (chủ web chốt 2/1/2027), trong bài nói rõ nay thuộc Ninh Bình.
+- Chọn bài theo câu học viên hay gõ khi chuẩn bị đi thi: thi ở đâu, bao nhiêu tiền, lịch thi, trung tâm nào. Mỗi câu hỏi một bài, có bài gần giống thì bổ sung bài cũ.
+- Được tự giới thiệu là "trung tâm uy tín tại Hà Nam", không dùng chữ "nhất", "số 1".
 
 ## Bài tra cứu (phạt nguội, bằng lái, nộp phạt)
 Chỉ hướng dẫn và gắn link sang trang chính thức đuôi `.gov.vn`. Không nhúng trang nhà nước, không làm ô nhập biển số hay số bằng trên web này.

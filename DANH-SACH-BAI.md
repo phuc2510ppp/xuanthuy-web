@@ -22,6 +22,13 @@ Mỗi bài: trả lời thẳng ngay đầu bài, chữ dễ hiểu, có nguồn
 - [x] Ô tô hạng B: một lượt thi, 11 bài
 - [x] Bài dốc và ghép xe
 - [x] Hạng C1
+### Tìm nơi thi ở Hà Nam
+- [x] Địa chỉ thi bằng lái xe tại Phủ Lý, Hà Nam
+- [x] Trung tâm học và thi bằng lái xe uy tín tại Hà Nam
+- [x] Các sân thi ở Hà Nam hiện nay
+- [x] Lịch thi ở Hà Nam (tự tạo từ bài lich-thi, sửa THANG và ngay trong lich.py mỗi tháng)
+- [x] Thi bằng lái xe máy ở Hà Nam
+- [x] Kim Bảng, Thanh Liêm, Bình Lục, Lý Nhân thi ở đâu
 ### Tra cứu
 - [x] Tra phạt nguội
 - [x] Tra giấy phép lái xe
